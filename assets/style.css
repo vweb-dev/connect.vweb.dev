@@ -981,3 +981,69 @@ body.drawer-open{overflow:hidden}
 #page-apps .hub-app-share{flex:0 0 auto;min-width:88px}
 #page-apps .hub-app-copy-directory{align-self:center}
 @media(max-width:700px){#page-apps .hub-app-copy-directory{width:100%;min-height:44px}#page-apps .hub-app-share{min-height:44px}}
+
+
+/* Connect visual refresh v156: task-first, responsive design language */
+:root{--connect-refresh-accent:#c9e6db;--connect-refresh-line:#36434a;--connect-refresh-surface:#1b252c;--connect-refresh-radius:20px}
+#page-home:not([hidden]){display:flex;flex-direction:column;min-width:0;gap:0}
+#page-home>.hub-hero{order:-2}
+#page-home>.c31-growth{order:-1;margin-top:22px}
+#page-home .hub-hero{
+ max-width:100%;min-width:0;grid-template-columns:minmax(0,1.45fr) minmax(220px,.62fr);
+ background:radial-gradient(ellipse at 84% 15%,#30524c70,transparent 48%),linear-gradient(135deg,#202d31 5%,#121a23 85%);
+ border:1px solid #4b625d;border-radius:28px;box-shadow:0 18px 55px #080e1738;
+ padding:clamp(26px,5vw,64px);gap:clamp(20px,3vw,48px)
+}
+#page-home .hub-hero h1{font-size:clamp(42px,5.6vw,80px);line-height:1.04;letter-spacing:-.058em;max-width:800px;text-wrap:balance}
+#page-home .hub-hero h1 em{color:var(--connect-refresh-accent)}
+#page-home .hub-hero-main>p{font-size:clamp(14px,1.1vw,16px);line-height:1.7;max-width:570px;color:#d0d9d9}
+#page-home .hub-search{max-width:690px;background:#f6f8f6;border:1px solid #d3ded9;border-radius:16px;min-height:60px;box-shadow:0 12px 35px #050b102e}
+#page-home .hub-search input{color:#14231e;font-size:15px}
+#page-home .hub-home-heading{margin:clamp(30px,4vw,52px) 0 16px}
+#page-home .hub-home-heading h2{font-size:clamp(23px,2.5vw,35px);letter-spacing:-.04em}
+#page-home :is(.hub-journey-card,.hub-studio-card,.hub-app-card,.hub-quick-grid a){
+ border-radius:var(--connect-refresh-radius);border:1px solid var(--connect-refresh-line);
+ background:linear-gradient(160deg,#202c33,#171f28);box-shadow:0 3px 18px #080d1424;
+ transition:background .18s ease,border-color .18s ease,transform .18s ease
+}
+#page-home :is(.hub-journey-card,.hub-studio-card,.hub-app-card,.hub-quick-grid a):hover{
+ border-color:#75988c;background:linear-gradient(160deg,#273a3d,#1c2931);transform:translateY(-2px)
+}
+#page-home .hub-journey-card{padding:clamp(17px,2vw,25px);min-height:155px;gap:14px}
+#page-home .hub-journey-icon{border-radius:14px}
+#page-home .hub-journey-copy strong{line-height:1.25}
+#page-home .hub-studio-card{padding:23px;min-height:195px}
+#page-home :is(.hub-studio-card,.hub-journey-card,.hub-app-card) :is(p,small){line-height:1.65}
+#page-home .hub-quick-grid a{min-height:88px}
+#page-home :is(.hub-journey-grid,.hub-studio-grid,.hub-app-grid){min-width:0}
+#page-home :is(.hub-journey-grid,.hub-studio-grid,.hub-app-grid)>*{min-width:0}
+#page-home :is(.hub-journey-card,.hub-studio-card,.hub-app-card) :focus-visible,
+#page-home .hub-search :focus-visible{outline:3px solid var(--connect-refresh-accent);outline-offset:3px}
+@media(max-width:1050px){
+ #page-home .hub-hero{grid-template-columns:minmax(0,1fr)}
+ #page-home .hub-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ #page-home .hub-hero{border-radius:22px;padding:clamp(22px,6vw,34px);gap:18px;margin-top:8px}
+ #page-home .hub-hero h1{font-size:clamp(37px,9vw,59px);margin:14px 0;max-width:100%}
+ #page-home .hub-hero-main>p{font-size:14px;margin-bottom:20px}
+ #page-home .hub-search{min-height:54px;padding:5px 5px 5px 12px}
+ #page-home .hub-search input{font-size:14px}
+ #page-home .hub-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #page-home .hub-journey-card{padding:16px;min-height:144px;gap:10px}
+ #page-home .hub-studio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #page-home .hub-studio-card{padding:17px;min-height:175px}
+ #page-home .hub-home-heading{align-items:start}
+ #page-home .hub-home-heading a{white-space:normal;text-align:right}
+}
+@media(max-width:520px){
+ #page-home .hub-journey-grid,#page-home .hub-studio-grid{grid-template-columns:minmax(0,1fr)}
+ #page-home .hub-journey-card{min-height:0}
+ #page-home .hub-hero h1{font-size:clamp(36px,10vw,48px)}
+ #page-home .hub-hero{border-radius:19px}
+ #page-home .hub-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-home :is(.hub-journey-card,.hub-studio-card,.hub-app-card,.hub-quick-grid a){transition:none}
+ #page-home :is(.hub-journey-card,.hub-studio-card,.hub-app-card,.hub-quick-grid a):hover{transform:none}
+}
