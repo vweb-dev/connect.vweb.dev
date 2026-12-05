@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v157/);
+ assert.match(worker,/vweb-connect-static-v158/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -121,4 +121,16 @@ test('v157 global design remains scoped to core views and preserves list mode',(
  assert.match(style,/#page-dashboard \.hub-dashboard-progress/);
  assert.match(style,/prefers-reduced-motion:reduce/);
  assert.match(html,/\/assets\/style\.css\?v=157/);
+});
+
+test('v158 mobile navigation supports accessible modal dismissal',()=>{
+ const mobile=read('assets/mobile-app.js'),mobileCss=read('assets/mobile-app.css');
+ assert.match(mobile,/event\.key==='Escape'\)\{event\.preventDefault\(\);closeSheet\(\)/);
+ assert.match(mobile,/panel\.contains\(document\.activeElement\)/);
+ assert.match(mobile,/panel\.setAttribute\('aria-label',sheetNames\[id\]\)/);
+ assert.match(mobileCss,/v158: compact, accessible navigation dock/);
+ assert.match(mobileCss,/env\(safe-area-inset-bottom\)/);
+ assert.match(mobileCss,/prefers-reduced-motion:reduce/);
+ assert.ok(html.includes('/assets/mobile-app.css?v=158'));
+ assert.ok(html.includes('/assets/mobile-app.js?v=158'));
 });
