@@ -110,3 +110,29 @@
 .mobile-ios-steps strong{font-size:12px;color:#f6e5c9}
 .mobile-ios-steps span{font-size:11px;line-height:1.6;color:#b6c5cf}
 .mobile-ios-note{font-size:11px;line-height:1.7;color:#dfc392;margin:15px 3px}
+
+
+/* v158: compact, accessible navigation dock and mobile sheet refinement */
+@media(max-width:800px){
+ .mobile-app-topbar{background:rgba(20,29,36,.96);border-bottom:1px solid #52655f;padding-inline:clamp(12px,3vw,20px)}
+ .mobile-app-tabs{background:rgba(19,29,35,.97);border-top:1px solid #4f655e;gap:2px;box-shadow:0 -9px 32px #04090e7a}
+ .mobile-app-tabs :is(a,button){min-height:48px;min-width:0;padding:8px 4px 6px;color:#c2d1cf;border-radius:14px}
+ .mobile-app-tabs :is(a,button).is-active{color:#c9e6db;background:linear-gradient(180deg,#2c50465e,#2c50460d)}
+ .mobile-app-tabs :is(a,button).is-active:before{background:#c9e6db}
+ .mobile-app-tabs :is(a,button):focus-visible{outline:3px solid #c9e6db;outline-offset:-3px}
+ .mobile-drawer{background:rgba(3,9,13,.75)}
+ .mobile-drawer-panel{background:linear-gradient(180deg,#26363a,#172229 36%);border-color:#678178;border-radius:26px 26px 0 0}
+ .mobile-drawer-head{border-bottom-color:#485d59}
+ .mobile-drawer-head button:focus-visible,.mobile-app-topbar button:focus-visible,.mobile-sheet-scroll :is(a,button):focus-visible{outline:3px solid #c9e6db;outline-offset:2px}
+ .mobile-sheet-scroll{scroll-padding-block:18px;padding-bottom:max(25px,env(safe-area-inset-bottom))}
+ .mobile-sheet-scroll :is(a,button){touch-action:manipulation}
+ .mobile-drawer-panel{max-height:calc(100dvh - env(safe-area-inset-top) - 16px)}
+}
+@media(max-width:370px){
+ .mobile-app-tabs :is(a,button){padding-inline:1px}
+ .mobile-app-tabs :is(a,button) small{font-size:9px}
+ .mobile-app-brand img{max-width:90px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mobile-drawer-panel,.mobile-stack-screen:not([hidden]){animation:none!important}
+}
