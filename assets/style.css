@@ -1091,14 +1091,14 @@ body.drawer-open{overflow:hidden}
  outline:3px solid var(--connect-v157-highlight);outline-offset:3px
 }
 @media(max-width:800px){
- #page-apps .hub-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-apps .hub-app-grid:not(.is-list){grid-template-columns:repeat(2,minmax(0,1fr))}
  #page-dashboard .hub-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  #page-dashboard .hub-stats-grid>div{padding:12px;min-width:0}
  #page-dashboard .hub-stats-grid strong{font-size:clamp(20px,5vw,30px)}
  #page-dashboard .hub-stats-grid small{font-size:11px;line-height:1.35}
 }
 @media(max-width:520px){
- #page-apps .hub-app-grid{grid-template-columns:minmax(0,1fr)}
+ #page-apps .hub-app-grid:not(.is-list){grid-template-columns:minmax(0,1fr)}
  #page-apps .hub-app-card{padding:17px}
  #page-dashboard .hub-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  #page-dashboard .hub-panel{padding:16px}
