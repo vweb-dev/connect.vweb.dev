@@ -49,7 +49,7 @@ test('site shell and PWA cache use consistent current revision',()=>{
  for(const asset of ['app.js','hub.js'])
   assert.match(html,new RegExp('/assets/'+asset+'\\?v=[^\\"]+'),asset);
  assert.match(html,/\/assets\/converter\.js\?v=[^\"]+/);
- assert.ok(html.includes('/assets/style.css?v=148'));
+ assert.ok(html.includes('/assets/style.css?v=156'));
  assert.match(html,/id="hub-offline-catalog"/);
  assert.match(hub,/restoreStaticCatalog/);
 });
@@ -102,5 +102,14 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v155/);
+ assert.match(worker,/vweb-connect-static-v156/);
+});
+
+test('v156 task-first homepage remains responsive and navigable',()=>{
+ assert.match(style,/Connect visual refresh v156/);
+ assert.match(style,/#page-home>\.hub-hero\{order:-2\}/);
+ assert.match(style,/@media\(max-width:800px\)/);
+ assert.match(style,/@media\(max-width:520px\)/);
+ assert.match(style,/prefers-reduced-motion:reduce/);
+ assert.match(html,/id="hub-global-form"/);
 });
