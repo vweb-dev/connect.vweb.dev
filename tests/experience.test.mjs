@@ -49,7 +49,7 @@ test('site shell and PWA cache use consistent current revision',()=>{
  for(const asset of ['app.js','hub.js'])
   assert.match(html,new RegExp('/assets/'+asset+'\\?v=[^\\"]+'),asset);
  assert.match(html,/\/assets\/converter\.js\?v=[^\"]+/);
- assert.ok(html.includes('/assets/style.css?v=156'));
+ assert.ok(html.includes('/assets/style.css?v=157'));
  assert.match(html,/id="hub-offline-catalog"/);
  assert.match(hub,/restoreStaticCatalog/);
 });
@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v156/);
+ assert.match(worker,/vweb-connect-static-v157/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -112,4 +112,13 @@ test('v156 task-first homepage remains responsive and navigable',()=>{
  assert.match(style,/@media\(max-width:520px\)/);
  assert.match(style,/prefers-reduced-motion:reduce/);
  assert.match(html,/id="hub-global-form"/);
+});
+
+test('v157 global design remains scoped to core views and preserves list mode',()=>{
+ assert.match(style,/Connect v157: shared visual foundation/);
+ for(const page of ['page-apps','page-studios','page-convert','page-tools','page-qr','page-ai','page-academy','page-dashboard'])assert.ok(style.includes('#'+page),page);
+ assert.match(style,/#page-apps \.hub-app-grid:not\(\.is-list\)/);
+ assert.match(style,/#page-dashboard \.hub-dashboard-progress/);
+ assert.match(style,/prefers-reduced-motion:reduce/);
+ assert.match(html,/\/assets\/style\.css\?v=157/);
 });
