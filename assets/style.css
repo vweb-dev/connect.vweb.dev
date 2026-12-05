@@ -1047,3 +1047,63 @@ body.drawer-open{overflow:hidden}
  #page-home :is(.hub-journey-card,.hub-studio-card,.hub-app-card,.hub-quick-grid a){transition:none}
  #page-home :is(.hub-journey-card,.hub-studio-card,.hub-app-card,.hub-quick-grid a):hover{transform:none}
 }
+
+
+/* Connect v157: shared visual foundation for app, studio, learning and dashboard views.
+   Scoped to the four core surfaces; preserves existing controls and functionality. */
+:root{--connect-v157-bg:#171f28;--connect-v157-raised:#202c34;--connect-v157-border:#3b4a50;--connect-v157-highlight:#c9e6db;--connect-v157-radius:19px}
+:is(#page-apps,#page-studios,#page-convert,#page-tools,#page-qr,#page-ai,#page-academy,#page-dashboard):not([hidden]){
+ min-width:0;overflow-wrap:anywhere
+}
+:is(#page-apps,#page-studios,#page-convert,#page-tools,#page-qr,#page-ai,#page-academy,#page-dashboard) .hub-page-title{
+ padding:clamp(13px,2vw,24px) 0 clamp(17px,2.4vw,30px)
+}
+:is(#page-apps,#page-studios,#page-convert,#page-tools,#page-qr,#page-ai,#page-academy,#page-dashboard) .hub-page-title h1{
+ font-size:clamp(30px,4.4vw,56px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance;margin:10px 0 14px
+}
+:is(#page-apps,#page-studios,#page-convert,#page-tools,#page-qr,#page-ai,#page-academy,#page-dashboard) .hub-page-title p{
+ font-size:clamp(13px,1.2vw,16px);line-height:1.68;max-width:68ch
+}
+:is(#page-apps,#page-studios,#page-convert,#page-tools,#page-qr,#page-ai,#page-academy,#page-dashboard) :is(.hub-panel,.hub-app-card,.hub-studio-card,.hub-learning-card,.hub-dashboard-row){
+ border-radius:var(--connect-v157-radius);border-color:var(--connect-v157-border)
+}
+#page-apps .hub-app-card{
+ background:linear-gradient(150deg,var(--connect-v157-raised),var(--connect-v157-bg));
+ padding:clamp(16px,1.8vw,23px);gap:12px;box-shadow:0 8px 30px #070e1726
+}
+#page-apps .hub-app-card h3{font-size:clamp(16px,1.5vw,19px);line-height:1.3;letter-spacing:-.025em}
+#page-apps .hub-app-card p{line-height:1.6}
+#page-apps .hub-app-meta{display:flex;flex-wrap:wrap;gap:7px}
+#page-apps .hub-app-footer{flex-wrap:wrap;gap:9px}
+#page-apps .hub-app-footer :is(a,button){min-height:40px}
+#page-apps .hub-app-grid{gap:clamp(10px,1.4vw,18px)}
+#page-dashboard .hub-panel{background:linear-gradient(145deg,#202b33,#171f28);padding:clamp(17px,2.1vw,27px)}
+#page-dashboard .hub-dashboard-row{min-width:0;gap:10px;padding:13px 15px;line-height:1.45}
+#page-dashboard .hub-dashboard-progress{display:flex;flex-direction:column;align-items:stretch}
+#page-dashboard .hub-dashboard-course-title{display:flex;align-items:center;gap:10px;min-width:0}
+#page-dashboard .hub-dashboard-course-title strong{min-width:0;overflow-wrap:anywhere}
+#page-dashboard .hub-course-progress-track{color:var(--connect-v157-highlight)}
+#page-dashboard .hub-stats-grid>div{border-color:var(--connect-v157-border);border-radius:var(--connect-v157-radius);background:#202b33}
+#page-studios .hub-studio-card{background:linear-gradient(150deg,#233139,#17212b);padding:clamp(16px,2vw,25px)}
+#page-academy :is(.hub-learning-card,.hub-dashboard-row){border-color:var(--connect-v157-border);border-radius:var(--connect-v157-radius)}
+:is(#page-convert,#page-tools,#page-qr,#page-ai) :is(.studio48-spotlight,.hub-panel){border-radius:var(--connect-v157-radius)}
+:is(#page-apps,#page-studios,#page-convert,#page-tools,#page-qr,#page-ai,#page-academy,#page-dashboard) :is(a,button,input,select,textarea):focus-visible{
+ outline:3px solid var(--connect-v157-highlight);outline-offset:3px
+}
+@media(max-width:800px){
+ #page-apps .hub-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-dashboard .hub-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #page-dashboard .hub-stats-grid>div{padding:12px;min-width:0}
+ #page-dashboard .hub-stats-grid strong{font-size:clamp(20px,5vw,30px)}
+ #page-dashboard .hub-stats-grid small{font-size:11px;line-height:1.35}
+}
+@media(max-width:520px){
+ #page-apps .hub-app-grid{grid-template-columns:minmax(0,1fr)}
+ #page-apps .hub-app-card{padding:17px}
+ #page-dashboard .hub-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #page-dashboard .hub-panel{padding:16px}
+ #page-dashboard .hub-dashboard-row{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-apps .hub-app-card,#page-studios .hub-studio-card{transition:none!important}
+}
