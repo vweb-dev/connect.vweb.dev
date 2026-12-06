@@ -22,7 +22,22 @@ const baseName=(s)=>String(s).replace(/\.[^.]+$/,'').replace(/[^\w .()\-]+/g,'_'
 const formatTime=(n)=>Number.isFinite(n)?(Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')):'unknown';
 const mimeExt={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
 function status(kind,msg,state='idle'){
- const elem=$('#convert-'+kind+'-status');elem.textContent=msg;elem.dataset.state=state;
+ const elem=$('#convert-'+kind+'-status');if(!elem)return;
+ elem.textContent=msg;elem.dataset.state=state;
+ elem.setAttribute('role','status');elem.setAttribute('aria-live','polite');
+ const pane=$('#convert-pane-'+kind);
+ if(pane)pane.setAttribute('aria-busy',String(state==='working'));
+ const progress=pane?.querySelector('.convert159-progress');
+ if(progress){
+  const match=state==='working'?String(msg).match(/(?:Converting|Processing)\\s+(\\d+)\\s+of\\s+(\\d+)/i):null;
+  if(match){
+   const current=Number(match[1]),total=Number(match[2]);
+   progress.hidden=false;
+   progress.value=Math.max(0,Math.min(100,Math.round(current/Math.max(total,1)*100)));
+   progress.setAttribute('aria-label',kind+' processing progress');
+  }else if(state!=='working'){progress.hidden=true;progress.value=0;}
+  else{progress.hidden=false;progress.removeAttribute('value');}
+ }
 }
 function text(tag,value,className){
  const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;return el;
@@ -158,9 +173,20 @@ tabs.forEach((kind,index)=>{
  });
 });
 chooseTab('image');
+// Progress indicators are native and remain accessible without external libraries.
+tabs.forEach(kind=>{
+ const pane=$('#convert-pane-'+kind),statusNode=$('#convert-'+kind+'-status');
+ if(!pane||!statusNode)return;
+ const indicator=document.createElement('progress');
+ indicator.className='convert159-progress';indicator.max=100;indicator.hidden=true;
+ indicator.setAttribute('aria-label',kind+' processing progress');
+ statusNode.after(indicator);
+ statusNode.setAttribute('role','status');statusNode.setAttribute('aria-live','polite');
+});
 async function busy(kind,button,fn){
  if(processing.has(kind))return;
  processing.add(kind);button.disabled=true;button.setAttribute('aria-busy','true');
+ status(kind,'Preparing your local '+kind+' task…','working');
  const clear=$('#convert-'+kind+'-clear');clear.disabled=true;
  const previousInput=inputs[kind].disabled;inputs[kind].disabled=true;
  // Allow browser to paint loader before CPU-intensive processing.
@@ -176,6 +202,14 @@ function result(kind,label,blob,filename,details){
  info.append(text('strong',label||filename),text('small',details||prettySize(blob.size)));
  const a=text('a','Download ↓','button secondary');
  a.href=managedURL(blob);a.download=filename;a.rel='noopener';
+ a.setAttribute('aria-label','Download '+filename);
+ if(blob.type.startsWith('image/')&&kind!=='pdf'){
+  const thumbnail=document.createElement('img');
+  thumbnail.className='convert159-result-preview';
+  thumbnail.src=a.href;thumbnail.alt='Preview of '+filename;
+  thumbnail.loading='lazy';thumbnail.decoding='async';
+  row.append(thumbnail);
+ }
  row.append(info,a);root.append(row);
 }
 const extension=(mime)=>mimeExt[mime]||'bin';
