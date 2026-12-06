@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v159/);
+ assert.match(worker,/vweb-connect-static-v160/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -145,4 +145,16 @@ test('v159 Converter Studios preview, progress and accessible output behavior',(
  assert.match(style,/v159 Convert Studios/);
  assert.match(html,/\/assets\/converter\.js\?v=159/);
  assert.match(html,/\/assets\/style\.css\?v=159/);
+});
+
+test('v160 Academy counts unique valid lessons and resumes unfinished work',()=>{
+ const lms=read('assets/lms.js'),lmsCss=read('assets/lms.css');
+ assert.match(lms,/const done=new Set\(valid\)\.size/);
+ assert.match(lms,/const resumeIndex=\(s,c\)=>/);
+ assert.match(lms,/resumeIndex\(s,c\)/);
+ assert.match(lms,/search\.split\(\/\\s\+\/\)\.every/);
+ assert.match(lms,/lms-catalog-count'\)\.setAttribute\('aria-live','polite'\)/);
+ assert.match(lmsCss,/v160 Academy: accessible course discovery/);
+ assert.match(html,/\/assets\/lms\.js\?v=160/);
+ assert.match(html,/\/assets\/lms\.css\?v=160/);
 });
