@@ -168,3 +168,17 @@
 .mobile-ios-steps strong{font-size:13px;color:#f0ebdf}
 .mobile-ios-steps span{font-size:11px;color:#b8c4cd;line-height:1.5}
 @media(max-width:620px){.lms-focus-caption{display:none}}
+
+
+/* v160 Academy: accessible course discovery and clear lesson progress */
+#page-academy .lms-course-card{border-radius:19px;overflow:hidden;border-color:#435e5a}
+#page-academy .lms-course-body{min-width:0}
+#page-academy .lms-course-actions :is(button,a){min-height:44px}
+#page-academy .lms-resume-card{min-height:70px;border-color:#527066}
+#page-academy #lms-catalog-count{display:inline-block;min-height:20px;color:#cae5da;font-weight:700}
+#page-academy :is(#lms-course-search,#lms-course-filter,#lms-catalog-sort):focus-visible{outline:3px solid #bce8d7;outline-offset:3px}
+@media(max-width:620px){
+ #page-academy .lms-course-actions{display:flex;flex-wrap:wrap;gap:8px}
+ #page-academy .lms-course-actions :is(button,a){flex:1 1 160px}
+ #page-academy .lms-resume-card{width:100%}
+}
