@@ -1107,3 +1107,21 @@ body.drawer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  #page-apps .hub-app-card,#page-studios .hub-studio-card{transition:none!important}
 }
+
+
+/* v159 Convert Studios: native progress and output image previews */
+#page-convert .convert159-progress{display:block;width:100%;height:8px;margin:12px 0 18px;accent-color:#a4d6c3;border:0;border-radius:999px;overflow:hidden}
+#page-convert .convert159-progress[hidden]{display:none!important}
+#page-convert .convert159-progress::-webkit-progress-bar{background:#2d3f46;border-radius:999px}
+#page-convert .convert159-progress::-webkit-progress-value{background:#a4d6c3;border-radius:999px}
+#page-convert .convert159-progress::-moz-progress-bar{background:#a4d6c3;border-radius:999px}
+#page-convert .convert159-result-preview{display:block;width:76px;height:76px;flex:none;object-fit:contain;border:1px solid #4a6362;border-radius:12px;background:repeating-conic-gradient(#2d363b 0% 25%,#202b30 0% 50%) 50%/16px 16px}
+#page-convert .convert-result{gap:12px;min-width:0}
+#page-convert .convert-result-main{min-width:0;overflow-wrap:anywhere}
+#page-convert .convert-result a[download]{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:600px){
+ #page-convert .convert159-result-preview{width:58px;height:58px}
+ #page-convert .convert-result{flex-wrap:wrap}
+ #page-convert .convert-result-main{flex:1 1 140px}
+ #page-convert .convert-result a[download]{flex:1 1 100%;width:100%}
+}
