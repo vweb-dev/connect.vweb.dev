@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v158/);
+ assert.match(worker,/vweb-connect-static-v159/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -120,7 +120,7 @@ test('v157 global design remains scoped to core views and preserves list mode',(
  assert.match(style,/#page-apps \.hub-app-grid:not\(\.is-list\)/);
  assert.match(style,/#page-dashboard \.hub-dashboard-progress/);
  assert.match(style,/prefers-reduced-motion:reduce/);
- assert.match(html,/\/assets\/style\.css\?v=157/);
+ assert.match(html,/\/assets\/style\.css\?v=159/);
 });
 
 test('v158 mobile navigation supports accessible modal dismissal',()=>{
@@ -133,4 +133,16 @@ test('v158 mobile navigation supports accessible modal dismissal',()=>{
  assert.match(mobileCss,/prefers-reduced-motion:reduce/);
  assert.ok(html.includes('/assets/mobile-app.css?v=158'));
  assert.ok(html.includes('/assets/mobile-app.js?v=158'));
+});
+
+test('v159 Converter Studios preview, progress and accessible output behavior',()=>{
+ const converter=read('assets/converter.js');
+ assert.match(converter,/convert159-progress/);
+ assert.match(converter,/convert159-result-preview/);
+ assert.match(converter,/aria-live/);
+ assert.match(converter,/aria-busy/);
+ assert.match(converter,/Download '\+filename/);
+ assert.match(style,/v159 Convert Studios/);
+ assert.match(html,/\/assets\/converter\.js\?v=159/);
+ assert.match(html,/\/assets\/style\.css\?v=159/);
 });
