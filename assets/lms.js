@@ -17,8 +17,19 @@
  const enrolled=(s,c)=>s.enrolled.includes(c.id)||(s.completed[c.id]?.length||0)>0||
     typeof s.position[c.id]==='number'||!!s.notes[c.id];
  const progress=(s,c)=>{
-  const total=flat(c).length,done=(s.completed[c.id]||[]).filter(Number.isInteger).length;
+  const total=flat(c).length,raw=s.completed?.[c.id];
+  const valid=Array.isArray(raw)?raw.filter(n=>Number.isInteger(n)&&n>=0&&n<total):[];
+  const done=new Set(valid).size;
   return {done,total,pct:Math.round(done/Math.max(total,1)*100)};
+ };
+ // Resume unfinished work first. A completed course remains available for review.
+ const resumeIndex=(s,c)=>{
+  const total=flat(c).length,raw=s.completed?.[c.id];
+  const done=new Set(Array.isArray(raw)?raw.filter(n=>Number.isInteger(n)&&n>=0&&n<total):[]);
+  const saved=Number.isInteger(s.position?.[c.id])?s.position[c.id]:0;
+  if(saved>=0&&saved<total&&!done.has(saved))return saved;
+  const next=Array.from({length:total},(_,i)=>i).find(i=>!done.has(i));
+  return next===undefined?Math.max(0,Math.min(saved,total-1)):next;
  };
  const courseById=(s,id)=>s.courses.find(c=>c.id===id);
  const viewNames=['overview','catalog','classroom','practice','library'];
@@ -98,7 +109,7 @@
    node('span','',p.done+' complete'));body.append(meta,meter(p.pct));
   const actions=node('div','lms-course-actions');
   actions.append(button(joined?(p.pct===100?'Review course →':'Continue →'):'Start learning →','',()=>{
-   bridge()?.open(c.id);selectView('classroom');
+   bridge()?.open(c.id,resumeIndex(s,c));selectView('classroom');
   }));
   if(mode==='catalog'&&joined)actions.append(button('Course outline','lms-outline',()=>{
    bridge()?.open(c.id);selectView('classroom');
@@ -128,7 +139,7 @@
    continueHost.append(empty);
   }else{
    for(const c of list.slice(0,2)){
-    const p=progress(s,c),all=flat(c),current=Math.min(Math.max(0,s.position[c.id]||0),Math.max(0,all.length-1));
+    const p=progress(s,c),all=flat(c),current=resumeIndex(s,c);
     const entry=button('','lms-resume-card',()=>{bridge()?.open(c.id,current);selectView('classroom')});
     const icon=node('span','lms-resume-icon',c.icon||'▶'),copy=node('span','lms-resume-copy');
     copy.append(node('small','',p.pct===100?'COMPLETED · REVIEW':'RESUME YOUR COURSE'),
@@ -148,7 +159,7 @@
   const host=$('#lms-catalog-courses');host.replaceChildren();
   const results=s.courses.filter(c=>{
    const text=(c.title+' '+c.description+' '+c.provider+' '+c.modules.map(m=>m.title).join(' ')).toLocaleLowerCase();
-   if(search&&!text.includes(search))return false;
+   if(search&&!search.split(/\s+/).every(term=>text.includes(term)))return false;
    const joined=enrolled(s,c),pct=progress(s,c).pct;
    return filter==='all'||(filter==='enrolled'&&joined)||(filter==='new'&&!joined)||(filter==='finished'&&pct===100);
   });
@@ -160,6 +171,8 @@
     return Number(enrolled(s,b))-Number(enrolled(s,a))||a.title.localeCompare(b.title);
   });
   $('#lms-catalog-count').textContent=results.length+' of '+s.courses.length+' courses';
+  $('#lms-catalog-count').setAttribute('role','status');
+  $('#lms-catalog-count').setAttribute('aria-live','polite');
   $('#lms-catalog-empty').hidden=results.length>0;
   results.forEach(c=>host.append(card(s,c,'catalog')));
  }
