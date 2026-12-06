@@ -29,7 +29,7 @@ function status(kind,msg,state='idle'){
  if(pane)pane.setAttribute('aria-busy',String(state==='working'));
  const progress=pane?.querySelector('.convert159-progress');
  if(progress){
-  const match=state==='working'?String(msg).match(/(?:Converting|Processing)\\s+(\\d+)\\s+of\\s+(\\d+)/i):null;
+  const match=state==='working'?String(msg).match(/(?:Converting|Processing)\s+(\d+)\s+of\s+(\d+)/i):null;
   if(match){
    const current=Number(match[1]),total=Number(match[2]);
    progress.hidden=false;
