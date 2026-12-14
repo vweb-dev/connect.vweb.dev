@@ -141,6 +141,24 @@
   /* For PHP-served pages, intro/related already appeared server-side. We normalize
      them in the client so the same result appears after History API transitions. */
  }
+ const bookmarkKey='connect.tools.bookmarks61';
+ function readBookmarks(){
+  try{
+   const ids=JSON.parse(localStorage.getItem(bookmarkKey)||'[]');
+   return Array.isArray(ids)?ids:[];
+  }catch{return [];}
+ }
+ function toggleBookmark(tool){
+  const ids=readBookmarks(),active=!ids.includes(tool.id);
+  const next=active?[tool.id,...ids]:ids.filter(id=>id!==tool.id);
+  try{localStorage.setItem(bookmarkKey,JSON.stringify(next));return active;}
+  catch{return null;}
+ }
+ function refreshBookmarks(){
+  $('connect-tool59-directory')?.dispatchEvent(new Event('refresh-bookmarks'));
+ }
+ window.addEventListener('storage',event=>{if(!event.key||event.key===bookmarkKey)refreshBookmarks();});
+ window.addEventListener('pageshow',event=>{if(event.persisted)refreshBookmarks();});
  function directory(area){
   const page=$('page-'+area);if(!page)return;
   root.dataset.connectToolDirectory=area;
@@ -149,67 +167,123 @@
   page.hidden=false;
   let block=$('connect-tool59-directory');
   if(!block){block=el('section','tool59-directory');block.id='connect-tool59-directory';page.prepend(block);}
-  const title=area==='tools'?'All Connect Tools':(categories[area]||'Tools');
-  block.replaceChildren(el('div','overline','BROWSE · SEARCH · OPEN'),el('h1','',title),el('p','','Find exactly what you need, then work in a dedicated page. No unrelated tools or extra scrolling.'));
+  const title=area==='tools'?'Tool library':(categories[area]||'Tools');
+  block.replaceChildren(el('div','overline','VWEB.DEV CONNECT'),el('h1','',title),el('p','','Select a star to save a tool on this device.'));
   if(area!=='tools'){
    const art=el('img','directory-art');
    art.src='/assets/connect-visuals/'+area+'.webp';
    art.alt='';art.width=96;art.height=96;art.decoding='async';art.loading='lazy';
    block.prepend(art);
   }
+  const names={quick:'Everyday',developer:'Developer',design:'Design',files:'Files & Media',qr:'QR Studio',ai:'AI Studio',daily:'Daily Desk',activation:'Activation',system:'Windows & Internet'};
+  const groups=[...new Set(catalog.map(item=>item.group))];
+  const params=new URLSearchParams(location.search);
+  let selected=area==='tools'&&groups.includes(params.get('category'))?params.get('category'):'all';
+  let savedOnly=params.get('saved')==='1',limit=12;
   const form=el('form','tool60-search');
   form.setAttribute('role','search');
-  const label=el('label','visually-hidden','Search '+title);label.htmlFor='tool60-search-input';
   const input=el('input','tool60-search-input');
-  input.type='search';input.id='tool60-search-input';input.autocomplete='off';input.placeholder='Search tools — PDF, WhatsApp, image, JSON, Windows…';input.value=(new URLSearchParams(location.search).get('q')||'').slice(0,100);
-  const clear=el('button','tool60-clear','Clear');clear.type='button';clear.hidden=true;
-  clear.addEventListener('click',()=>{input.value='';selected='all';limit=12;const url=new URL(location.href);url.searchParams.delete('q');history.replaceState(history.state,'',url.pathname+url.search+url.hash);render();input.focus();});
-  form.append(label,input,clear);form.addEventListener('submit',event=>{event.preventDefault();const first=grid.querySelector('a');if(first){location.assign(first.href)}else input.focus();});
+  input.type='search';input.id='tool60-search-input';input.autocomplete='off';
+  input.placeholder='Search tools';input.maxLength=100;
+  input.setAttribute('aria-label','Search '+title);
+  input.value=(params.get('q')||'').slice(0,100);
+  const saved=el('button','directory-saved');saved.type='button';
+  const sort=el('select','directory-sort');sort.setAttribute('aria-label','Sort tools');
+  sort.add(new Option('Default','default'));sort.add(new Option('Name A–Z','az'));sort.add(new Option('Name Z–A','za'));
+  if(['az','za'].includes(params.get('sort')))sort.value=params.get('sort');
+  form.append(input,saved,sort);
   if(area==='convert'){const suite=$('convert72-suite');if(suite)block.append(suite);}
+  const chips=el('div','tool60-filters');
+  const picker=el('select','directory-category');picker.setAttribute('aria-label','Tool category');
+  const summary=el('div','directory-summary');
+  const status=el('span','tool60-result-count');status.setAttribute('role','status');
+  const reset=el('button','directory-reset','Reset filters');reset.type='button';
+  summary.append(status,reset);
+  const grid=el('div','tool59-directory-grid');
+  const more=el('button','tool60-load-more');more.type='button';
   block.append(form);
-  const status=el('p','tool60-result-count');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-  const chips=el('div','tool60-filters'),grid=el('div','tool59-directory-grid'),more=el('button','tool60-load-more','Show more tools ↓');more.type='button';
-  block.append(status,chips,grid,more);
-  let selected='all',limit=12;
-  const names={quick:'Quick & Everyday',developer:'Developer',design:'Design',files:'Files & Media',qr:'QR Studio',ai:'AI Studio',daily:'Daily Desk',activation:'Activation',system:'Windows & Internet'};
-  const groups=[...new Set(catalog.map(item=>item.group))];
+  if(area==='tools'){
+   for(const key of ['all',...groups]){
+    const label=key==='all'?'All categories':names[key];
+    const button=el('button','tool60-chip',label);
+    button.type='button';button.dataset.group=key;
+    if(key!=='all')button.prepend(artwork(key));
+    button.addEventListener('click',()=>{selected=key;filter();});
+    chips.append(button);
+    picker.add(new Option(label,key));
+   }
+   picker.addEventListener('change',()=>{selected=picker.value;filter();});
+   block.append(chips,picker);
+  }
+  block.append(summary,grid,more);
+  function artwork(key){
+   const art=el('img','category-art');
+   art.src='/assets/connect-visuals/'+key+'.webp';
+   art.alt='';art.width=36;art.height=36;art.decoding='async';art.loading='lazy';
+   return art;
+  }
+  function filter(){
+   const url=new URL(location.href);
+   const values={q:input.value.trim(),category:selected==='all'?'':selected,sort:sort.value==='default'?'':sort.value,saved:savedOnly?'1':''};
+   for(const [key,value] of Object.entries(values)){
+    if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+   }
+   limit=12;render();
+   if(url.href!==location.href)history.replaceState(history.state,'',url);
+  }
   function render(){
-   const phrase=input.value.trim().toLowerCase().replace(/[\u0300-\u036f]/g,'');
-   const words=phrase.split(/\s+/).filter(Boolean);
-   const items=catalog.filter(item=>{
-    const matching=selected==='all'||item.group===selected;
-    const text=[item.title,item.description,item.id,item.slug,item.section,item.path,item.group].join(' ').toLowerCase().replace(/[\W_]+/g,' ');
-    const aliases=(item.group==='qr'?'qrcode scan barcode ':item.group==='files'?'file converter ':item.group==='activation'?'microsoft license ':item.group==='developer'?'code developer ':'');
-    return matching&&words.every(word=>(text+' '+aliases).includes(word));
+   const marks=readBookmarks();
+   const count=catalog.filter(t=>marks.includes(t.id)).length;
+   saved.textContent='★ Saved ('+count+')';saved.setAttribute('aria-pressed',String(savedOnly));
+   picker.value=selected;
+   for(const chip of chips.children)chip.setAttribute('aria-pressed',String(chip.dataset.group===selected));
+   const normalize=value=>value.toLowerCase().replace(/[\W_]+/g,' ').trim();
+   const words=normalize(input.value).split(' ').filter(Boolean);
+   const aliases={qr:'qrcode scan barcode',files:'file converter',activation:'microsoft license',developer:'code developer'};
+   const items=catalog.filter(t=>{
+    if(savedOnly&&!marks.includes(t.id)||selected!=='all'&&t.group!==selected)return false;
+    const text=normalize([t.title,t.description,t.id,t.slug,t.section,t.path,t.group,names[t.group],aliases[t.group]].join(' '));
+    return words.every(word=>text.includes(word));
    });
-   status.textContent=items.length+' matching tools · '+catalog.length+' available';
+   if(sort.value!=='default')items.sort((a,b)=>a.title.localeCompare(b.title,'en')*(sort.value==='za'?-1:1));
+   status.textContent=items.length===1?'1 tool':items.length+' tools';
+   reset.hidden=!input.value&&!savedOnly&&selected==='all'&&sort.value==='default';
    grid.replaceChildren();
    for(const item of items.slice(0,limit)){
+    const card=el('article','directory-card');
     const a=el('a','tool59-directory-item');a.href=item.path;
-    a.append(el('strong','',item.title),el('small','',item.description),el('span','','Open tool ↗'));
-    grid.append(a);
+    const category=el('span','directory-label',names[item.group]);
+    category.prepend(artwork(item.group));
+    a.append(category,el('strong','',item.title),el('small','',item.description));
+    const star=el('button','directory-star');star.type='button';
+    const marked=marks.includes(item.id);
+    star.setAttribute('aria-pressed',String(marked));
+    star.textContent=marked?'★':'☆';
+    star.title=(marked?'Unsave ':'Save ')+item.title;
+    star.setAttribute('aria-label','Save '+item.title);
+    star.addEventListener('click',()=>{
+     const active=toggleBookmark(item);
+     if(active===null){status.textContent='Can’t save on this device. Check browser storage.';return;}
+     const index=[...grid.children].indexOf(card);
+     render();
+     (grid.children[Math.min(index,grid.children.length-1)]?.querySelector('button')||saved).focus({preventScroll:true});
+     status.textContent=item.title+(active?' saved on this device':' removed from saved tools');
+    });
+    card.append(a,star);grid.append(card);
    }
-   if(!items.length)grid.append(el('p','tool60-empty','No results. Try a shorter or different keyword.'));
+   if(!items.length)grid.append(el('p','tool60-empty',savedOnly&&!count?'No saved tools here yet. Turn off Saved and select a star to save a tool on this device.':'No matches. Try a different search or reset the filters.'));
    more.hidden=items.length<=limit;
-   more.textContent='Show '+Math.min(12,items.length-limit)+' more tools ↓';
-   clear.hidden=!input.value;
-   chips.replaceChildren();
-   if(area!=='tools')return;
-   for(const key of ['all',...groups]){
-    const button=el('button','tool60-chip'+(selected===key?' selected':''),key==='all'?'All '+catalog.length:names[key]||key);
-    if(names[key]){
-     const art=el('img','category-art');
-     art.src='/assets/connect-visuals/'+key+'.webp';
-     art.alt='';art.width=28;art.height=28;art.loading='lazy';art.decoding='async';
-     button.prepend(art);
-    }
-    button.type='button';button.setAttribute('aria-pressed',String(selected===key));
-    button.addEventListener('click',()=>{selected=key;limit=12;render();});
-    chips.append(button);
-   }
+   more.textContent='Show '+Math.min(12,Math.max(0,items.length-limit))+' more tools ↓';
   }
-  input.addEventListener('input',()=>{limit=12;render();const url=new URL(location.href);if(input.value.trim())url.searchParams.set('q',input.value.trim().slice(0,100));else url.searchParams.delete('q');history.replaceState(history.state,'',url.pathname+url.search+url.hash);});
-  more.addEventListener('click',()=>{limit+=12;render();});
+  form.addEventListener('submit',event=>{event.preventDefault();grid.querySelector('a')?.click();});
+  reset.addEventListener('click',()=>{input.value='';selected='all';savedOnly=false;sort.value='default';filter();input.focus();});
+  saved.addEventListener('click',()=>{savedOnly=!savedOnly;filter();});
+  input.addEventListener('input',filter);
+  sort.addEventListener('change',filter);
+  more.addEventListener('click',()=>{
+   const first=limit;limit+=12;render();grid.children[first]?.querySelector('a').focus();
+  });
+  block.addEventListener('refresh-bookmarks',render);
   render();
   for(const child of page.children){if(child!==block)child.classList.add('tool59-hidden');}
  }
@@ -267,7 +341,7 @@
    const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content=location.origin+current;
   }
  }
- const registry={tools,byId,getPath:id=>byId.get(id)?.path||null,getByPath:p=>byPath.get(p)||null,update};
+ const registry={tools,byId,readBookmarks,toggleBookmark,getPath:id=>byId.get(id)?.path||null,getByPath:p=>byPath.get(p)||null,update};
  window.ConnectToolRoutes=registry;
  window.addEventListener('popstate',update);
  window.addEventListener('hashchange',()=>{if(!location.hash||location.hash==='#')update();});

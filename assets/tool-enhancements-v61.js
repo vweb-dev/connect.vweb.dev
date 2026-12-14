@@ -68,8 +68,7 @@ const samples={
 const outputCandidates=['[data-output]', '[data-result]', '.ai-result', '.convert-result', 'pre', 'output', 'textarea[readonly]', 'input[readonly]'];
 function readOutput(section){for(const sel of outputCandidates){const els=[...section.querySelectorAll(sel)];for(const el of els){const val=('value'in el?el.value:el.textContent)||'';if(String(val).trim()&&!/^(result|output|waiting|formatted output appears here)/i.test(String(val).trim()))return String(val).trim().slice(0,200000)}}return''}
 function tipsFor(t){let preset=descriptions[t.mode]||descriptions.focus;if(t.section==='ai')return['Write a clear and specific prompt','Check account/provider limits','Review and refine generated output'];if(t.section==='pc')return['Review the problem or licensing status','Follow the safe diagnostic steps','Confirm changes with official documentation'];if(t.section==='network')return['Check the self-hosted PHP backend','Start an on-demand measurement','Review results specific to this host'];return preset}
-function bookmark(t){const key='connect.tools.bookmarks61';try{let list=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(list))list=[];list=list.includes(t.id)?list.filter(x=>x!==t.id):[t.id,...list].slice(0,40);localStorage.setItem(key,JSON.stringify(list));return list.includes(t.id)}catch{return false}}
-function saved(t){try{return (JSON.parse(localStorage.getItem('connect.tools.bookmarks61')||'[]')||[]).includes(t.id)}catch{return false}}
+function saved(t){return window.ConnectToolRoutes.readBookmarks().includes(t.id)}
 function createButton(text,onClick){const b=create('button','tool61-action',text);b.type='button';b.addEventListener('click',onClick);return b}
 function liveInsight(t){
  const config={
@@ -98,7 +97,7 @@ function activateTool(t){
  const notice=create('span','tool61-privacy',(t.section==='ai'?'AI provider · account or credits may apply':t.section==='network'?'Self-hosted speed test · bandwidth usage':t.section==='pc'?'Windows / Office guidance':t.section==='daily'?'Local storage · where available':'Browser-first utility'));
  toolbar.append(notice);
  const buttons=create('div','tool61-actions');
- const save=createButton(saved(t)?'★ Saved':'☆ Save tool',()=>{const yes=bookmark(t);save.textContent=yes?'★ Saved':'☆ Save tool';save.setAttribute('aria-pressed',String(yes));});
+ const save=createButton(saved(t)?'★ Saved':'☆ Save tool',()=>{const yes=window.ConnectToolRoutes.toggleBookmark(t);if(yes===null){save.textContent='Storage unavailable';return;}save.textContent=yes?'★ Saved':'☆ Save tool';save.setAttribute('aria-pressed',String(yes));});
  save.setAttribute('aria-pressed',String(saved(t)));buttons.append(save);
  buttons.append(createButton('↗ Copy link',async()=>{const btn=buttons.children[1];try{await navigator.clipboard.writeText(location.href);btn.textContent='✓ Link copied';setTimeout(()=>btn.textContent='↗ Copy link',1800)}catch{btn.textContent='Copy unavailable'}}));
  const example=samples[t.id];if(example)buttons.append(createButton('✦ Try example',()=>{const el=$(example.id);if(!el){return}el.value=example.value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.focus();}));
@@ -110,23 +109,10 @@ function activateTool(t){
  const related=$('connect-tool59-related');if(related)related.after(details);else hero.after(details);
  liveInsight(t);
 }
-function enhanceDirectory(){
- const root=$('connect-tool59-directory');if(!root||root.querySelector('.tool61-directory-search'))return;
- const grid=root.querySelector('.tool59-directory-grid');if(!grid)return;
- const input=create('input','tool61-directory-search');input.type='search';input.placeholder='Search tools by name, category or purpose…';input.setAttribute('aria-label','Search this tools directory');
- const meta=create('p','tool61-result-count');
- grid.before(input,meta);
- const empty=create('p','tool61-empty','No matching tools. Try a different keyword.');empty.hidden=true;grid.after(empty);
- const all=registry(),area=location.pathname.split('/')[1],items=area==='tools'?all:all.filter(t=>t.section===area),cards=[...grid.children];
- if(area==='tools'&&all.length>cards.length){grid.replaceChildren();for(const t of all){const a=create('a','tool59-directory-item');a.href=t.path;a.append(create('strong','',t.title),create('small','',t.description),create('span','','Open tool ↗'));grid.append(a)}}
- const entries=[...grid.querySelectorAll('a')];
- const doFilter=()=>{const q=input.value.trim().toLowerCase(),terms=q.split(/\s+/).filter(Boolean);let shown=0;entries.forEach(a=>{const t=all.find(x=>x.path===new URL(a.href,location.origin).pathname);const full=(a.textContent+' '+(t?.group||'')+' '+(t?.id||'')).toLowerCase();const match=terms.every(term=>full.includes(term));a.hidden=!match;if(match)shown++});meta.textContent=shown+' of '+entries.length+' tools';empty.hidden=shown>0};
- input.addEventListener('input',doFilter);doFilter();
-}
 function refresh(){
  const path=location.pathname;const t=registry().find(x=>x.path===path);
  if(t)activateTool(t);else{document.querySelectorAll('.tool61-toolbar,.tool61-guide').forEach(n=>n.remove());}
- enhanceDirectory();
+
 }
 window.addEventListener('popstate',()=>requestAnimationFrame(refresh));
 window.addEventListener('pageshow',refresh);

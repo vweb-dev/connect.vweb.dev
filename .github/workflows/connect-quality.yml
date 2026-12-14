@@ -109,6 +109,31 @@ jobs:
               assert.equal(await page.locator('#page-qr').isVisible(),true);
               assert.equal(await page.locator('#qr-design').isVisible(),true);
             });
+            await smoke('Mobile tool library remembers filters and saved tools',320,840,async page=>{
+              // The static CI server has no PHP route fallback.
+              const shell=await page.request.get(base);
+              await page.route(/\/tools(?:\?.*)?$/,route=>route.fulfill({response:shell}));
+              await page.locator('.launch-head a').click();
+              const library=page.locator('#connect-tool59-directory');
+              await library.waitFor();
+              assert.equal(await library.locator('input[type=search]').count(),1);
+              await library.locator('.directory-category').selectOption('developer');
+              await library.locator('.directory-sort').selectOption('az');
+              await library.locator('input[type=search]').fill('json');
+              await library.locator('.directory-star').first().click();
+              await library.locator('.directory-saved').click();
+              await page.reload({waitUntil:'domcontentloaded'});
+              await library.locator('.directory-card').first().waitFor();
+              assert.equal(await library.locator('.directory-card').count(),1);
+              assert.equal(await library.locator('.directory-category').inputValue(),'developer');
+              assert.equal(await library.locator('.directory-sort').inputValue(),'az');
+              assert.equal(await library.locator('input[type=search]').inputValue(),'json');
+              await library.locator('.directory-star').click();
+              await library.locator('.tool60-empty').waitFor();
+              await library.locator('.directory-reset').click();
+              assert.equal(await library.locator('.directory-card').count(),12);
+              assert.equal(new URL(page.url()).search,'');
+            });
             await smoke('Apps filters are shareable and resettable',1366,900,async page=>{
               await page.locator('a[data-nav="apps"]').first().click();
               await page.locator('#hub-app-categories button').filter({hasText:'Design'}).click();
