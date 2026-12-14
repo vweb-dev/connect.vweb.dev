@@ -17,6 +17,9 @@ if(input&&results&&form){
   if(event.key==='ArrowUp'){event.preventDefault();i===0?input.focus():options[i-1].focus()}
   if(event.key==='Escape'){event.preventDefault();results.hidden=true;input.focus()}
  });
- document.addEventListener('click',event=>{if(!form.contains(event.target)&&!results.contains(event.target)){results.hidden=true;input.setAttribute('aria-expanded','false')}});
+ document.addEventListener('click',event=>{
+  if(form.contains(event.target)||results.contains(event.target)||event.target.closest('[data-hub-search]'))return;
+  results.hidden=true;input.setAttribute('aria-expanded','false');
+ });
 }
 })();

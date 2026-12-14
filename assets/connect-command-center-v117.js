@@ -44,7 +44,9 @@ function init(){
  const launcher=document.createElement('button');launcher.type='button';launcher.id='cc-launcher';launcher.className='cc-launcher';launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-controls','connect-command-center');launcher.innerHTML='<span aria-hidden="true">⌕</span><span>Find anything</span><kbd>Ctrl K</kbd>';
  const modal=document.createElement('div');modal.id='connect-command-center';modal.className='cc-overlay';modal.hidden=true;
  modal.innerHTML='<div class="cc-backdrop" data-cc-close></div><section class="cc-dialog" role="dialog" aria-modal="true" aria-label="Find tools and courses"><header class="cc-header"><label class="visually-hidden" for="cc-input">Find tools and courses</label><input type="search" id="cc-input" autocomplete="off" placeholder="Search tools, PDF, QR, courses, Windows…" aria-controls="cc-results"><button type="button" id="cc-save" aria-label="Save selected destination" title="Save or unsave selected tool">☆</button><button type="button" id="cc-close" aria-label="Close search">✕</button></header><nav class="cc-filters" aria-label="Filter results" id="cc-filters"></nav><div class="cc-summary" id="cc-summary" role="status" aria-live="polite"></div><div class="cc-results" id="cc-results" role="listbox" aria-label="Matching destinations"></div><footer class="cc-footer">↑ ↓ navigate · Enter open · Alt F save · Esc close <span>No tracking · Browser only</span></footer></section>';
- document.body.append(launcher,modal);
+ const footer=document.querySelector('.workspace > footer');
+ (footer||document.body).append(launcher);
+ document.body.append(modal);
  const input=$('cc-input'),results=$('cc-results'),filters=$('cc-filters'),summary=$('cc-summary'),saveButton=$('cc-save');
  let group='all',shown=[],selected=0,prevFocus=null;
  const score=(entry,terms)=>{
@@ -134,6 +136,7 @@ function init(){
    }
  });
  document.addEventListener('keydown',e=>{
+   if(e.defaultPrevented||document.querySelector('dialog[open]'))return;
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();modal.hidden?open():close();return}
    if(e.key==='/'&&modal.hidden&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();open()}
  });

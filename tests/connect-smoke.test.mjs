@@ -58,7 +58,7 @@ test('search and individual routes use the same registry',()=>{
 });
 test('shell uses the current cache and versioned scripts',()=>{
  const sw=read('sw.js');
- assert.ok(sw.includes("vweb-connect-static-v166"));
+ assert.ok(sw.includes("vweb-connect-static-v167"));
  for(const asset of ['app.js','hub.js','tools-explorer-v53.js','tool-pages-v59.js','unified-navigation-v56.js']){
   assert.ok(html.includes('/assets/'+asset+'?v=') && sw.includes('/assets/'+asset),'Unbusted script '+asset);
  }

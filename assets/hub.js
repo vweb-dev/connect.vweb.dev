@@ -365,6 +365,8 @@ paletteQuery.addEventListener('keydown',event=>{
 });
 palette.addEventListener('click',event=>{if(event.target===palette)palette.close();});
 window.addEventListener('keydown',event=>{
+ // The command center handles shortcuts first when installed.
+ if(event.defaultPrevented||palette.open||document.activeElement?.isContentEditable)return;
  const typing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
  if(((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k')||
     (event.key==='/'&&!typing&&!event.ctrlKey&&!event.altKey)){

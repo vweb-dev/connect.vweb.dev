@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v166/);
+ assert.match(worker,/vweb-connect-static-v167/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -199,7 +199,7 @@ test('v164 Apps search shortcut follows visible SPA route',()=>{
 test('v164 local artwork preserves accessible decorative image markup',()=>{
  for(const name of ['home','apps','studios','academy']){
   const src='/assets/connect-visuals/'+name+'.webp';
-  const tag=html.match(/<img\b[^>]*>/g).find(t=>t.includes(src));
+  const tag=html.match(/<img\b[^>]*>/g).find(t=>t.includes('connect-v164-art')&&t.includes(src));
   assert.ok(tag?.includes('alt=""') && tag.includes('width="960" height="720"'),name);
   assert.ok(tag.includes(name==='home'?'loading="eager"':'loading="lazy"'),name);
   assert.ok(worker.includes('/assets/connect-visuals/'+name+'.webp'));
@@ -219,4 +219,17 @@ test('v166 section, course and category artwork is available offline',()=>{
  }
  const css='/assets/connect-visuals/sections-v166.css';
  assert.ok(html.includes(css)&&worker.includes(css));
+});
+
+test('v167 homepage has one responsive shortcut grid and cached styles',()=>{
+ const grid=html.match(/<div class="launch-grid">([\s\S]*?)<\/div>/)?.[1];
+ assert.ok(grid);
+ const routes=[...grid.matchAll(/href="\/([\w-]+)"/g)].map(m=>m[1]);
+ assert.equal(routes.length,10);
+ assert.equal(new Set(routes).size,10);
+ for(const route of routes)assert.ok(html.includes('id="page-'+route+'"'));
+ for(const [,src] of grid.matchAll(/src="([^"]+)"/g))assert.ok(worker.includes(src));
+ const css='/assets/workspace-v167.css';
+ assert.ok(html.includes(css)&&worker.includes(css));
+ assert.match(read(css.slice(1)),/prefers-reduced-motion:no-preference/);
 });
