@@ -17,7 +17,7 @@ test('speed test uses the confirmed FAST widget and a comparison to Ookla',()=>{
  assert.match(html,/href="https:\/\/www\.speedtest\.net\/"/);
  assert.doesNotMatch(html,/src="https:\/\/speed\.speedtestcustom\.com\//);
 });
-test('service advertisements have inline illustrations and brand attribution',()=>{
+test('service advertisements have local illustrations and brand attribution',()=>{
  assert.equal((html.match(/class="connect-ad-card"/g)||[]).length,4);
  assert.equal((html.match(/class="connect-ad-illustration"/g)||[]).length,4);
  assert.match(html,/Powered by/);
@@ -30,9 +30,14 @@ test('PWA precache only references committed assets',()=>{
  assert.doesNotMatch(items,/librespeed/);
 });
 
-test('advertisement illustrations do not share SVG gradient identifiers',()=>{
- const ids=[...html.matchAll(/id="connect-ad-gradient-(\d+)"/g)].map(x=>x[1]);
- assert.deepEqual(ids,['1','2','3','4']);
+test('service cards use distinct, offline-ready decorative images',()=>{
+ const images=[...html.matchAll(/<img class="connect-ad-illustration" src="([^"]+)"[^>]*>/g)];
+ assert.deepEqual(images.map(m=>m[1]),['design','build','commerce','automation'].map(name=>'/assets/connect-visuals/service-'+name+'.webp'));
+ for(const [tag,path] of images){
+  assert.match(tag,/alt=""/);
+  assert.match(tag,/loading="lazy"/);
+  assert.ok(sw.includes(path),path);
+ }
 });
 test('release scripts do not inject duplicate discovery searches into unrelated pages',()=>{
  const release=read('assets/connect-release-v80.js');
