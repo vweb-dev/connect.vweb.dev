@@ -49,7 +49,7 @@ test('site shell and PWA cache use consistent current revision',()=>{
  for(const asset of ['app.js','hub.js'])
   assert.match(html,new RegExp('/assets/'+asset+'\\?v=[^\\"]+'),asset);
  assert.match(html,/\/assets\/converter\.js\?v=[^\"]+/);
- assert.ok(html.includes('/assets/style.css?v=157'));
+ assert.ok(html.includes('/assets/style.css?v=159'));
  assert.match(html,/id="hub-offline-catalog"/);
  assert.match(hub,/restoreStaticCatalog/);
 });
