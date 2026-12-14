@@ -80,7 +80,9 @@ function courseThumbnail(source,detail=false){
  const icon=el('span','lms58-thumbnail-fallback',source.icon||'▶');
  if(!source.videoId){wrap.append(icon);return wrap;}
  const img=el('img','lms58-thumbnail-image');
- img.src='https://i.ytimg.com/vi/'+encodeURIComponent(source.videoId)+'/mqdefault.jpg';
+ img.src=['windows11','canva','python','htmlcss','excel'].includes(source.courseId)
+  ? '/assets/connect-visuals/'+source.courseId+'.webp'
+  : 'https://i.ytimg.com/vi/'+encodeURIComponent(source.videoId)+'/mqdefault.jpg';
  img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
  img.width=320;img.height=180;
  img.addEventListener('error',()=>{img.remove();wrap.append(icon);},{once:true});
@@ -182,6 +184,12 @@ for(const [route,name] of Object.entries(sectionTitles)){
  const banner=el('div','connect56-page-banner');
  const copy=el('div','connect56-banner-copy');copy.append(el('strong','',name+' · Quick navigation'),el('span','',route==='apps'?'Browse app categories and official publisher links':'Explore related tools and sub-sections'));
  const btn=el('button','connect56-launch','Explore '+name+' ↑');btn.type='button';btn.dataset.connectSection=route;btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls','connect-nav-sheet');
+ if(route!=='studios'&&route!=='academy'){
+  const art=el('img','section-art');
+  art.alt='';art.width=112;art.height=112;art.loading='lazy';art.decoding='async';
+  art.src='/assets/connect-visuals/'+route+'.webp';
+  banner.append(art);
+ }
  banner.append(copy,btn);page.insertBefore(banner,page.firstChild);
 }
 /* Explicit in-page triggers for apps and other sections. */

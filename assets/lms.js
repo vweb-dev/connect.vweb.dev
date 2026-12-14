@@ -13,7 +13,9 @@
  };
  const bridge=()=>window.ConnectLMS;
  const flat=c=>c.modules.flatMap(m=>m.lessons.map((l,i)=>({title:l[0],seconds:l[1],module:m.title,index:i})));
- const cover=c=>'https://i.ytimg.com/vi/'+encodeURIComponent(c.videoId)+'/hqdefault.jpg';
+ const cover=c=>['windows11','canva','python','htmlcss','excel'].includes(c.id)
+  ? '/assets/connect-visuals/'+c.id+'.webp'
+  : 'https://i.ytimg.com/vi/'+encodeURIComponent(c.videoId)+'/hqdefault.jpg';
  const enrolled=(s,c)=>s.enrolled.includes(c.id)||(s.completed[c.id]?.length||0)>0||
     typeof s.position[c.id]==='number'||!!s.notes[c.id];
  const progress=(s,c)=>{

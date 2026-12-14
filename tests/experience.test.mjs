@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v165/);
+ assert.match(worker,/vweb-connect-static-v166/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -155,7 +155,7 @@ test('v160 Academy counts unique valid lessons and resumes unfinished work',()=>
  assert.match(lms,/search\.split\(\/\\s\+\/\)\.every/);
  assert.match(lms,/lms-catalog-count'\)\.setAttribute\('aria-live','polite'\)/);
  assert.match(lmsCss,/v160 Academy: accessible course discovery/);
- assert.match(html,/\/assets\/lms\.js\?v=160/);
+ assert.match(html,/\/assets\/lms\.js\?v=166/);
  assert.match(html,/\/assets\/lms\.css\?v=160/);
 });
 
@@ -208,4 +208,15 @@ test('v164 local artwork preserves accessible decorative image markup',()=>{
  assert.ok(html.includes('href="'+css+'"') && worker.includes(css));
  assert.ok(html.includes('connect-v164-title'));
  assert.ok(html.includes('connect-v164-academy'));
+});
+
+test('v166 section, course and category artwork is available offline',()=>{
+ const names='network qr convert ai pc daily play offers community dashboard account offline windows11 canva python htmlcss excel practice quick developer design files activation system'.split(' ');
+ for(const name of names){
+  const path='/assets/connect-visuals/'+name+'.webp';
+  assert.ok(worker.includes(path),path);
+  assert.equal(readFileSync(new URL('..'+path,import.meta.url)).toString('ascii',8,12),'WEBP');
+ }
+ const css='/assets/connect-visuals/sections-v166.css';
+ assert.ok(html.includes(css)&&worker.includes(css));
 });

@@ -72,6 +72,12 @@ const groups=[
   T('speed-test','Internet Speed Test','Download, upload, ping and jitter','/network','focus','connect-speed-start')
  ]}
 ];
+function categoryArt(group,style){
+ const img=element('img',style+' category-art');
+ img.src='/assets/connect-visuals/'+group.id+'.webp';
+ img.alt='';img.loading='lazy';img.decoding='async';img.width=40;img.height=40;
+ return img;
+}
 const all=groups.flatMap(group=>group.items.map(item=>({...item,group:group.id,groupName:group.title,groupIcon:group.icon})));
 const byId=new Map(all.map(item=>[item.id,item]));
 let saved=[];try{saved=JSON.parse(localStorage.getItem('connect.tools.pins.v53')||'[]');if(!Array.isArray(saved))saved=[];}catch{}saved=saved.filter(id=>byId.has(id)).slice(0,24);
@@ -111,7 +117,7 @@ function desk57RenderRail(){
  desk57Rail.append(element('div','desk57-rail-label','TOOL CATEGORIES'));
  for(const group of groups){
   const button=element('button','desk57-rail-item'+(currentGroup?.id===group.id?' is-selected':''));button.type='button';button.setAttribute('aria-pressed',String(currentGroup?.id===group.id&&stage!=='groups'));
-  const icon=element('span','desk57-rail-icon',group.icon);
+  const icon=categoryArt(group,'desk57-rail-icon');
   const copy=element('span','desk57-rail-copy');copy.append(element('strong','',group.title),element('small','',count(group.items.length)));
   button.append(icon,copy);
   button.addEventListener('click',()=>{currentGroup=group;currentItem=null;stage='list';search.value='';render();content.scrollTop=0;});
@@ -132,7 +138,7 @@ function render(){
   content.append(element('div','ct53-section-label','ALL CATEGORIES'));
   groups.forEach(group=>{
    const button=element('button','ct53-row ct53-category');
-   button.type='button';button.append(element('span','ct53-row-symbol',group.icon));
+   button.type='button';button.append(categoryArt(group,'ct53-row-symbol'));
    const copy=element('span','ct53-row-body');copy.append(element('strong','',group.title),element('small','',group.subtitle+' · '+count(group.items.length)));
    button.append(copy,element('span','ct53-chevron','›'));button.addEventListener('click',()=>{stage='list';currentGroup=group;render();});
    content.append(button);

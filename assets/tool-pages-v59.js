@@ -151,6 +151,12 @@
   if(!block){block=el('section','tool59-directory');block.id='connect-tool59-directory';page.prepend(block);}
   const title=area==='tools'?'All Connect Tools':(categories[area]||'Tools');
   block.replaceChildren(el('div','overline','BROWSE · SEARCH · OPEN'),el('h1','',title),el('p','','Find exactly what you need, then work in a dedicated page. No unrelated tools or extra scrolling.'));
+  if(area!=='tools'){
+   const art=el('img','directory-art');
+   art.src='/assets/connect-visuals/'+area+'.webp';
+   art.alt='';art.width=96;art.height=96;art.decoding='async';art.loading='lazy';
+   block.prepend(art);
+  }
   const form=el('form','tool60-search');
   form.setAttribute('role','search');
   const label=el('label','visually-hidden','Search '+title);label.htmlFor='tool60-search-input';
@@ -191,6 +197,12 @@
    if(area!=='tools')return;
    for(const key of ['all',...groups]){
     const button=el('button','tool60-chip'+(selected===key?' selected':''),key==='all'?'All '+catalog.length:names[key]||key);
+    if(names[key]){
+     const art=el('img','category-art');
+     art.src='/assets/connect-visuals/'+key+'.webp';
+     art.alt='';art.width=28;art.height=28;art.loading='lazy';art.decoding='async';
+     button.prepend(art);
+    }
     button.type='button';button.setAttribute('aria-pressed',String(selected===key));
     button.addEventListener('click',()=>{selected=key;limit=12;render();});
     chips.append(button);
