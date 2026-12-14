@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v162/);
+ assert.match(worker,/vweb-connect-static-v163/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -186,4 +186,12 @@ test('v162 premium Academy reading ignores out-of-order API responses',()=>{
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(html,/\/assets\/academy-studio-v3\.js\?v=162/);
  assert.match(html,/\/assets\/academy-studio-v3\.css\?v=162/);
+});
+
+test('v163 Apps search shortcut follows visible SPA route',()=>{
+ const apps=read('assets/apps-studio-v56.js');
+ assert.match(apps,/document\.getElementById\('page-apps'\)\?\.hidden!==false/);
+ assert.doesNotMatch(apps,/location\.pathname!=='\/apps'/);
+ assert.match(apps,/event\.preventDefault\(\);\$\('hub-app-search'\)\.focus\(\)/);
+ assert.match(html,/\/assets\/apps-studio-v56\.js\?v=163/);
 });
