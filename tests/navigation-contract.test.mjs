@@ -42,7 +42,7 @@ test('service worker requires a valid cached HTML shell before activation',()=>{
  assert.match(sw,/shell\.headers\.get\('content-type'\)/);
  assert.match(sw,/cache\.put\(OFFLINE_SHELL,shell\)/);
  assert.match(sw,/cache\.match\(OFFLINE_SHELL\)/);
- assert.match(sw,/vweb-connect-static-v148/);
+ assert.match(sw,/vweb-connect-static-v161/);
 });
 test('49+ dedicated tool paths are unique and have compatible targets',()=>{
  assert.ok(catalog.tools.length>=49);
@@ -101,14 +101,14 @@ test('Academy listens to path-based SPA events',()=>{
  const academy=file('assets/lms.js');
  assert.match(academy,/const onAcademyRoute=/);
  assert.match(academy,/addEventListener\('connect:routechange',syncAcademyRoute\)/);
- assert.match(html,/\/assets\/lms\.js\?v=142/);
+ assert.match(html,/\/assets\/lms\.js\?v=160/);
 });
 
 test('PDF Studio exposes accessible operation selection states',()=>{
  const converter=file('assets/converter.js');
  assert.match(converter,/setAttribute\('aria-pressed',String\(btn\.dataset\.pdfMode===pdfMode\)\)/);
  assert.match(converter,/other\.setAttribute\('aria-pressed',String\(active\)\)/);
- assert.match(html,/\/assets\/converter\.js\?v=145/);
+ assert.match(html,/\/assets\/converter\.js\?v=159/);
 });
 
 test('PDF mode handlers use the multi-element selector without runtime crash',()=>{
@@ -177,14 +177,14 @@ test('ArtCraft Studio is listed as a web design app with clear external service 
  assert.equal(app.category,'Design');
  assert.equal(app.kind,'Web App');
  assert.equal(app.open,'https://app.getartcraft.com/');
- assert.match(app.desc,/paid credits/i);
+ assert.match(app.desc,/credits or external compute/i);
  assert.ok(app.tags.includes('3d')&&app.tags.includes('video'));
 });
 
 test('Apps Directory v148 supports shareable filters and deep links',()=>{
  const source=file('assets/apps-studio-v56.js');
  assert.match(html,/\/assets\/apps-studio-v56\.js\?v=148/);
- assert.match(html,/\/assets\/style\.css\?v=148/);
+ assert.match(html,/\/assets\/style\.css\?v=159/);
  assert.match(source,/const linkedApp=apps\.find/);
  assert.match(source,/url\.searchParams\.set\('category',category\)/);
  assert.match(source,/url\.searchParams\.set\('kind',kind\)/);
