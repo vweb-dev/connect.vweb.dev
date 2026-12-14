@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v160/);
+ assert.match(worker,/vweb-connect-static-v161/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -157,4 +157,19 @@ test('v160 Academy counts unique valid lessons and resumes unfinished work',()=>
  assert.match(lmsCss,/v160 Academy: accessible course discovery/);
  assert.match(html,/\/assets\/lms\.js\?v=160/);
  assert.match(html,/\/assets\/lms\.css\?v=160/);
+});
+
+test('v161 Typing and Mouse practice completion and timing checks',()=>{
+ const typing=read('assets/connect-typing-course.js');
+ const mouse=read('assets/connect-mouse-course.js');
+ assert.match(typing,/const passed=s=>lessons\.reduce/);
+ assert.match(mouse,/const passed=s=>lessons\.reduce/);
+ assert.match(typing,/Number\(s\[i\]\.accuracy\)>=90/);
+ assert.match(mouse,/Number\(s\[i\]\.accuracy\)>=90/);
+ assert.match(typing,/Best: /);
+ assert.match(mouse,/function startSession\(\)/);
+ assert.match(mouse,/function miss\(\).*startSession\(\)/);
+ assert.match(mouse,/const latest=\{accuracy,seconds:/);
+ assert.match(html,/\/assets\/connect-typing-course\.js\?v=161/);
+ assert.match(html,/\/assets\/connect-mouse-course\.js\?v=161/);
 });
