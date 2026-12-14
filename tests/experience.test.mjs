@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v163/);
+ assert.match(worker,/vweb-connect-static-v164/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -188,10 +188,24 @@ test('v162 premium Academy reading ignores out-of-order API responses',()=>{
  assert.match(html,/\/assets\/academy-studio-v3\.css\?v=162/);
 });
 
-test('v163 Apps search shortcut follows visible SPA route',()=>{
+test('v164 Apps search shortcut follows visible SPA route',()=>{
  const apps=read('assets/apps-studio-v56.js');
  assert.match(apps,/document\.getElementById\('page-apps'\)\?\.hidden!==false/);
- assert.match(apps,/document\.getElementById\('page-apps'\)\?\.hidden!==false/);
- assert.match(apps,/event\.preventDefault\(\);\$\('hub-app-search'\)\.focus\(\)/);
- assert.match(html,/\/assets\/apps-studio-v56\.js\?v=163/);
+ assert.match(apps,/event\.preventDefault\(\);event\.stopPropagation\(\);\$\('hub-app-search'\)\.focus\(\)/);
+ assert.match(html,/\/assets\/apps-studio-v56\.js\?v=164/);
+});
+
+
+test('v164 local artwork preserves accessible decorative image markup',()=>{
+ for(const name of ['home','apps','studios','academy']){
+  const src='/assets/connect-visuals/'+name+'.webp';
+  const tag=html.match(/<img\b[^>]*>/g).find(t=>t.includes(src));
+  assert.ok(tag?.includes('alt=""') && tag.includes('width="960" height="720"'),name);
+  assert.ok(tag.includes(name==='home'?'loading="eager"':'loading="lazy"'),name);
+  assert.ok(worker.includes('/assets/connect-visuals/'+name+'.webp'));
+ }
+ const css='/assets/connect-visuals/visuals-v164.css';
+ assert.ok(html.includes('href="'+css+'"') && worker.includes(css));
+ assert.ok(html.includes('connect-v164-title'));
+ assert.ok(html.includes('connect-v164-academy'));
 });

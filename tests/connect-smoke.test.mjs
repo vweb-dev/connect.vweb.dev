@@ -56,23 +56,23 @@ test('search and individual routes use the same registry',()=>{
  assert.ok(hub.includes('function searchIndex(query)'));
  assert.ok(tool.includes('function directory(area)'));
 });
-test('new shell and scripts use v60 assets',()=>{
+test('shell uses the current cache and versioned scripts',()=>{
  const sw=read('sw.js');
- assert.ok(sw.includes("vweb-connect-static-v81"));
+ assert.ok(sw.includes("vweb-connect-static-v164"));
  for(const asset of ['app.js','hub.js','tools-explorer-v53.js','tool-pages-v59.js','unified-navigation-v56.js']){
-  assert.ok(html.includes('/assets/'+asset+'?v=60'),'Unbusted script '+asset);
+  assert.ok(html.includes('/assets/'+asset+'?v=') && sw.includes('/assets/'+asset),'Unbusted script '+asset);
  }
 });
 
 
 test('search ranks real matching workspaces and returns canonical tool URLs',()=>{
- const hub=read('assets/hub.js'),start=hub.indexOf('const searchToolRegistry='),end=hub.indexOf('function renderGlobalSearch(){',start);
+ const hub=read('assets/hub.js'),start=hub.indexOf('function searchIndex(query)'),end=hub.indexOf('function renderGlobalSearch(){',start);
  assert.ok(start>=0&&end>start,'Search helper source missing');
  const data=JSON.parse(read('data/connect-hub.json'));
- const search=new Function('$','data',hub.slice(start,end)+';return searchIndex;')(
-  ()=>({textContent:read('data/tool-routes.json')}),data
+ const search=new Function('window','data',hub.slice(start,end)+';return searchIndex;')(
+  {ConnectToolRoutes:JSON.parse(read('data/tool-routes.json'))},data
  );
- const checks=[['qr wifi','/qr/wifi'],['json formatter','/tools/json-formatter'],['windows activation','/windows/activation'],['pdf','/convert/pdf'],['Power Tools','/apps']];
+ const checks=[['qr wifi','/qr/wifi'],['json formatter','/tools/json-formatter'],['windows activation','/windows/activation'],['pdf','/convert/pdf'],['ArtCraft Studio','/apps?q=ArtCraft%20Studio']];
  for(const [query,destination] of checks){
   const found=search(query);assert.ok(found.length,'No matches for '+query);
   assert.equal(found[0].destination,destination,'Wrong first result for '+query);

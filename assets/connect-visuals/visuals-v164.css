@@ -1,0 +1,24 @@
+/* Connect v164 — local, decorative artwork; no layout-changing animation. */
+.connect-v164-art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid #55736d;background:#162830;box-shadow:0 10px 28px #07131a38}
+#page-home .hub-hero-aside .connect-v164-art{margin-bottom:10px}
+#page-home .hub-hero-aside{min-width:0}
+#page-apps .hub-page-title.connect-v164-title,#page-studios .hub-page-title.connect-v164-title{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(180px,.6fr);align-items:center;gap:12px 28px;padding:clamp(16px,3vw,30px);margin:12px 0 20px;border:1px solid #435b59;border-radius:22px;background:linear-gradient(130deg,#20363c,#16242d)}
+.connect-v164-title>:not(.connect-v164-art){grid-column:1}
+.connect-v164-title>.connect-v164-art{grid-column:2;grid-row:1/span 3;width:100%;max-width:320px;justify-self:end}
+#page-academy .lms-hero-decoration.connect-v164-academy{display:block;min-width:0;background:none;padding:0;border:0;box-shadow:none}
+#page-academy .connect-v164-academy>.connect-v164-art{width:100%;max-width:420px;margin-inline:auto}
+@media(max-width:800px){
+ #page-home .hub-hero-aside .connect-v164-art{max-width:480px;justify-self:center;align-self:center}
+ #page-academy .lms-hero{flex-direction:column;align-items:stretch}
+ #page-academy .lms-hero-decoration.connect-v164-academy{flex:auto;min-height:0;width:100%}
+ #page-academy .connect-v164-academy>.connect-v164-art{aspect-ratio:16/9;object-position:center 45%}
+}
+@media(max-width:375px){
+ #c31-learning .c31-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #c31-learning .c31-action:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+ #page-apps .hub-page-title.connect-v164-title,#page-studios .hub-page-title.connect-v164-title{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px}
+ .connect-v164-title>.connect-v164-art{grid-column:1;grid-row:auto;justify-self:center;max-width:100%;aspect-ratio:16/9;object-position:center 45%}
+ #page-home .hub-hero-aside .connect-v164-art{aspect-ratio:16/9;object-position:center 45%}
+}

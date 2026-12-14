@@ -116,8 +116,9 @@
  document.addEventListener('keydown',event=>{
   if(event.key!=='/'||event.ctrlKey||event.metaKey||event.altKey||document.getElementById('page-apps')?.hidden!==false)return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable)return;
-  event.preventDefault();$('hub-app-search').focus();
- });
+  // Keep the global command palette from taking focus on the Apps page.
+  event.preventDefault();event.stopPropagation();$('hub-app-search').focus();
+ },true);
  window.ConnectApps={render,apps,categories,recentIds,chooseCategory:(value)=>{category=categories.includes(value)?value:'All';search='';limit=24;saveState();}};
  render();
 })();

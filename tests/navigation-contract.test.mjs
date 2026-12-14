@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-const rootPath = new URL('..',import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const rootPath = fileURLToPath(new URL('..',import.meta.url));
 const file = name => readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const html=file('index.html'),sw=file('sw.js'),app=file('assets/app.js'),mobile=file('assets/mobile-app.js');
 const routes=['home','daily','studios','academy','network','pc','apps','dashboard','convert','tools','qr','ai','play','offers','community','account'];
@@ -42,7 +43,7 @@ test('service worker requires a valid cached HTML shell before activation',()=>{
  assert.match(sw,/shell\.headers\.get\('content-type'\)/);
  assert.match(sw,/cache\.put\(OFFLINE_SHELL,shell\)/);
  assert.match(sw,/cache\.match\(OFFLINE_SHELL\)/);
- assert.match(sw,/vweb-connect-static-v163/);
+ assert.match(sw,/vweb-connect-static-v164/);
 });
 test('49+ dedicated tool paths are unique and have compatible targets',()=>{
  assert.ok(catalog.tools.length>=49);
@@ -183,7 +184,7 @@ test('ArtCraft Studio is listed as a web design app with clear external service 
 
 test('Apps Directory v148 supports shareable filters and deep links',()=>{
  const source=file('assets/apps-studio-v56.js');
- assert.match(html,/\/assets\/apps-studio-v56\.js\?v=163/);
+ assert.match(html,/\/assets\/apps-studio-v56\.js\?v=164/);
  assert.match(html,/\/assets\/style\.css\?v=159/);
  assert.match(source,/const linkedApp=apps\.find/);
  assert.match(source,/url\.searchParams\.set\('category',category\)/);
