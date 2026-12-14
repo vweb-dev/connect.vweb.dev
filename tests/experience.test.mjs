@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v169/);
+ assert.match(worker,/vweb-connect-static-v170/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -232,4 +232,14 @@ test('v167 homepage has one responsive shortcut grid and cached styles',()=>{
  const css='/assets/workspace-v167.css';
  assert.ok(html.includes(css)&&worker.includes(css));
  assert.match(read(css.slice(1)),/prefers-reduced-motion:no-preference/);
+});
+
+test('ASTER Multiseat uses local cached artwork and links to trial and pricing',()=>{
+ const section=html.match(/<section [^>]*id="aster-multiseat"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(section);
+ const image='/assets/connect-visuals/aster.webp';
+ assert.ok(section.includes(image)&&worker.includes(image));
+ for(const path of ['en#download','en/pricing']){
+  assert.ok(section.includes('href="https://aster.vweb.dev/'+path+'" target="_blank" rel="noopener noreferrer"'));
+ }
 });

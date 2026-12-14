@@ -156,3 +156,28 @@ main:has(#page-home:not([hidden]))>.connect-brand-promos{width:100%;max-width:no
  #page-home #connect-practice-shortcuts h2{min-height:48px}
  #page-home .hub-home-heading{flex-wrap:wrap;gap:6px}
 }
+
+/* ASTER Multiseat */
+#page-home>.aster-feature{
+ order:-1;display:grid;grid-template-columns:1.1fr 1fr;
+ align-items:center;margin:0 0 16px;overflow:hidden;
+ border:1px solid #386057;border-radius:20px;
+ background:linear-gradient(110deg,#142d33,#001919 60%);
+}
+.aster-copy{min-width:0;padding:clamp(22px,3cqi,42px)}
+.aster-copy h2{margin:8px 0 12px;font-size:clamp(1.65rem,3.3cqi,3rem);line-height:1.1;letter-spacing:-.035em;color:var(--workspace-ink)}
+.aster-copy h2 span{color:#a3ead8}
+.aster-copy p{max-width:52ch;margin:0;font-size:clamp(.94rem,1.26cqi,1.08rem);line-height:1.55;color:#d0dfe0}
+.aster-feature img{display:block;width:100%;height:auto;aspect-ratio:16/9;mask-image:linear-gradient(to right,transparent,#000 5%)}
+.aster-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.aster-actions a{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border-radius:11px;border:1px solid #65837e;font-size:.9rem;font-weight:700;color:#edfaf6;text-decoration:none}
+.aster-actions a:first-child{background:var(--workspace-gold);color:#261f14;border-color:transparent}
+.aster-actions a:is(:hover,:focus-visible){background:#a3ead8;color:#122725}
+@container(max-width:740px){
+ #page-home>.aster-feature{grid-template-columns:minmax(0,1fr);background:linear-gradient(#142d33,#001919 68%)}
+ .aster-copy{padding:20px}
+ .aster-feature img{width:min(100%,480px);justify-self:center;mask-image:linear-gradient(transparent,#000 14%)}
+}
+@container(max-width:370px){
+ .aster-actions a{flex:1 1 100%}
+}
