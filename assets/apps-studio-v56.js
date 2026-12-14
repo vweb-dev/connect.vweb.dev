@@ -114,7 +114,7 @@
   clear.addEventListener('click',()=>{const data=stored();data.recentApps=[];try{localStorage.setItem(key,JSON.stringify(data));}catch{}clear.hidden=true;render();});controls.append(clear);
  }
  document.addEventListener('keydown',event=>{
-  if(event.key!=='/'||event.ctrlKey||event.metaKey||event.altKey||location.pathname!=='/apps')return;
+  if(event.key!=='/'||event.ctrlKey||event.metaKey||event.altKey||document.getElementById('page-apps')?.hidden!==false)return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable)return;
   event.preventDefault();$('hub-app-search').focus();
  });
