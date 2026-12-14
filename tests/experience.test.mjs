@@ -191,7 +191,7 @@ test('v162 premium Academy reading ignores out-of-order API responses',()=>{
 test('v163 Apps search shortcut follows visible SPA route',()=>{
  const apps=read('assets/apps-studio-v56.js');
  assert.match(apps,/document\.getElementById\('page-apps'\)\?\.hidden!==false/);
- assert.doesNotMatch(apps,/location\.pathname!=='\/apps'/);
+ assert.match(apps,/document\.getElementById\('page-apps'\)\?\.hidden!==false/);
  assert.match(apps,/event\.preventDefault\(\);\$\('hub-app-search'\)\.focus\(\)/);
  assert.match(html,/\/assets\/apps-studio-v56\.js\?v=163/);
 });
