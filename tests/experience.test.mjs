@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v161/);
+ assert.match(worker,/vweb-connect-static-v162/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -172,4 +172,18 @@ test('v161 Typing and Mouse practice completion and timing checks',()=>{
  assert.match(mouse,/const latest=\{accuracy,seconds:/);
  assert.match(html,/\/assets\/connect-typing-course\.js\?v=161/);
  assert.match(html,/\/assets\/connect-mouse-course\.js\?v=161/);
+});
+
+test('v162 premium Academy reading ignores out-of-order API responses',()=>{
+ const source=read('assets/academy-studio-v3.js');
+ const css=read('assets/academy-studio-v3.css');
+ assert.match(source,/let dictionaryQuery=0,bookQuery=0/);
+ assert.match(source,/const queryId=\+\+dictionaryQuery/);
+ assert.match(source,/const queryId=\+\+bookQuery/);
+ assert.ok((source.match(/queryId!==dictionaryQuery/g)||[]).length>=4);
+ assert.ok((source.match(/queryId!==bookQuery/g)||[]).length>=3);
+ assert.match(css,/Premium Web v162/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(html,/\/assets\/academy-studio-v3\.js\?v=162/);
+ assert.match(html,/\/assets\/academy-studio-v3\.css\?v=162/);
 });
