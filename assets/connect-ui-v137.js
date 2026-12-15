@@ -94,13 +94,23 @@
  if(shortcuts)shortcuts.after(section);else home.querySelector('.hub-hero')?.after(section);
  function draw(){
   const items=read();list.replaceChildren();
-  section.hidden=items.length===0;
+
   items.forEach(id=>{
    const a=document.createElement('a');a.href='/'+id;
    const label=document.createElement('span');label.textContent=routes[id];
    const arrow=document.createElement('b');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');
    a.append(label,arrow);list.append(a);
   });
+  try{
+   const paths=JSON.parse(localStorage.getItem('connect21-recent')||'[]');
+   if(Array.isArray(paths))for(const path of new Set(paths.slice(0,10))){
+    if(typeof path!=='string'||!/^\/(tools|qr|convert|academy|daily|network|ai|windows)\/[\w/-]+$/.test(path))continue;
+    const link=document.createElement('a');link.href=path;
+    link.textContent=path.slice(1).replaceAll('-',' ').replaceAll('/',' / ').replace(/\b\w/g,c=>c.toUpperCase());
+    list.append(link);
+   }
+  }catch(_){}
+  section.hidden=!list.childElementCount;
  }
  function record(){
   const id=route();
@@ -110,9 +120,10 @@
   draw();
  }
  clear.addEventListener('click',()=>{
-  try{localStorage.removeItem(key)}catch(_){}
+  try{localStorage.removeItem(key);localStorage.removeItem("connect21-recent")}catch(_){}
   draw();
  });
+ window.addEventListener('connect:recent-tools',draw);
  window.addEventListener('connect:routechange',record);
  window.addEventListener('popstate',record);
  window.addEventListener('hashchange',record);

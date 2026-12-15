@@ -101,7 +101,7 @@ window.addEventListener('appinstalled',function(){$('#install').hidden=true;});
 // Campaign inventory is first-party only; no third-party ad tracking.
 var campaigns=[
  {tag:'HOSTING PARTNER',title:'Hostinger hosting',desc:'Explore hosting and website setup through VWEB.DEV.',href:'https://vweb.dev',cta:'Learn more'},
- {tag:'SOFTWARE',title:'ASTER Multiseat',desc:'See how independent multi-user workstations can help teams.',href:'https://aster.vweb.dev',cta:'Explore ASTER'},
+ {tag:'SOFTWARE',title:'ASTER Multiseat',desc:'See how independent multi-user workstations can help teams.',href:'https://asterofficial.com',cta:'Explore ASTER'},
  {tag:'SELL ONLINE',title:'Start a Shopify store',desc:'A custom storefront, product catalogue and store support.',href:'https://vweb.dev',cta:'Our Shopify services'}
 ];
 $('#home-promotions').replaceChildren();
@@ -116,7 +116,7 @@ campaigns.forEach(function(c){
 
 // Curated destinations. No unverified coupon codes or exaggerated discounts.
 var offers=[
-{id:'aster',title:'ASTER Multiseat',category:'Software',description:'Licenses and solutions for multiple independent workstations from a single PC.',url:'https://aster.vweb.dev',cta:'View ASTER',note:'VWEB.DEV'},
+{id:'aster',title:'ASTER Multiseat',category:'Software',description:'Licenses and solutions for multiple independent workstations from a single PC.',url:'https://asterofficial.com',cta:'View ASTER',note:'VWEB.DEV'},
 {id:'shopify',title:'Shopify Store Services',category:'Business',description:'Store launches, theme customization, migrations, catalogues and ongoing support.',url:'https://vweb.dev',cta:'Explore service',note:'VWEB.DEV'},
 {id:'hostinger',title:'Hostinger Partner Services',category:'Hosting',description:'Get help selecting hosting, domains and websites. Ask about currently eligible partner offers.',url:'https://vweb.dev',cta:'Ask for offer',note:'Partner service'},
 {id:'daraz',title:'Daraz Shopping',category:'Shopping',description:'Explore the Daraz marketplace. Affiliate links and verified coupons may be added later.',url:'https://www.daraz.pk/',cta:'Visit Daraz',note:'Marketplace'},

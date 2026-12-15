@@ -62,6 +62,10 @@ function favButton(id){
 function appCard(item){
  const c=el('article','hub-app-card');
  const mark=el('div','hub-app-mark',item.initial||'◧');
+ if(['powertoys','vert','7zip','vscode'].includes(item.id)){
+  const logo=el('img');logo.alt='';logo.width=logo.height=32;logo.loading='lazy';logo.src='/assets/connect-visuals/'+item.id+'.png';
+  logo.onerror=()=>mark.textContent=item.initial||item.name[0];mark.replaceChildren(logo);
+ }
  const title=el('h3','',item.name);
  const d=el('p','',item.desc);
  const meta=el('div','hub-app-meta');
@@ -106,7 +110,11 @@ function renderHome(){
  $('#hub-count-courses').textContent=String(data.courses.length);
  $('#hub-count-tools').textContent=String(quickToolIndex.length);
  const root=$('#hub-home-studios');clear(root);
- data.studios.slice(0,4).forEach(item=>root.append(studioCard(item)));
+ data.studios.slice(0,4).forEach(item=>{
+  const card=studioCard(item);
+  card.dataset.studio=item.id;
+  root.append(card);
+ });
  const apps=$('#hub-home-apps');clear(apps);
  ['powertoys','vert','7zip','vscode'].forEach(id=>{
   const item=data.apps.find(x=>x.id===id);if(item)apps.append(appCard(item));
@@ -122,6 +130,7 @@ function renderHome(){
   card.append(cover);
   const detail=el('div');detail.append(el('small','',course.provider+' · '+course.level),
    el('strong','',course.title),el('span','',done+' / '+lessons.length+' lessons completed'));
+  const progress=el("progress","course-meter");progress.max=lessons.length||1;progress.value=done;progress.setAttribute("aria-hidden","true");detail.append(progress);
   card.append(detail,el('b','','↗'));
   card.addEventListener('click',()=>{setCourse(course.id,true);location.hash='#academy';startLesson(lessonIndex);});
   study.append(card);

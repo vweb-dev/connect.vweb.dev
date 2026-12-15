@@ -181,3 +181,31 @@ main:has(#page-home:not([hidden]))>.connect-brand-promos{width:100%;max-width:no
 @container(max-width:370px){
  .aster-actions a{flex:1 1 100%}
 }
+
+/* Homepage shortcuts, studio artwork and learning progress */
+.side .nav a[data-nav] svg{flex:none;color:#9edace}
+.side .nav a[data-nav]:is(:hover,.active) svg{color:var(--workspace-gold)}
+#page-home .hub-home-heading{margin:clamp(12px,2cqi,26px) 0 14px}
+#page-home .cx137-recent-links a{overflow-wrap:anywhere;min-width:0}
+#page-home .hub-app-mark:has(img){background:#11212d;border-color:#38545a}
+.hub-app-mark img{object-fit:contain}
+#hub-home-courses .course-meter{display:block;width:100%;height:5px;margin-top:9px;border:0;border-radius:8px;overflow:hidden;background:#435356;accent-color:#99e3cf}
+.course-meter::-webkit-progress-bar{background:#435356}
+.course-meter::-webkit-progress-value{background:#99e3cf}
+.course-meter::-moz-progress-bar{background:#99e3cf}
+#hub-home-courses .hub-learning-card>div{min-width:0;flex:1}
+#hub-home-studios .hub-studio-icon{width:56px;height:56px;flex:none;font-size:0;background:radial-gradient(at top,#235657,#10202e);border-color:#45686b}
+#hub-home-studios .hub-studio-icon:after{content:"";width:38px;height:38px;display:block;background:center/contain no-repeat var(--art)}
+[data-studio="image"]{--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='6' width='36' height='28' rx='5' fill='%230f2537' stroke='%239fecd8' stroke-width='2'/%3E%3Ccircle cx='28' cy='14' r='4' fill='%23ffd383'/%3E%3Cpath fill='%234face7' d='M5 30l10-16 12 16z'/%3E%3Cpath fill='%237ee7c1' d='M12 30l14-10 9 10z'/%3E%3C/svg%3E")}
+[data-studio="pdf"]{--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff1d8' d='M9 2h15l9 9v26H9z'/%3E%3Cpath fill='%23eabc73' d='M24 2v10h9z'/%3E%3Crect fill='%23bf4239' x='3' y='17' width='29' height='15' rx='3'/%3E%3Ctext x='7' y='28' fill='white' font-family='Arial' font-weight='bold' font-size='10'%3EPDF%3C/text%3E%3C/svg%3E")}
+[data-studio="media"]{--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23152c3c' stroke='%2381ead3' stroke-width='3'/%3E%3Cpath fill='%23ffcc7a' d='M15 10l15 10-15 10z'/%3E%3C/svg%3E")}
+[data-studio="developer"]{--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%2381ead3' stroke-width='3' d='M12 11L3 20l9 9m16-18 9 9-9 9'/%3E%3Cpath stroke='%23ffcc7a' stroke-width='3' d='M23 6l-6 28'/%3E%3C/svg%3E")}
+@container(min-width:900px){
+ #page-home .launch-grid a{padding:13px 14px;gap:8px}
+ #page-home .launch-grid img{width:60px;height:60px}
+ #page-home .aster-copy h2{font-size:clamp(2rem,3.6cqi,3.25rem)}
+ #hub-home-courses .hub-learning-poster{width:clamp(126px,10cqi,148px);height:auto;aspect-ratio:16/9;object-fit:cover}
+}
+.workspace footer{background:linear-gradient(115deg,#13232c,#10161f);border-top:1px solid #385058;gap:18px;flex-wrap:wrap}
+.workspace footer .connect-links{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px}
+.workspace footer .connect-links a{display:inline-flex;align-items:center;min-height:44px}
