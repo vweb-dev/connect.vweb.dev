@@ -5,8 +5,8 @@
 
 | Attribute | Detected value |
 |---|---|
-| Latest source revision | `3a0698554a04` |
-| Tracked files reviewed | 239 |
+| Latest source revision | `19517a2ec3c9` |
+| Tracked files reviewed | 243 |
 | Framework and platform indicators | PHP / Composer  /  PWA |
 | Source file types | JavaScript (55), CSS (52), PHP (23), Python (5), JSON (3), HTML (3) |
 | Main directories | assets, docs, api, tests, scripts, ops, db |
