@@ -4,6 +4,7 @@
 const KEY='vweb.connect20.v1';
 const WORKSPACE='connect30-favorites';
 const SAVED='connect-command-saved-v1';
+const DAYS='connect.study.days.v1';
 const DESK='connect.desk.v1';
 const MAX_FILE=1024*1024;
 const scopedFields=['favorites','pinnedTools','enrolled','bookmarks','assessments','completed','position','notes','recent'];
@@ -53,6 +54,7 @@ function currentSnapshot(){
  return {
   format:'vweb-connect-backup',version:1,created:new Date().toISOString(),
   learning:isRecord(progress)?Object.fromEntries(scopedFields.filter(k=>own(progress,k)).map(k=>[k,progress[k]])):{},
+  studyDays:readJSON(DAYS)||[],
   desk:readJSON(DESK)||undefined,
   workspace:Array.isArray(readJSON(WORKSPACE))?readJSON(WORKSPACE):[],
   saved:Array.isArray(readJSON(SAVED))?readJSON(SAVED):[]
@@ -73,6 +75,10 @@ async function importBackup(file){
  try{
   backup=JSON.parse(await file.text());
   if(!isRecord(backup)||backup.format!=='vweb-connect-backup'||backup.version!==1)throw Error('Unsupported backup version.');
+  if(own(backup,'studyDays')){
+   if(!validStrings(backup.studyDays,3660)||backup.studyDays.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d))throw Error('Invalid study activity dates.');
+   backup.studyDays=[...new Set(backup.studyDays)].sort();
+  }
   if(own(backup,'desk')){
    const d=backup.desk;
    if(!isRecord(d)||typeof d.name!=='string'||d.name.length>32||!['dark','light','system'].includes(d.theme)||
@@ -94,6 +100,7 @@ async function importBackup(file){
  Object.assign(learning,backup.learning);
  try{
   const changes=[[KEY,JSON.stringify(learning)],[WORKSPACE,JSON.stringify(backup.workspace)],[SAVED,JSON.stringify(backup.saved)]];
+  if(backup.studyDays)changes.push([DAYS,JSON.stringify(backup.studyDays)]);
   if(backup.desk)changes.push([DESK,JSON.stringify(backup.desk)]);
   const before=changes.map(([key])=>[key,localStorage.getItem(key)]);
   try{for(const [key,value] of changes)localStorage.setItem(key,value)}

@@ -90,3 +90,15 @@ test('classroom is a single-course focus view with explicit return navigation',(
 });
 
 test('classroom focuses on a single course',()=>{assert.ok(html.includes('id="lms-course-switcher-legacy" hidden'));assert.ok(html.includes('id="lms-back-to-courses"'));assert.ok(html.includes('id="lms-syllabus-course"'));assert.match(lms,/lms-back-to-courses/);});
+
+test('Academy milestones use local activities, valid lessons and optional backup dates',()=>{
+ const learning=read('assets/learning-v176.js'),vault=read('assets/connect-data-vault-v127.js');
+ for(const file of ['learning-v176.js','learning-v176.css']){
+  assert.ok(html.includes('/assets/'+file)&&worker.includes('/assets/'+file));
+ }
+ assert.ok(learning.includes('done.size===total'));
+ assert.ok(learning.includes('Not an accredited certificate'));
+ assert.ok(learning.includes('connect.study.days.v1')&&vault.includes('connect.study.days.v1'));
+ assert.ok(vault.includes('if(backup.studyDays)changes.push'));
+ assert.ok(lms.includes('Correct answer')&&lms.includes('Your answer'));
+});

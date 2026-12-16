@@ -276,7 +276,11 @@
      'Mastered! Every answer is correct. Your score is saved locally.':
      'Good practice. Review the answers and try again when ready.'));
    questions.forEach((q,i)=>{
-    const line=node('p','lms-quiz-detail',(i+1)+'. '+q.q+' — '+q.a[q.c]);
+    const correct=active.answers[i]===q.c;
+    const line=node('div','quiz-review176');
+    line.append(node('strong','',(i+1)+'. '+q.q),
+     node('p','', (correct?'Correct · ':'Your answer · ')+q.a[active.answers[i]]));
+    if(!correct)line.append(node('p','quiz-key176','Correct answer · '+q.a[q.c]));
     host.append(line);
    });
    const actions=node('div','lms-quiz-actions');actions.append(button('Try again ↻','',()=>{

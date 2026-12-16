@@ -1,0 +1,39 @@
+#learning176{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;margin:18px 0 28px;container-type:inline-size}
+#learning176:empty{display:none}
+#learning176>div,#award176{min-width:0;padding:clamp(16px,2vw,28px);background:linear-gradient(130deg,#1c3140,#131e2b);color:#f7f8f2;border:1px solid #354d5c;border-radius:19px}
+#learning176 .learn-week{background:linear-gradient(145deg,#193d41,#142431 75%)}
+#learning176 small,#award176 small{font-size:11px;letter-spacing:.14em;font-weight:800;color:#efc484}
+#learning176 h2,#award176 h2{font-size:clamp(23px,3cqi,32px);line-height:1.18;margin:8px 0 14px;letter-spacing:-.035em}
+#learning176 p,#award176 p{color:#c1d3de;font-size:14px;line-height:1.55;margin:14px 0 0}
+.learn-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:22px 0}
+.learn-days span{text-align:center;font-size:12px;overflow:hidden;color:#c2d9df}
+.learn-days b{display:grid;place-items:center;aspect-ratio:1;max-width:46px;margin:6px auto 0;background:#12232d;border:1px solid #45656a;border-radius:50%;font-size:14px;color:white}
+.learn-days span:last-child b{border-color:#efc484}
+.learn-days .studied b{background:#94e3cf;color:#0e282c}
+#learning176 h3{font-size:19px;margin:24px 0 12px}
+.learn-badges{display:flex;flex-wrap:wrap;gap:8px}
+.learn-badges span{padding:7px 10px;border-radius:10px;font-size:13px;color:#b9ccd8;border:1px solid #45616e}
+.learn-badges .earned{background:#33312b;border-color:#8b7148;color:#ffda99}
+.learn-row{padding:12px 0;display:flex;align-items:center;gap:14px;border-bottom:1px solid #344858}
+.learn-row>div{min-width:0;flex:1}
+#learning176 .learn-row a{color:#f4f7f7;font-weight:650;overflow-wrap:anywhere;text-decoration:none;font-size:15px}
+#learning176 .learn-row a:hover{text-decoration:underline}
+.learn-row span{font-size:12px;color:#c1d3de}
+.learn-row strong{color:#98ead5;font-size:16px;min-width:46px;text-align:right}
+.learn-row progress{display:block;width:100%;height:6px;border:none;border-radius:8px;overflow:hidden;background:#36505d;margin:8px 0 4px;accent-color:#98ead5}
+.learn-row progress::-webkit-progress-bar{background:#36505d}
+.learn-row progress::-webkit-progress-value{background:#98ead5}
+.learn-row progress::-moz-progress-bar{background:#98ead5}
+#award176{margin:auto;width:min(440px,94vw);max-height:90dvh}
+#award176::backdrop{background:#040b13bc}
+#award176 label{display:grid;gap:8px;margin:16px 0}
+#award176 input{min-width:0;background:#101c27;border:1px solid #557181;border-radius:9px;padding:12px;color:white;font:inherit}
+#award176 button,#learning176 button{min-height:44px;padding:9px 13px;font:inherit;font-weight:650;font-size:14px;background:#edc98c;color:#18212b;border:none;border-radius:10px;cursor:pointer}
+#award176 button[type=button]{background:#354c60;color:white}
+#award176 form>div{display:flex;gap:8px;flex-wrap:wrap}
+#learning176 :focus-visible,#award176 :focus-visible{outline:3px solid #98ead5;outline-offset:3px}
+@media(max-width:1130px){#learning176{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:480px){.learn-row:has(button){flex-direction:column;align-items:stretch}.learn-row{gap:6px}}
+.quiz-review176{padding:14px;margin:10px 0;background:#132732;border:1px solid #3a5262;border-radius:12px;overflow-wrap:anywhere}
+.quiz-review176 p{margin:7px 0 0;color:#d4e5ef}
+.quiz-review176 .quiz-key176{color:#9ee8d6;font-weight:650}

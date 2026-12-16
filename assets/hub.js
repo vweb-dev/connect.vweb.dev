@@ -440,7 +440,7 @@ window.ConnectLMS={
   const prev=state.assessments[id]&&typeof state.assessments[id]==='object'?state.assessments[id]:{};
   const earlier=prev[moduleIndex];
   prev[moduleIndex]={score:Math.max(score,Number(earlier?.score)||0),total,updated:Date.now()};
-  state.assessments[id]=prev;save();emitLearning();
+  state.assessments[id]=prev;save();window.dispatchEvent(new Event('connect:study-day'));emitLearning();
  },
  flat:flatLessons
 };
@@ -537,6 +537,7 @@ $('#hub-lesson-next').addEventListener('click',()=>changeLesson(1));
 $('#hub-lesson-complete').addEventListener('click',()=>{
  const c=selectedCourse();if(!c||playlistId)return;
  const done=completedList(c.id);
+ if(!done.includes(lessonIndex))window.dispatchEvent(new Event('connect:study-day'));
  state.completed[c.id]=done.includes(lessonIndex)?done.filter(x=>x!==lessonIndex):[...done,lessonIndex];
  save();renderCurriculum();renderHome();renderDashboard();emitLearning();
  $('#hub-lesson-complete').textContent=state.completed[c.id].includes(lessonIndex)?'✓ Completed — undo':'✓ Mark lesson complete';

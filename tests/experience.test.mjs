@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v175/);
+ assert.match(worker,/vweb-connect-static-v176/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -155,7 +155,7 @@ test('v160 Academy counts unique valid lessons and resumes unfinished work',()=>
  assert.match(lms,/search\.split\(\/\\s\+\/\)\.every/);
  assert.match(lms,/lms-catalog-count'\)\.setAttribute\('aria-live','polite'\)/);
  assert.match(lmsCss,/v160 Academy: accessible course discovery/);
- assert.match(html,/\/assets\/lms\.js\?v=166/);
+ assert.match(html,/\/assets\/lms\.js\?v=176/);
  assert.match(html,/\/assets\/lms\.css\?v=160/);
 });
 
