@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c141d">
+<title>Image, PDF and CSS tools · VWEB.DEV Connect</title>
+<link rel="stylesheet" href="/assets/studio-v174.css">
+<script src="/assets/studio-v174.js" defer></script>
+</head>
+<body>
+<header><a href="/">← Connect</a><a href="/convert">Convert files ↗</a></header>
+<main>
+ <small>VWEB.DEV CONNECT</small>
+ <h1>Creative tools</h1>
+ <p>Your files stay in this browser. Downloads are saved as new copies.</p>
+ <nav aria-label="Choose a tool"><a href="#image">Image</a><a href="#pdf">PDF</a><a href="#css">CSS</a></nav>
+ <section id="image">
+  <h2>Image watermark &amp; palette</h2>
+  <label>Choose a PNG, JPEG or WebP<input id="art174" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="row"><label>Watermark text<input id="label174" maxlength="80" placeholder="Your name or brand"></label>
+  <label>Position<select id="position174"><option value="right">Bottom right</option><option value="left">Bottom left</option><option value="center">Center</option></select></label></div>
+  <div class="row"><label>Text color<input id="ink174" type="color" value="#ffffff"></label>
+  <label>Opacity<input id="opacity174" type="range" min="5" max="100" value="85"></label></div>
+  <canvas id="preview174" hidden aria-label="Watermarked image preview"></canvas>
+  <div id="palette174" class="row"></div>
+  <output id="image-status174"></output>
+  <button id="save174" disabled>Download PNG ↓</button>
+ </section>
+ <section id="pdf">
+  <h2>PDF page organizer &amp; watermark</h2>
+  <p>Reorder pages or stamp a copy. Use unsigned PDFs without passwords. Interactive forms and bookmarks may be lost when reordering.</p>
+  <label>Choose a PDF up to 30 MB<input id="file174" type="file" accept="application/pdf"></label>
+  <label>Pages in output order<input id="pages174" placeholder="All pages, or try 3, 1-2, 5" maxlength="1500"></label>
+  <label>Watermark text (optional)<input id="stamp174" maxlength="60" placeholder="DRAFT"></label>
+  <div class="row"><label>Rotation<select id="rotate174"><option value="0">Keep original</option><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">90° left</option></select></label>
+  <label>Stamp opacity<input type="range" min="5" max="80" value="22" id="alpha174"></label></div>
+  <output id="pdf-status174"></output>
+  <button id="pdf-save174">Download PDF ↓</button>
+ </section>
+ <section id="css">
+  <h2>CSS gradient generator</h2>
+  <div id="gradient174"></div>
+  <div class="row"><label>Start color<input type="color" value="#185864" id="start174"></label>
+  <label>End color<input type="color" value="#94edca" id="end174"></label>
+  <label>Angle<input type="range" min="0" max="360" value="120" id="angle174"></label></div>
+  <label>CSS<textarea id="code174" readonly rows="3"></textarea></label>
+  <button id="copy174">Copy CSS</button><output id="css-status174"></output>
+ </section>
+</main>
+</body>
+</html>

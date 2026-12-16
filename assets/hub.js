@@ -102,7 +102,18 @@ function studioCard(item){
    if(tab)tab.click();
   });
  });
- c.append(open);return c;
+ c.append(open);
+ const extras=new Map([
+  ['image',['image','Watermark & colors']],
+  ['pdf',['pdf','Organize & stamp PDF']],
+  ['developer',['css','CSS gradients']]
+ ]);
+ if(extras.has(item.id)){
+  const [target,label]=extras.get(item.id);
+  const link=el('a','hub-card-link',label+' ↗');
+  link.href='/studio.html#'+target;c.append(link);
+ }
+ return c;
 }
 function renderHome(){
  $('#hub-count-studios').textContent=String(data.studios.length);

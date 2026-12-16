@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v173/);
+ assert.match(worker,/vweb-connect-static-v175/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -256,4 +256,20 @@ test('Home customization and local branding are available offline',()=>{
   assert.ok(worker.includes('/assets/'+file));
   assert.ok(html.includes('/assets/'+file));
  }
+});
+
+test('Creative tools and Windows setup are reachable and use versioned local assets',()=>{
+ for(const [page,version] of [['studio',174],['setup',175]]){
+  const markup=read(page+'.html');
+  assert.ok(html.includes('/'+page+'.html'));
+  for(const ext of ['js','css']){
+   const file='assets/'+page+'-v'+version+'.'+ext;
+   assert.ok(markup.includes('/'+file)&&worker.includes('/'+file)&&read(file).length>0);
+  }
+ }
+ const setup=read('setup.html');
+ for(const path of ['/windows/winget-installer','/windows/windows-help']){
+  assert.ok(setup.includes(path)&&JSON.parse(read('data/tool-routes.json')).tools.some(t=>t.path===path));
+ }
+ assert.equal(setup.match(/type="checkbox"/g).length,7);
 });

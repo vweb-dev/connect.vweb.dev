@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c141d">
+<title>Windows &amp; ASTER Setup Center · VWEB.DEV Connect</title>
+<meta name="description" content="Plan a shared Windows PC, compare equipment costs and track your ASTER setup on this device.">
+<link rel="stylesheet" href="/assets/studio-v174.css">
+<link rel="stylesheet" href="/assets/setup-v175.css">
+<script defer src="/assets/setup-v175.js"></script>
+</head>
+<body>
+<header><a href="/">← Connect</a><a href="/pc">Windows help ↗</a></header>
+<main>
+<div class="intro">
+ <div><small>WINDOWS &amp; ASTER</small><h1>Plan your setup</h1><p>Compare separate PCs with one shared computer, then check each workstation before you buy.</p></div>
+ <img src="/assets/connect-visuals/aster.webp" alt="Two workstations connected to one PC" width="960" height="540">
+</div>
+<nav aria-label="Setup steps"><a href="#plan">Plan</a><a href="#setup">Setup</a><a href="#help">Help</a></nav>
+<section id="plan">
+ <h2>Compare equipment costs</h2>
+ <p>Enter your own prices in PKR. Use zero for equipment you already own. Blank fields are unknown costs.</p>
+ <form id="estimate">
+ <div class="row"><label>People working at once<select id="seats"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+ <label>Cost per separate PC<input id="pc" type="number" min="0" max="100000000" required placeholder="PKR"></label></div>
+ <div id="diagram" aria-hidden="true"></div>
+ <p id="equipment"></p>
+ <div class="row"><label>Shared PC, including upgrades<input id="host" type="number" min="0" max="100000000" required placeholder="PKR"></label>
+ <label>ASTER license for all seats<input id="license" type="number" min="0" max="100000000" required placeholder="PKR"></label></div>
+ <div class="row"><label>Additional shared setup costs<input id="extras" type="number" min="0" max="100000000" required value="0"></label>
+ <a href="https://asterofficial.com/en/pricing" target="_blank" rel="noopener noreferrer">Check license prices ↗</a></div>
+ <output id="totals" aria-live="polite"></output>
+ </form>
+ <p>Compare the same period for both options. Excludes identical peripherals, energy and maintenance. Include any additional licenses, adapters and cables in your estimate. Seat counts are planning examples, not a compatibility guarantee.</p>
+</section>
+<section id="setup">
+ <h2>Windows setup checklist</h2>
+ <div class="row"><output id="count"></output><progress id="progress" value="0" max="7"></progress></div>
+ <div id="steps">
+ <label><input type="checkbox" value="backup">Back up important files and confirm you can open the backup.</label>
+ <label><input type="checkbox" value="windows">Check the Windows edition, activation and updates in Settings.</label>
+ <label><input type="checkbox" value="drivers">Install drivers from Windows Update or the hardware manufacturer.</label>
+ <label><input type="checkbox" value="apps">Choose the apps for each user and check their licensing terms.</label>
+ <h3>For a shared ASTER PC</h3>
+ <label><input type="checkbox" value="displays">Connect each display, keyboard and mouse. Extend the desktop across screens.</label>
+ <label><input type="checkbox" value="assign">Create separate Windows accounts. Follow the ASTER guide to assign each screen and input device to its workplace.</label>
+ <label><input type="checkbox" value="test">During the trial, sign in at every seat and run your usual apps simultaneously. Test sound, printing and restart behavior.</label>
+ </div>
+ <p id="storage">Checklist saved in this browser. Cost estimates stay on this page.</p>
+ <div class="row"><a href="/windows/winget-installer">Build a software pack ↗</a><a href="https://asterofficial.com/en#download">Try ASTER ↗</a><button id="reset" type="button">Reset checklist</button></div>
+</section>
+<section id="compare">
+ <h2>Compare Windows apps</h2>
+ <p>Choose two apps to compare their features and WinGet package IDs.</p>
+ <div id="comparison" class="row" aria-live="polite">Loading the app directory…</div>
+ <a href="/apps">Open app directory ↗</a>
+</section>
+<section id="help">
+ <h2>Check your hardware</h2>
+ <p id="device"></p>
+ <p>Open Settings → System → About to check installed RAM and processor. Check display outputs and USB ports directly. Performance depends on the combined workload.</p>
+ <label>What needs attention?<select id="issue">
+ <option value="screen">Second display is missing</option><option value="input">Keyboard or mouse controls the wrong seat</option><option value="slow">Apps slow down with several users</option><option value="driver">A device needs a driver</option></select></label>
+ <output id="advice"></output>
+ <h3>Official driver downloads</h3>
+ <p>Check the exact model and Windows version before installing. For laptops, check the laptop maker's support page first.</p>
+ <div class="row"><a href="https://www.intel.com/content/www/us/en/download-center/home.html">Intel Download Center ↗</a><a href="https://www.nvidia.com/en-us/drivers/">NVIDIA Drivers ↗</a></div>
+ <div class="row"><a href="/windows/windows-help">Windows help ↗</a><a href="https://asterofficial.com/en/wiki">Setup guide ↗</a><a href="https://asterofficial.com/en/videos">Videos ↗</a><a href="https://asterofficial.com/en/contact">ASTER support ↗</a></div>
+ <details><summary>Which businesses could use this?</summary><p>For classrooms, reception desks and small offices, test a typical lesson or work shift across all seats. A host restart interrupts everyone, so consider separate PCs for tasks that require independent uptime.</p></details>
+ <details><summary>Does one license cover every app?</summary><p>Check Windows and application licensing separately for simultaneous users. Confirm your chosen ASTER edition and number of workplaces before purchasing.</p></details>
+ <a href="https://asterofficial.com/en/faq">More ASTER questions ↗</a>
+</section>
+</main>
+</body>
+</html>

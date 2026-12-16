@@ -1,0 +1,24 @@
+body{max-width:1024px;padding-bottom:60px}
+.intro{display:grid;grid-template-columns:1fr 46%;align-items:center;background:linear-gradient(110deg,#18353d,#001919 56%);border:1px solid #34605d;border-radius:22px;overflow:hidden}
+.intro div{padding:clamp(20px,4vw,36px)}
+.intro img{width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 12%)}
+h1{line-height:1.04;font-size:clamp(32px,5vw,49px);margin:12px 0 16px}
+#estimate,#steps{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#estimate .row{align-items:end}
+#diagram{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#diagram span{display:grid;place-items:center;width:clamp(52px,10vw,86px);aspect-ratio:1.6;border:2px solid #70c7bb;border-radius:7px;background:linear-gradient(140deg,#22595c,#10282e);color:#cefff1;font-weight:700;box-shadow:0 9px 0 -6px #70c7bb}
+#totals,#advice{display:grid;gap:6px;padding:16px;background:#0c1a23;border-radius:12px;color:#b7d3db}
+#totals strong{color:#a2efda;font-size:clamp(18px,3vw,24px)}
+#steps label{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 12px;background:#10222e;border-radius:10px;cursor:pointer}
+#steps label:has(:checked){background:#153e3d;color:#c1f7e6}
+#steps input{flex:none;width:21px;height:21px;min-height:0;margin:0}
+progress{flex:1;max-width:100%;accent-color:#91e4d0}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+#comparison{align-items:stretch}
+#comparison article{display:flex;flex-direction:column;gap:12px;flex:1 1 260px;min-width:0;padding:14px;border-radius:14px;background:#10222e;overflow-wrap:anywhere}
+#comparison label{flex:none}
+#comparison a{margin-top:auto;justify-content:start}
+#comparison code{color:#9aebda}
+h3{margin:8px 0 0}
+#reset{font-size:14px;color:#f4d6a5;background:#162633;border-color:#74644a}
+@media(max-width:660px){.intro{grid-template-columns:1fr;background:linear-gradient(#18353d,#001919 62%)}.intro img{mask-image:linear-gradient(transparent,#000 14%)}header{margin-bottom:0}.row label{flex-basis:100%}}
