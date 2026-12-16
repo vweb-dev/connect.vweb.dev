@@ -4,6 +4,7 @@
 const KEY='vweb.connect20.v1';
 const WORKSPACE='connect30-favorites';
 const SAVED='connect-command-saved-v1';
+const DESK='connect.desk.v1';
 const MAX_FILE=1024*1024;
 const scopedFields=['favorites','pinnedTools','enrolled','bookmarks','assessments','completed','position','notes','recent'];
 const $=id=>document.getElementById(id);
@@ -52,6 +53,7 @@ function currentSnapshot(){
  return {
   format:'vweb-connect-backup',version:1,created:new Date().toISOString(),
   learning:isRecord(progress)?Object.fromEntries(scopedFields.filter(k=>own(progress,k)).map(k=>[k,progress[k]])):{},
+  desk:readJSON(DESK)||undefined,
   workspace:Array.isArray(readJSON(WORKSPACE))?readJSON(WORKSPACE):[],
   saved:Array.isArray(readJSON(SAVED))?readJSON(SAVED):[]
  };
@@ -61,7 +63,7 @@ function download(){
  const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='connect-backup-'+new Date().toISOString().slice(0,10)+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
- status('Backup exported locally. Keep the file private: it contains your learning notes.');
+ status('Backup exported locally. Keep the file private: it may contain notes, your display name and saved websites.');
 }
 function status(message,error=false){for(const el of [document.getElementById('cv127-status'),...document.querySelectorAll('.cv128-vault-note')]){if(el){el.textContent=message;el.dataset.error=String(error)}}}
 async function importBackup(file){
@@ -71,13 +73,20 @@ async function importBackup(file){
  try{
   backup=JSON.parse(await file.text());
   if(!isRecord(backup)||backup.format!=='vweb-connect-backup'||backup.version!==1)throw Error('Unsupported backup version.');
+  if(own(backup,'desk')){
+   const d=backup.desk;
+   if(!isRecord(d)||typeof d.name!=='string'||d.name.length>32||!['dark','light','system'].includes(d.theme)||
+    !validStrings(d.order,30)||!validStrings(d.sections,30)||!validStrings(d.hidden,60)||!validStrings(d.sites,12)||
+    !d.sites.every(url=>url.startsWith('https://')))throw Error('Invalid home settings.');
+   backup.desk={name:d.name,theme:d.theme,order:d.order,sections:d.sections,hidden:d.hidden,sites:validatePaths(d.sites)};
+  }
   backup.learning=validateState(backup.learning);
   if(!Array.isArray(backup.workspace)||!Array.isArray(backup.saved))throw Error('Missing saved destinations.');
   backup.workspace=validatePaths(backup.workspace);
   backup.saved=validatePaths(backup.saved);
  }catch(error){status('Import blocked: '+(error.message||'invalid file'),true);return}
  const courseCount=backup.learning.enrolled?.length||0;
- if(!window.confirm('Restore this backup? It will replace local Connect learning progress, notes and saved tools on THIS device. Courses enrolled in backup: '+courseCount+'. Export your current data first.')){status('Restore cancelled; existing data unchanged.');return}
+ if(!window.confirm('Restore this backup? It will replace local Connect learning progress, notes, saved tools and any included home settings and websites on THIS device. Courses enrolled in backup: '+courseCount+'. Export your current data first.')){status('Restore cancelled; existing data unchanged.');return}
  const existing=readJSON(KEY);
  const learning={...(isRecord(existing)?existing:{})};
  // Restore only fields explicitly included in the backup: partial files must not erase
@@ -85,6 +94,7 @@ async function importBackup(file){
  Object.assign(learning,backup.learning);
  try{
   const changes=[[KEY,JSON.stringify(learning)],[WORKSPACE,JSON.stringify(backup.workspace)],[SAVED,JSON.stringify(backup.saved)]];
+  if(backup.desk)changes.push([DESK,JSON.stringify(backup.desk)]);
   const before=changes.map(([key])=>[key,localStorage.getItem(key)]);
   try{for(const [key,value] of changes)localStorage.setItem(key,value)}
   catch(error){for(const [key,value] of before){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch{}}throw error}

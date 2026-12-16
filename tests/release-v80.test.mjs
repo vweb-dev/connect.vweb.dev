@@ -21,7 +21,7 @@ test('service advertisements have local illustrations and brand attribution',()=
  assert.equal((html.match(/class="connect-ad-card"/g)||[]).length,4);
  assert.equal((html.match(/class="connect-ad-illustration"/g)||[]).length,4);
  assert.match(html,/Powered by/);
- assert.match(html,/https:\/\/i\.ibb\.co\/k2HZ7KWh\/logo\.png/);
+ assert.ok(html.includes('src="/assets/connect-visuals/brand.webp" alt="VWEB.DEV"'));
 });
 test('PWA precache only references committed assets',()=>{
  const items=sw.match(/const APP=\[([\s\S]*?)\];/)?.[1];

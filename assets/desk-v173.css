@@ -1,0 +1,49 @@
+#page-home .desk-off,#page-home .launch-grid a[hidden]{display:none!important}
+#page-home .launch-head{flex-wrap:wrap;gap:10px}
+#desk-edit,#desk-settings,#desk-today{
+ --ink:#f4f8f7;--muted:#bfd1da;--edge:#405668;--sheet:#152431;--tile:#203645;--accent:#a0e8d8;
+ color:var(--ink);background:var(--sheet);border:1px solid var(--edge);border-radius:18px
+}
+#desk-edit,#desk-settings :is(input:not([type=checkbox]),button,select),#desk-today :is(input,button,a){
+ font:inherit;font-size:14px;min-height:44px;color:var(--ink);background:var(--tile);border:1px solid var(--edge);border-radius:10px;padding:8px 12px;min-width:0}
+#desk-edit{margin-left:auto;color:var(--accent);font-weight:600}
+#desk-settings{width:min(480px,94vw);max-height:88dvh;padding:0;margin:auto;overscroll-behavior:contain;color-scheme:dark}
+#desk-settings::backdrop{background:#02090fba}
+#desk-form{padding:0 18px}
+#desk-form :is(header,.desk-actions),#desk-form>label,#desk-order>div,#desk-sections>div,#desk-sites>div,#desk-add,.desk-shortcuts{
+ display:flex;align-items:center;gap:7px;justify-content:space-between}
+#desk-form :is(header,.desk-actions){position:sticky;background:var(--sheet);padding:14px 0;z-index:1}
+#desk-form header{top:0}
+#desk-form .desk-actions{bottom:0;flex-wrap:wrap;border-top:1px solid var(--edge)}
+#desk-error:not(:empty){width:100%}
+#desk-form h2,#desk-today h2{margin:0;font-size:clamp(21px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+#desk-form>label{margin:8px 0}
+#desk-form>label>*{width:53%}
+#desk-form h3,#desk-today h3{margin:15px 0 8px;font-size:17px;color:var(--accent)}
+#desk-form [draggable]{border-top:1px solid var(--edge);padding:5px 0;cursor:grab}
+#desk-form [draggable] label{flex:1;display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px}
+#desk-form input[type=checkbox]{width:18px;height:18px;accent-color:#46ac9b;flex:none}
+#desk-form button,#desk-sites button{min-width:44px}
+#desk-form button:disabled{opacity:.35}
+#desk-settings .desk-save,#desk-add button{background:#edcb93;color:#161e24;font-weight:700}
+#desk-today{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:16px 0;padding:clamp(16px,3vw,28px)}
+#desk-today>div{min-width:0}
+#desk-today h3{margin-top:0}
+#desk-clock,#desk-sites,#desk-form p{font-size:14px;color:var(--muted);line-height:1.55}
+#desk-clock{display:block;margin-bottom:8px}
+#desk-sites,.desk-shortcuts{margin-top:12px}
+#desk-add input,#desk-sites a{flex:1}
+#desk-sites>div{margin:5px 0}
+#desk-sites a{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#desk-today a{display:block;text-decoration:none;color:var(--accent)}
+.desk-shortcuts{justify-content:flex-start;flex-wrap:wrap}
+:is(#desk-settings,#desk-today) :is(button,a,input,select):focus-visible,#desk-edit:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#desk-edit:hover,:is(#desk-settings,#desk-today) :is(button,a):hover{border-color:var(--accent)}
+.desk-light :is(#desk-edit,#desk-settings,#desk-today){
+ --sheet:#f6faf9;--ink:#152936;--tile:#fff;--edge:#aac1c6;--muted:#3b5260;--accent:#086455;color-scheme:light}
+.desk-light .workspace:has(:is(#page-home,#page-dashboard):not([hidden])){background:#e7f0f1}
+.desk-light :is(#page-home,#page-dashboard) :is(.hub-home-heading,.launch-head,.hub-page-title,.hub-stats-grid,.hub-workspace-shortcuts,.hub-pc-two-col,.hub-overview-stats,.launch-grid,.hub-studio-grid,.hub-app-grid,.hub-learning-grid,.hub-journey-grid,.hub-feature-row)>:is(div,article,button,a,section):not(.hub-home-heading>div,.launch-head>a,.hub-page-title>div){background:#f9fcfc;border-color:#b4cbd0}
+.desk-light :is(#page-home,#page-dashboard) :is(.hub-home-heading,.launch-head,.hub-page-title,.hub-stats-grid,.hub-workspace-shortcuts,.hub-pc-two-col,.hub-overview-stats,.launch-grid,.hub-studio-grid,.hub-app-grid,.hub-learning-grid,.hub-journey-grid,.hub-feature-row) :is(h1,h2,h3,small,strong,p,span,a,button,b,em,div){color:#17394a}
+.desk-light :is(#page-home,#page-dashboard) :is(.hub-pill,.hub-app-winget,.hub-app-fav,.hub-studio-tags span,.hub-journey-icon,.hub-panel button){background:#d8eeea;color:#124b44}
+@media(max-width:850px){#desk-today{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#desk-edit{font-size:12px;padding:6px}#page-home .launch-head{gap:5px}#desk-form{padding:0 10px}}

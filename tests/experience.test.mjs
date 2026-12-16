@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v171/);
+ assert.match(worker,/vweb-connect-static-v173/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -241,5 +241,19 @@ test('ASTER Multiseat uses local cached artwork and links to trial and pricing',
  assert.ok(section.includes(image)&&worker.includes(image));
  for(const path of ['en#download','en/pricing']){
   assert.ok(section.includes('href="https://asterofficial.com/'+path+'" target="_blank" rel="noopener noreferrer"'));
+ }
+});
+
+test('Personalized workspace links open individual Daily Desk tools',()=>{
+ const routes=JSON.parse(read('data/tool-routes.json')).tools;
+ for(const [id,tool] of [['tasks','daily-tasks'],['note','daily-notes'],['focus','daily-timer']]){
+  const route=routes.find(entry=>entry.id===tool);
+  assert.ok(html.includes('href="'+route.path+'" id="desk-'+id+'"'));
+ }
+});
+test('Home customization and local branding are available offline',()=>{
+ for(const file of ['desk-v173.js','desk-v173.css','connect-visuals/brand.webp']){
+  assert.ok(worker.includes('/assets/'+file));
+  assert.ok(html.includes('/assets/'+file));
  }
 });
