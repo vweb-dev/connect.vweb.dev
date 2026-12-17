@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v178/);
+ assert.match(worker,/vweb-connect-static-v179/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -289,4 +289,24 @@ test('Pakistan tools use local assets and keep entries out of storage and networ
  assert.ok(page.includes("connect-src 'none'")&&page.includes("form-action 'none'"));
  assert.doesNotMatch(js,/fetch\(|localStorage|sessionStorage|XMLHttpRequest|innerHTML/);
  for(const ext of ['js','css'])assert.ok(worker.includes('/assets/pakistan-v178.'+ext));
+});
+
+test('Public tool directory, offline navigation and sitemap use the same paths',()=>{
+ const catalog=JSON.parse(read('data/public-tools.json')),xml=read('sitemap.xml');
+ const paths=[...xml.matchAll(/<loc>https:\/\/connect\.vweb\.dev([^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(new Set(paths).size,paths.length);
+ for(const area of ['studio','setup','pakistan','writing']){
+  assert.ok(paths.includes('/'+area+'.html'));
+  const source=read(area+'.html');
+  assert.ok(source.includes('rel="canonical"')&&source.includes('property="og:image"'));
+  for(const m of source.matchAll(/(?:src|href)="(\/assets\/[^"?]+)(?:\?[^"]*)?"/g)){
+   assert.ok(worker.includes(m[1]),m[1]);
+   assert.ok(read(m[1].slice(1)).length>0);
+  }
+  for(const slug of Object.keys(catalog[area]||{})){
+   const path='/'+area+'/'+slug;
+   assert.ok(paths.includes(path)&&source.includes('href="'+path+'"')&&worker.includes('"'+path+'"'),path);
+  }
+ }
+ assert.ok(!paths.includes('/account')&&!paths.includes('/dashboard'));
 });

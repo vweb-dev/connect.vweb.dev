@@ -14,6 +14,10 @@
   <url><loc>https://connect.vweb.dev/play</loc></url>
   <url><loc>https://connect.vweb.dev/community</loc></url>
   <url><loc>https://connect.vweb.dev/offers</loc></url>
+  <url><loc>https://connect.vweb.dev/studio.html</loc></url>
+  <url><loc>https://connect.vweb.dev/setup.html</loc></url>
+  <url><loc>https://connect.vweb.dev/writing.html</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan.html</loc></url>
   <url><loc>https://connect.vweb.dev/tools/password-generator</loc></url>
   <url><loc>https://connect.vweb.dev/tools/text-studio</loc></url>
   <url><loc>https://connect.vweb.dev/tools/unit-converter</loc></url>
@@ -68,4 +72,23 @@
   <url><loc>https://connect.vweb.dev/academy/course/python</loc></url>
   <url><loc>https://connect.vweb.dev/academy/course/htmlcss</loc></url>
   <url><loc>https://connect.vweb.dev/academy/course/excel</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/bill</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/salary</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/zakat</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/land</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/words</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/age</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/urdu</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/invoice</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/quote</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/card</loc></url>
+  <url><loc>https://connect.vweb.dev/pakistan/cv</loc></url>
+  <url><loc>https://connect.vweb.dev/writing/write</loc></url>
+  <url><loc>https://connect.vweb.dev/writing/grammar</loc></url>
+  <url><loc>https://connect.vweb.dev/writing/resume</loc></url>
+  <url><loc>https://connect.vweb.dev/writing/email</loc></url>
+  <url><loc>https://connect.vweb.dev/writing/prompts</loc></url>
+  <url><loc>https://connect.vweb.dev/writing/code</loc></url>
+  <url><loc>https://connect.vweb.dev/writing/summary</loc></url>
+  <url><loc>https://connect.vweb.dev/writing/translate</loc></url>
 </urlset>

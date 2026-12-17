@@ -29,3 +29,12 @@ output,p{color:#c2d6df;overflow-wrap:anywhere}
 output:empty,#palette174:empty,[hidden]{display:none}
 #palette174 button{flex:1 1 90px;font:14px monospace;padding:8px;background:#112330;color:white}
 #palette174 button:hover{color:#112330}
+
+.tool-links{margin-top:18px;border-top:1px solid #395460;padding-top:14px}
+.tool-links summary{cursor:pointer;padding:12px 0;font-weight:650;color:#a4e9d8}
+.tool-links a{margin-right:18px;font-size:14px;text-align:left}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.tool-skip{position:fixed;top:8px;left:8px;z-index:10;transform:translateY(-160%);padding:10px 16px;background:#122630;border-radius:10px}
+.tool-skip:focus{transform:none}
+.tool-offline{border:1px solid #5e766e;border-radius:12px;padding:12px 16px;background:#1a3439;color:#d7f4ed;margin-bottom:12px}

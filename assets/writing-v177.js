@@ -167,7 +167,16 @@
   const old=mode;drafts.delete(old);mode='';select(old);
  };
  for(const [key,[label]] of Object.entries(modes)){
-  const b=document.createElement('button');b.dataset.mode=key;b.textContent=label;b.onclick=()=>select(key);$('modes').append(b);
+  const b=document.createElement('button');b.dataset.mode=key;b.textContent=label;b.onclick=()=>{
+   select(key);
+   if(location.pathname.startsWith('/writing/')){
+    document.querySelector('.intro h1').textContent='Writing Desk';
+    document.querySelector('.intro p').textContent='Your text stays in this tab.';
+    document.title='Writing Desk · VWEB.DEV Connect';
+    history.replaceState(null,'','/writing/'+key);
+   }
+  };$('modes').append(b);
  }
- select('write');
+ const requested=location.pathname.split('/')[2];
+ select(Object.hasOwn(modes,requested)?requested:'write');
 })();

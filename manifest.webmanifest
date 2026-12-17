@@ -63,6 +63,12 @@
       "short_name": "Actions",
       "url": "/#tools",
       "description": "Password, text and developer utilities"
+    },
+    {
+      "name": "Pakistan Tools",
+      "short_name": "Pakistan",
+      "url": "/pakistan.html",
+      "description": "PKR calculators, Urdu keyboard and documents"
     }
   ],
   "display_override": [

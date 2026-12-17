@@ -62,6 +62,10 @@ $source=preg_replace('/<title>.*?<\/title>/s','<title>'.$esc($title).'</title>',
 $source=preg_replace('/<meta name="description" content="[^"]*">/','<meta name="description" content="'.$esc($description).'">',$source,1);
 $source=preg_replace('/<meta property="og:title" content="[^"]*">/','<meta property="og:title" content="'.$esc($title).'">',$source,1);
 $source=preg_replace('/<meta property="og:description" content="[^"]*">/','<meta property="og:description" content="'.$esc($description).'">',$source,1);
+$art = ['academy'=>'academy','ai'=>'ai','convert'=>'convert','apps'=>'apps','pc'=>'pc','windows'=>'pc','tools'=>'quick','daily'=>'daily','network'=>'network','studios'=>'studios','qr'=>'qr','play'=>'play','community'=>'community','offers'=>'offers'][$base ?? ''] ?? 'home';
+if ($courseInfo && in_array($courseInfo['id'],['windows11','canva','python','htmlcss','excel'],true)) $art=$courseInfo['id'];
+if ($path!=='') $source=str_replace('loading="eager" fetchpriority="high"', 'loading="lazy" fetchpriority="low"', $source);
+$source=str_replace('/connect-visuals/home.webp">','/connect-visuals/'.$art.'.webp">',$source);
 $head='<link rel="canonical" href="'.$esc($url).'"><meta property="og:url" content="'.$esc($url).'"><meta name="twitter:title" content="'.$esc($title).'"><meta name="twitter:description" content="'.$esc($description).'">';
 if($path==='dashboard'||$path==='account'){$head.='<meta name="robots" content="noindex,follow">';}
 $schema=['@context'=>'https://schema.org','@type'=>'WebPage','name'=>$title,'description'=>$description,'url'=>$url,'isPartOf'=>['@type'=>'WebSite','name'=>'VWEB.DEV Connect','url'=>'https://connect.vweb.dev/']];

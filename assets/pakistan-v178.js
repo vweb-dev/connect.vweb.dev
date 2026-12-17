@@ -180,8 +180,24 @@
  }
  form.oninput=render;form.onsubmit=e=>{e.preventDefault();render()};
  for(const [id,[label]] of Object.entries(tools)){
-  const b=button(label,()=>{location.hash=id});b.dataset.tool=id;$('picker').append(b);
+  const b=button(label,()=>{
+    if(location.pathname.startsWith('/pakistan/')){
+     history.replaceState(null,'','/pakistan/'+id);
+     document.querySelector('.intro h1').textContent='Pakistan Tools';
+     document.querySelector('.intro p').textContent='Your entries stay in this tab.';
+     document.title='Pakistan Tools · VWEB.DEV Connect';
+     open(id);
+    }else location.hash=id;
+   });b.dataset.tool=id;$('picker').append(b);
  }
- function route(){const id=location.hash.slice(1);open(Object.hasOwn(tools,id)?id:'bill')}
+ function route(){
+  if(location.hash==='#tool-main'&&current)return;
+  const id=(location.hash==='#tool-main'?'':location.hash.slice(1))||location.pathname.split('/')[2];
+  if(location.hash&&location.pathname.startsWith('/pakistan/')){
+   document.querySelector('.intro h1').textContent='Pakistan Tools';
+   document.querySelector('.intro p').textContent='Your entries stay in this tab.';
+   document.title='Pakistan Tools · VWEB.DEV Connect';
+  }
+  open(Object.hasOwn(tools,id)?id:'bill')}
  window.addEventListener('hashchange',route);route();
 })();

@@ -1,0 +1,25 @@
+{
+ "pakistan": {
+  "bill": ["Electricity bill estimator","Estimate a PKR electricity bill from units, your average rate, fixed charges, taxes and credits."],
+  "salary": ["Take-home salary calculator","Calculate monthly take-home pay and annual net salary using your own allowances, tax and deductions."],
+  "zakat": ["Zakat calculator in PKR","Estimate Zakat with eligible wealth, deductions, a user-provided nisab threshold and an adjustable rate."],
+  "land": ["Marla and kanal converter","Convert property area between marla, kanal, square feet, square yards and square metres using your local marla size."],
+  "words": ["PKR amount to words","Write a rupee amount in English words using lakh, crore and paisa for cheques or invoices."],
+  "age": ["Age calculator","Calculate completed years and the number of days between a birth date and a selected date."],
+  "urdu": ["Online Urdu keyboard","Type Urdu with an on-screen keyboard, copy the text or save it as a UTF-8 file."],
+  "invoice": ["PKR invoice generator","Create an itemized invoice in Pakistani rupees, preview totals and print or save as PDF."],
+  "quote": ["Quotation generator","Prepare a printable PKR quotation with item rates, quantities, terms and notes."],
+  "card": ["Business card maker","Design a business card using your contact details and download a PNG."],
+  "cv": ["CV builder","Create a printable CV with work experience, languages, skills and education."]
+ },
+ "writing": {
+  "write": ["Writing assistant","Turn notes into a structured outline, paragraphs or checklist without signing in."],
+  "grammar": ["English text cleanup","Fix common spacing, capitalization, contraction and repeated-word issues with local rules."],
+  "resume": ["Plain text resume builder","Format experience, education, contact details and skills as an editable text resume."],
+  "email": ["Email draft generator","Prepare a professional, friendly or formal email with a subject, greeting and sign-off."],
+  "prompts": ["Prompt library","Prepare reusable prompts for proposals, customer support, interviews, study guides and more."],
+  "code": ["Code prompt builder","Prepare a prompt for a code explanation, review, refactor or unit test without executing code."],
+  "summary": ["Text summarizer","Extract key sentences from pasted text, Markdown or plain text files in your browser."],
+  "translate": ["Urdu and English phrase translator","Look up common Urdu and English phrases, build translation prompts or use a compatible on-device translator."]
+ }
+}
