@@ -192,6 +192,10 @@
   sort.add(new Option('Default','default'));sort.add(new Option('Name A–Z','az'));sort.add(new Option('Name Z–A','za'));
   if(['az','za'].includes(params.get('sort')))sort.value=params.get('sort');
   form.append(input,saved,sort);
+  if(area==='tools'||area==='daily'){
+   const pk=el('a','button primary','Pakistan tools · PKR, Urdu & documents ↗');
+   pk.href='/pakistan.html';block.append(pk);
+  }
   if(area==='ai'){
    const desk=el('a','button primary','Open Writing Desk ↗');
    desk.href='/writing.html';

@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v177/);
+ assert.match(worker,/vweb-connect-static-v178/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -281,4 +281,12 @@ test('Writing Desk keeps drafts local and only offers ready on-device models',()
  assert.ok(js.includes("availability(options)==='available'"));
  assert.ok(read('assets/tool-pages-v59.js').includes('/writing.html'));
  for(const ext of ['js','css'])assert.ok(worker.includes('/assets/writing-v177.'+ext));
+});
+
+test('Pakistan tools use local assets and keep entries out of storage and network requests',()=>{
+ const page=read('pakistan.html'),js=read('assets/pakistan-v178.js');
+ assert.ok(html.includes('href="/pakistan.html"'));
+ assert.ok(page.includes("connect-src 'none'")&&page.includes("form-action 'none'"));
+ assert.doesNotMatch(js,/fetch\(|localStorage|sessionStorage|XMLHttpRequest|innerHTML/);
+ for(const ext of ['js','css'])assert.ok(worker.includes('/assets/pakistan-v178.'+ext));
 });
