@@ -1,0 +1,27 @@
+body{max-width:1220px;padding-bottom:50px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:18px;border-radius:22px;border:1px solid #345254;padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at right,#18403f,transparent 67%),#122531}
+.intro p{max-width:62ch}
+.intro img{border-radius:25%;width:clamp(72px,13vw,144px);height:auto}
+h1{line-height:1.12;margin:8px 0 12px;font-size:clamp(32px,5vw,54px)}
+#modes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:20px 0 6px}
+#modes button,button:not(#run){background:#1b303e;border:1px solid #395364;color:#e8f2f3;padding:9px 12px;font-size:14px}
+#modes button{padding:8px 2px;width:100%;justify-self:stretch}
+#modes button[aria-pressed=true],button:not(#run):hover{background:#a6ead8;color:#10252c}
+button:disabled{cursor:default}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+section{align-content:start;margin:10px 0;gap:12px;padding:clamp(15px,2.3vw,26px);min-width:0}
+#compose,#fields{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#fields:empty{display:none}
+textarea{font:16px/1.55 system-ui,sans-serif}
+#words,#method,#support,.privacy{color:#b4cdd6;font-size:13px}
+.row{gap:8px}
+.file{display:inline-flex;position:relative;flex:none;cursor:pointer;padding:10px;color:#a1e8d6;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file:focus-within{outline:2px solid #9cebd7}
+#model{border-top:1px solid #3b5360;padding-top:12px}
+#generate{margin-top:10px}
+#status:not(:empty){position:sticky;bottom:10px;z-index:2;border:1px solid #577e80;background:#122a33;border-radius:12px;padding:12px;margin:6px 0}
+.privacy{margin-top:10px}
+@media(max-width:900px){#modes{grid-template-columns:repeat(4,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:520px){.intro img{display:none}header{margin:0 0 12px;padding:5px 0}#modes button{font-size:12px}#modes{gap:4px}#input{height:150px}#result{height:240px}}
+@media(max-width:360px){#modes{grid-template-columns:repeat(3,minmax(0,1fr))}}

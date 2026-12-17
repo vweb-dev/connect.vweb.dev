@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c141d">
+<meta name="description" content="Draft email, format a resume, summarize text and prepare prompts locally in your browser with Connect Writing Desk.">
+<title>Writing Desk · Connect AI Studio</title>
+<link rel="stylesheet" href="/assets/studio-v174.css">
+<link rel="stylesheet" href="/assets/writing-v177.css">
+<script src="/assets/writing-v177.js" defer></script>
+</head>
+<body>
+<header><a href="/ai">← AI Studio</a><a href="/">Connect home ↗</a></header>
+<main>
+<div class="intro"><div><small>AI STUDIO / ON THIS DEVICE</small><h1>Writing Desk</h1>
+<p>Turn notes into a draft, check text or prepare a prompt. No sign-in. Your text stays in this tab.</p></div>
+<img src="/assets/connect-visuals/ai.webp" alt="" width="140" height="140"></div>
+<div id="modes" role="group" aria-label="Writing tools"></div>
+<div class="desk">
+<section>
+<h2 id="heading">Write</h2>
+<p id="hint"></p>
+<form id="compose">
+<div id="fields"></div>
+<label id="source"><span id="caption">Your notes</span><textarea id="input" rows="8" dir="auto" maxlength="50000"></textarea></label>
+<div class="row"><span id="words"></span><label class="file">Open .txt or .md<input type="file" accept=".txt,.md" id="file"></label></div>
+<button id="run" type="submit">Create draft</button>
+</form>
+<div id="model"><p id="support">Checking on-device features…</p><button id="generate" hidden>Use on-device AI</button></div>
+</section>
+<section>
+<div class="row"><small>YOUR OUTPUT</small><span id="method"></span></div>
+<label>Editable result<textarea id="result" dir="auto" rows="14" placeholder="Your result will appear here. Review it before sharing."></textarea></label>
+<div class="row"><button id="copy">Copy</button><button id="save">Save .txt</button><button id="clear">Clear tool</button></div>
+</section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="privacy">Drafts are held in memory while you switch tools. Save your work before leaving or refreshing. AI output may contain mistakes.</p>
+</main>
+</body>
+</html>

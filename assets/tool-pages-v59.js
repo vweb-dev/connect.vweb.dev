@@ -192,6 +192,11 @@
   sort.add(new Option('Default','default'));sort.add(new Option('Name A–Z','az'));sort.add(new Option('Name Z–A','za'));
   if(['az','za'].includes(params.get('sort')))sort.value=params.get('sort');
   form.append(input,saved,sort);
+  if(area==='ai'){
+   const desk=el('a','button primary','Open Writing Desk ↗');
+   desk.href='/writing.html';
+   block.append(desk,el('p','','Write, summarize and build resumes locally. No Puter sign-in required.'));
+  }
   if(area==='convert'){const suite=$('convert72-suite');if(suite)block.append(suite);}
   const chips=el('div','tool60-filters');
   const picker=el('select','directory-category');picker.setAttribute('aria-label','Tool category');
