@@ -47,3 +47,16 @@
 .desk-light :is(#page-home,#page-dashboard) :is(.hub-pill,.hub-app-winget,.hub-app-fav,.hub-studio-tags span,.hub-journey-icon,.hub-panel button){background:#d8eeea;color:#124b44}
 @media(max-width:850px){#desk-today{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#desk-edit{font-size:12px;padding:6px}#page-home .launch-head{gap:5px}#desk-form{padding:0 10px}}
+
+.desk-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px;margin-top:12px}
+.desk-tools>div{display:flex;align-items:center;border:1px solid #829aaa55;border-radius:13px;background:#839eae10}
+.desk-tools a,.desk-tools button,#desk-launch button,#desk-launch>a{display:flex;align-items:center;min-height:44px;padding:8px 12px;color:inherit;font:inherit;font-size:14px;font-weight:650}
+.desk-tools a{flex:1}
+.desk-tools button,#desk-launch button{cursor:pointer;background:transparent;border:0;min-width:44px;border-radius:12px}
+.desk-tools button{font-size:20px;justify-content:center}
+.desk-tools button[aria-pressed=true]{background:#ecc67d30}
+.desk-tools>div:hover,#desk-launch button:hover{background:#75d7c022}
+#desk-launch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block:16px}
+#desk-launch h2{margin:0 auto 0 0}
+#desk-launch .desk-tools{width:100%;margin:0}
+@media(max-width:560px){.desk-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-tools a{padding:7px;overflow-wrap:anywhere;font-size:13px}.desk-tools>div:first-child{grid-column:1/-1}}

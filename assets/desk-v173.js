@@ -16,7 +16,9 @@
  }
  const anchor=document.createComment('Home collections');
  groups.values().next().value?.[0].before(anchor);
- const defaults=()=>({name:'',order:[...links.keys()],sections:[...groups.keys()],hidden:[],sites:[],theme:'dark'});
+ const tools=document.querySelector('#cx135-quick .desk-tools');
+ const choices=[...tools.querySelectorAll('a')];
+ const defaults=()=>({pins:[],name:'',order:[...links.keys()],sections:[...groups.keys()],hidden:[],sites:[],theme:'dark'});
  function safeSite(value){
   try{
    const u=new URL(value);
@@ -29,6 +31,7 @@
   for(const field of ['order','sections']){
    if(Array.isArray(input[field]))p[field]=[...new Set([...input[field].filter(x=>p[field].includes(x)),...p[field]])];
   }
+  if(Array.isArray(input.pins))p.pins=choices.map(a=>a.pathname).filter(path=>input.pins.includes(path));
   if(Array.isArray(input.hidden))p.hidden=[...links.keys(),...groups.keys()].filter(x=>input.hidden.includes(x));
   if(p.order.every(x=>p.hidden.includes(x)))p.hidden=p.hidden.filter(x=>x!==p.order[0]);
   if(typeof input.name==='string')p.name=input.name.slice(0,32);
@@ -57,8 +60,45 @@
  function button(text,label,action){
   const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label',label);b.onclick=action;return b;
  }
+ const launcher=byId('desk-launch');
+ const title=document.createElement('h2');
+ title.textContent='My shortcuts';
+ const customize=button('Customize home','Customize home',()=>byId('desk-edit').click());
+ const suggestion=document.createElement('a');
+ const workspace=tools.cloneNode(false);
+ launcher.append(title,customize,suggestion,workspace);
+ const status=document.createElement('span');
+ status.setAttribute('role','status');
+ tools.after(status);
+ function renderTools(){
+  const sorted=choices.slice().sort((a,b)=>Number(prefs.pins.includes(b.pathname))-Number(prefs.pins.includes(a.pathname)));
+  for(const host of [tools,workspace]){
+   host.replaceChildren();
+   for(const link of sorted){
+    const path=link.pathname,pinned=prefs.pins.includes(path);
+    const row=document.createElement('div');
+    const pin=button(pinned?'★':'☆','Pin '+link.textContent,()=>{
+     const pins=pinned?prefs.pins.filter(x=>x!==path):[...prefs.pins,path];
+     if(!save({...prefs,pins},host===tools?status:byId('desk-status')))return;
+     host.querySelector('button[data-path="'+path+'"]').focus({preventScroll:true});
+    });
+    pin.dataset.path=path;
+    pin.title=pinned?'Unpin':'Pin to front';
+    pin.setAttribute('aria-pressed',String(pinned));
+    row.append(link.cloneNode(true),pin);host.append(row);
+   }
+  }
+  recommend();
+ }
+ function recommend(){
+  const next=choices.find(a=>prefs.pins.includes(a.pathname));
+  const pending=document.querySelectorAll('#daily-task-list input[type=checkbox]:not(:checked)').length;
+  suggestion.href=pending?'/daily/tasks':next?.pathname||'/academy';
+  suggestion.textContent=pending?'Review open tasks →':next?'Open '+next.textContent+' →':'Explore learning paths →';
+ }
  function apply(){
   theme();clock();
+  renderTools();
   for(const id of prefs.order){
    const link=links.get(id);link.hidden=prefs.hidden.includes(id);grid.append(link);
   }
@@ -111,7 +151,7 @@
  }
  byId('desk-edit').onclick=()=>{edit(prefs);panel.showModal();panel.scrollTop=0};
  byId('desk-cancel').onclick=()=>panel.close();
- byId('desk-reset').onclick=()=>edit({...defaults(),sites:prefs.sites});
+ byId('desk-reset').onclick=()=>edit({...defaults(),pins:prefs.pins,sites:prefs.sites});
  byId('desk-form').onsubmit=e=>{
   e.preventDefault();const out=byId('desk-error');
   if(draft.order.every(id=>draft.hidden.includes(id))){out.textContent='Keep at least one shortcut visible.';return}
@@ -119,6 +159,7 @@
   if(save(draft,out))panel.close();
  };
  function summary(){
+  recommend();
   const checks=[...document.querySelectorAll('#daily-task-list input[type=checkbox]')];
   byId('desk-tasks').textContent=checks.length?checks.filter(c=>!c.checked).length+' open tasks':'Add a task';
   byId('desk-focus').textContent='Focus · '+byId('daily-timer').textContent;

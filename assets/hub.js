@@ -267,6 +267,7 @@ function searchIndex(query){
  let registry=tools;
  if(!registry.length)try{registry=JSON.parse(document.getElementById('connect-tool-route-catalog')?.textContent||'{}').tools||[];}catch{}
  const results=[
+  ...Array.from(document.querySelectorAll("#cx135-quick .desk-tools a"), a=>({title:a.textContent,detail:a.dataset.hint,category:"Workspace",destination:a.pathname,icon:"◇"})),
   ...registry.map(x=>({title:x.title,detail:x.description,category:'Tool · '+x.group,destination:x.path,tool:x.id,keywords:x.id+' '+x.slug,icon:'⌘'})),
   ...data.courses.map(x=>({title:x.title,detail:x.description,category:'Course',destination:'/academy/course/'+x.id,course:x.id,keywords:x.provider+' '+x.id,icon:x.icon||'▶'})),
   ...data.apps.map(x=>({title:x.name,detail:x.desc,category:'App · '+x.category,destination:'/apps?q='+encodeURIComponent(x.name),app:x.id,keywords:(x.tags||[]).join(' ')+' '+x.kind,icon:x.initial||'◧'})),
