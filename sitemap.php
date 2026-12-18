@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-$paths=['/', '/tools','/qr','/convert','/ai','/academy','/apps','/pc','/network','/daily','/studios','/play','/community','/offers','/studio.html','/setup.html','/writing.html','/pakistan.html'];
+$paths=['/', '/tools','/qr','/convert','/ai','/academy','/apps','/pc','/network','/daily','/studios','/play','/community','/offers','/studio.html','/setup.html','/writing.html','/pakistan.html','/project.html'];
 $read = static fn($name) => json_decode(file_get_contents(__DIR__.'/data/'.$name.'.json'),true,512,JSON_THROW_ON_ERROR);
 foreach ($read('tool-routes')['tools'] as $entry) $paths[]=$entry['path'];
 foreach ($read('connect-hub')['courses'] as $course) $paths[]='/academy/course/'.rawurlencode($course['id']);

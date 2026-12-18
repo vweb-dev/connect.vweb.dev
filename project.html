@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Project planner &amp; digital services | VWEB.DEV Connect</title>
+<meta name="description" content="Explore VWEB.DEV projects, plan a website or digital service, estimate a budget in PKR and prepare a project brief.">
+<link rel="canonical" href="https://connect.vweb.dev/project.html">
+<meta property="og:title" content="Plan your project with VWEB.DEV">
+<meta property="og:description" content="Explore services, compare costs and prepare a project brief.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://connect.vweb.dev/project.html">
+<meta property="og:image" content="https://connect.vweb.dev/assets/connect-visuals/service-build.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c141d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/connect-192.png">
+<link rel="stylesheet" href="/assets/studio-v174.css?v=179">
+<link rel="stylesheet" href="/assets/project-v180.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VWEB.DEV Project Planner","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://connect.vweb.dev/project.html"}</script>
+<script defer src="/assets/tool-offline-v179.js"></script>
+<script defer src="/assets/project-v180.js"></script>
+</head>
+<body>
+<a class="tool-skip" href="#brief">Skip to brief</a>
+<header><a href="/">← Connect</a><a href="https://vweb.dev/contact">Contact VWEB.DEV ↗</a></header>
+<main>
+<small>VWEB.DEV / DIGITAL SERVICES</small>
+<h1>Plan your <em>project.</em></h1>
+<p>Choose a starting point. Add your goals and preview a brief you can share with the studio.</p>
+<div id="services" role="group" aria-label="Project type">
+<button data-kind="design"><img src="/assets/connect-visuals/service-design.webp" alt="">Brand design</button>
+<button data-kind="build" aria-pressed="true"><img src="/assets/connect-visuals/service-build.webp" alt="">Website or app</button>
+<button data-kind="commerce"><img src="/assets/connect-visuals/service-commerce.webp" alt="">Online store</button>
+<button data-kind="automation"><img src="/assets/connect-visuals/service-automation.webp" alt="">Automation</button>
+</div>
+<div class="columns">
+<section id="brief"><h2>Project brief</h2>
+<p id="tip"></p>
+<form id="details" autocomplete="off">
+<label>What should this project achieve?<textarea id="goal" maxlength="600" rows="5" required dir="auto"></textarea></label>
+<div class="row"><label>Name or business<input id="who" required maxlength="70" placeholder="Your name"></label>
+<label>Timeline<select id="when"><option>Flexible</option><option>Within a month</option><option>1–3 months</option><option>3–6 months</option></select></label></div>
+<label>Current website (optional)<input type="url" id="website" maxlength="180" placeholder="https://example.com" pattern="https://.+"></label>
+<h3>Budget estimate</h3>
+<p>Optional planning figures in PKR. Use your own assumptions. Only the studio can confirm a quote.</p>
+<div class="row"><label>Hours<input id="hours" type="number" min="1" max="100000" step="1"></label><label>PKR per hour<input id="rate" type="number" min="1" max="1000000"></label></div>
+<label>Other costs (PKR)<input id="costs" type="number" min="0" max="100000000" value="0"></label>
+<output id="estimate"></output>
+</form></section>
+<section id="review"><small>REVIEW BEFORE SHARING</small><h2>Your enquiry</h2>
+<p id="draft" dir="auto"></p>
+<p>Nothing is sent automatically. WhatsApp opens a draft with these details. Leave out passwords and private links.</p>
+<button id="share">Open WhatsApp ↗</button>
+<button id="copy">Copy brief</button>
+<a href="https://vweb.dev/contact" target="_blank" rel="noopener noreferrer">Use the studio contact form ↗</a>
+<output id="feedback" role="status"></output>
+</section>
+</div>
+<section><small>SELECTED WORK</small><h2>Explore the portfolio</h2>
+<div id="work"><a href="https://vweb.dev/projects/afterimage-studio">Afterimage Studio ↗</a><a href="https://vweb.dev/projects/ambreen-askari">Ambreen Askari ↗</a><a href="https://vweb.dev/projects/crumb-craft">Crumb Craft ↗</a></div>
+</section>
+<section class="aster"><img src="/assets/connect-visuals/aster.webp" width="960" height="540" loading="lazy" alt="Two workstations connected to one computer"><div><small>ASTER MULTISEAT</small><h2>Setting up a shared office?</h2><p>Compare the cost of separate computers with a shared PC.</p><div class="row"><a href="/setup.html">Plan a setup →</a><a href="https://asterofficial.com/en/pricing">ASTER pricing ↗</a></div></div></section>
+</main></body></html>

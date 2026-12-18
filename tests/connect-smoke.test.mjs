@@ -46,7 +46,7 @@ test('all tool and course pages occur in sitemap',()=>{
  const expected=[...routes.map(t=>t.path),...courses.map(c=>'/academy/course/'+c.id)];
  for(const path of expected)assert.ok(xml.includes('<loc>https://connect.vweb.dev'+path+'</loc>'),'Missing URL '+path);
  const standalone=Object.values(JSON.parse(read('data/public-tools.json'))).reduce((n,items)=>n+Object.keys(items).length,0);
- assert.equal((xml.match(/<url>/g)||[]).length,14+expected.length+4+standalone);
+ assert.equal((xml.match(/<url>/g)||[]).length,14+expected.length+5+standalone);
 });
 test('search and individual routes use the same registry',()=>{
  const hub=read('assets/hub.js'),tool=read('assets/tool-pages-v59.js'),php=read('seo.php'),index=read('index.html');
@@ -59,7 +59,7 @@ test('search and individual routes use the same registry',()=>{
 });
 test('shell uses the current cache and versioned scripts',()=>{
  const sw=read('sw.js');
- assert.ok(sw.includes("vweb-connect-static-v179"));
+ assert.ok(sw.includes("vweb-connect-static-v180"));
  for(const asset of ['app.js','hub.js','tools-explorer-v53.js','tool-pages-v59.js','unified-navigation-v56.js']){
   assert.ok(html.includes('/assets/'+asset+'?v=') && sw.includes('/assets/'+asset),'Unbusted script '+asset);
  }
