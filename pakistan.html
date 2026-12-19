@@ -24,6 +24,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pakistan Tools · VWEB.DEV Connect","description":"Estimate bills, calculate salary, convert marla and kanal, type Urdu or prepare a PKR invoice, quotation, CV and business card locally.","url":"https://connect.vweb.dev/pakistan.html","image":"https://connect.vweb.dev/assets/connect-visuals/daily.webp","applicationCategory":"UtilitiesApplication","operatingSystem":"Any"}</script>
 <!-- share:end -->
 <script defer src="/assets/tool-offline-v179.js"></script>
+<link rel="stylesheet" href="/assets/pk-filter-v184.css">
+<script defer src="/assets/pk-filter-v184.js"></script>
 </head>
 <body>
 <a href="#tool-main" class="tool-skip">Skip to tools</a>
@@ -31,7 +33,7 @@
 <main id="tool-main" tabindex="-1">
 <div class="intro"><small>CONNECT / EVERYDAY UTILITIES</small><h1>Pakistan <span>Tools</span></h1>
 <p>Calculate costs, write in Urdu and prepare documents. Your entries stay in this tab.</p></div>
-<div id="picker" role="group" aria-label="Choose tool"></div>
+<div id="picker" data-pk-picker role="group" aria-label="Choose tool"></div>
 <section id="work"><h2 id="title"></h2><p id="hint"></p>
 <form id="fields" autocomplete="off"></form>
 <output id="answer" aria-live="polite"></output>

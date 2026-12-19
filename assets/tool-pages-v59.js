@@ -168,6 +168,7 @@
   let block=$('connect-tool59-directory');
   if(!block){block=el('section','tool59-directory');block.id='connect-tool59-directory';page.prepend(block);}
   const title=area==='tools'?'Tool library':(categories[area]||'Tools');
+  const pkDirectory=page.querySelector('.pk-directory');
   block.replaceChildren(el('div','overline','VWEB.DEV CONNECT'),el('h1','',title),el('p','','Select a star to save a tool on this device.'));
   if(area!=='tools'){
    const art=el('img','directory-art');
@@ -194,7 +195,7 @@
   form.append(input,saved,sort);
   if(area==='tools'||area==='daily'){
    const pk=el('a','button primary','Pakistan tools · PKR, Urdu & documents ↗');
-   pk.href='/pakistan.html';block.append(pk);
+   pk.href='/pakistan.html';block.append(pk);if(pkDirectory)block.append(pkDirectory);
   }
   if(area==='ai'){
    const desk=el('a','button primary','Open Writing Desk ↗');

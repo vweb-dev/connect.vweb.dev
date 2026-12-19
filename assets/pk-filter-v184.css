@@ -1,0 +1,11 @@
+.pk-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.pk-filter :is(input,select,button){margin:0;width:auto;min-width:0;min-height:44px;padding:8px 12px;border:1px solid #537279;border-radius:10px;background:#152b36;color:#fff;font:inherit;font-size:14px}
+.pk-filter input{flex:1 1 220px}
+.pk-filter input::placeholder{color:#bccfd6}
+.pk-filter select{flex:1 1 125px}
+.pk-filter button{cursor:pointer;color:#a4eed6}
+.pk-filter output:not(:empty){flex-basis:100%;color:#c3dfda;font-size:14px}
+.pk-filter output:empty,.pk-directory a[hidden],#picker button[hidden]{display:none!important}
+.pk-directory .pk-filter{display:flex}
+.pk-directory .pk-filtered a:last-child,#picker.pk-filtered button:last-child{grid-column:auto}
+@media print{.pk-filter{display:none!important}}
