@@ -16,6 +16,13 @@
  function setup(grid){
   const entries=Array.from(grid.children,el=>{
    const id=el.dataset.tool || el.pathname.split('/').pop();
+   const art={bill:'quick',salary:'excel',zakat:'offers',words:'files',land:'home',age:'daily',urdu:'practice',invoice:'service-commerce',quote:'convert',card:'design',cv:'account'};
+   if(Object.hasOwn(art,id)){
+    const image=document.createElement('img');
+    image.src='/assets/connect-visuals/'+art[id]+'.webp';
+    image.alt='';image.className='pk-art';image.loading='lazy';
+    el.prepend(image);
+   }
    const [category,terms]=labels[id] || ['Other',''];
    return {el,category,text:(el.textContent+' '+terms).toLowerCase()};
   });

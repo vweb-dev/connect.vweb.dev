@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v184/);
+ assert.match(worker,/vweb-connect-static-v185/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -309,4 +309,13 @@ test('Public tool directory, offline navigation and sitemap use the same paths',
   }
  }
  assert.ok(!paths.includes('/account')&&!paths.includes('/dashboard'));
+});
+
+test('specialist pages use the current Connect navigation',async()=>{
+ const {spawnSync}=await import('node:child_process');
+ const result=spawnSync(process.execPath,['scripts/shared-shell.mjs','--check'],{encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);
+ for(const name of ['pakistan','writing','studio','setup','project']){
+  assert.ok(read(name+'.html').includes('/assets/shared-shell.js'));
+ }
 });
