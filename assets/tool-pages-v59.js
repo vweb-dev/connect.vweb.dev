@@ -195,7 +195,7 @@
   form.append(input,saved,sort);
   if(area==='tools'||area==='daily'){
    const pk=el('a','button primary','Pakistan tools · PKR, Urdu & documents ↗');
-   pk.href='/pakistan.html';block.append(pk);if(pkDirectory)block.append(pkDirectory);
+   pk.href='/pakistan.html';block.append(pk);if(pkDirectory)block.before(pkDirectory);
   }
   if(area==='ai'){
    const desk=el('a','button primary','Open Writing Desk ↗');
@@ -295,7 +295,7 @@
   });
   block.addEventListener('refresh-bookmarks',render);
   render();
-  for(const child of page.children){if(child!==block)child.classList.add('tool59-hidden');}
+  for(const child of page.children){if(child!==block && child!==pkDirectory)child.classList.add('tool59-hidden');}
  }
  function applyCourse(course){
   const page=$('page-academy');if(!page)return;

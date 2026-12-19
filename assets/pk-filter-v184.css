@@ -9,3 +9,5 @@
 .pk-directory .pk-filter{display:flex}
 .pk-directory .pk-filtered a:last-child,#picker.pk-filtered button:last-child{grid-column:auto}
 @media print{.pk-filter{display:none!important}}
+
+#main #page-tools > .pk-directory:not(.tool59-hidden),body #page-tools.page > .pk-directory:not(.tool59-hidden){display:block!important}
