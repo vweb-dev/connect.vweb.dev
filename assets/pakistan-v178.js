@@ -2,6 +2,7 @@
 (()=>{
  const $=id=>document.getElementById(id),form=$('fields'),sheet=$('sheet'),out=$('answer');
  const make=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e};
+ const count=(n,label)=>n+' '+label+(n===1?'':'s');
  const money=n=>'PKR '+n.toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});
  const today=new Date(),local=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const value=id=>$(id).value.trim(),num=id=>Number(value(id));
@@ -10,7 +11,7 @@
   bill:['Electricity','Electricity bill estimate','Use the blended unit rate from your bill. This simplified estimate does not determine tariff slabs or taxes.',[['units','Units consumed (kWh)'],['rate','Average PKR per unit'],['fixed','Fixed charges (PKR)','number',0],['tax','Taxes and adjustments (PKR)','number',0],['credit','Credits (PKR)','number',0]]],
   salary:['Salary','Take-home salary','Enter monthly amounts in PKR, including your actual payroll tax deduction. No tax brackets are assumed.',[['base','Basic salary'],['extra','Allowances','number',0],['tax','Tax withheld','number',0],['other','Other deductions','number',0]]],
   zakat:['Zakat','Zakat estimate','For eligible monetary wealth after a lunar year. Enter the current nisab and eligible deductions using guidance you follow. The default rate is 2.5%.', [['cash','Cash and savings (PKR)'],['assets','Other eligible assets (PKR)','number',0],['debts','Eligible deductions (PKR)','number',0],['nisab','Nisab threshold (PKR)'],['rate','Rate (%)','number',2.5]]],
-  land:['Property','Property area converter','One kanal equals 20 marla. Confirm the square feet per marla with your housing society or land record.',[['size','Area'],['unit','From',['Marla','Kanal','Square feet','Square yards','Square metres']],['marla','Square feet per marla','number',272.25]]],
+  land:['Property','Property area converter','One kanal equals 20 marla. Confirm the square feet per marla with your housing society or land record.',[['size','Area'],['unit','From',['Marla','Kanal','Square feet','Square yards','Square metres','Acres','Hectares']],['marla','Square feet per marla','number',272.25]]],
   words:['PKR words','Rupees in words','Enter up to 999,999,999.99 PKR. Uses lakh and crore.',[['amount','Amount in PKR']]],
   age:['Age','Age calculator','Age in completed calendar years and total calendar days as of your chosen date.',[['born','Date of birth','date'],['asof','Calculate on','date',local(today)]]],
   urdu:['Urdu','Urdu keyboard','Tap letters or type directly. Copy the result or save a UTF-8 text file.',[['urdu','اردو متن','area']]],
@@ -19,6 +20,11 @@
   card:['Business card','Business card','Preview your card below and download a 1050 × 600 PNG.',[['person','Full name','text'],['role','Job title','text'],['business','Company','text'],['phone','Phone','text'],['email','Email or website','text'],['theme','Color',['Teal','Navy','Plum']]]],
   cv:['CV','CV builder','Build a printable CV with your city, contact details and work history. Skip sensitive identity numbers.',[['person','Full name','text'],['role','Target role','text'],['contact','City, phone and email','text'],['skills','Skills and languages','text'],['summary','Profile','area'],['jobs','Work experience','area'],['study','Education and training','area']]]
  };
+ tools.bill[3].push(['days','Billing days','number',30]);
+ tools.zakat[3].push(['metal','Eligible gold and silver value (PKR)','number',0]);
+ tools.words[3].push(['format','Letter case',['Sentence','UPPERCASE','Title Case']]);
+ tools.card[3].push(['layout','Layout',['Left aligned','Centered','Right aligned']]);
+ tools.cv[3].push(['portfolio','Portfolio or profile link','text'],['projects','Projects and achievements','area'],['order','Show first',['Experience','Education']] );
  let current='',serial=0;
  const drafts=new Map();
  const button=(text,action)=>{const b=make('button',text);b.type='button';b.onclick=action;return b};
@@ -32,7 +38,8 @@
     el.required=true;el.min=['marla','nisab','rate'].includes(id)||id.startsWith('qty')?'0.01':'0';
     el.max=id==='rate'&&current==='zakat'?'100':id.startsWith('qty')?'10000':'999999999.99';
     el.step='0.01';
-   }else if(type==='date')el.required=true;
+    if(id==='days'){el.min=1;el.max=366;el.step=1}
+   }else if(type==='date')el.required=id!=='deadline';
    else el.maxLength=120;
   }
   if(initial!=='')el.value=initial;
@@ -50,30 +57,35 @@
   const n=num;
   if(current==='bill'){
    const energy=Math.round(n('units')*n('rate')*100)/100,net=Math.round((energy+n('fixed')+n('tax')-n('credit'))*100)/100;
-   return (net<0?'Estimated credit':'Estimated bill')+' · '+money(Math.abs(net))+'\nEnergy · '+money(energy);
+   return (net<0?'Estimated credit':'Estimated bill')+' · '+money(Math.abs(net))+'\nEnergy · '+money(energy)+'\nCharges and adjustments · '+money(n('fixed')+n('tax'))+'\nCredits · '+money(n('credit'))+'\nDaily use · '+(n('units')/n('days')).toFixed(2)+' kWh';
   }
   if(current==='salary'){
    const gross=n('base')+n('extra'),net=gross-n('tax')-n('other');
-   return 'Monthly net · '+money(net)+'\nAnnual net at this rate · '+money(net*12);
+   return 'Monthly net · '+money(net)+'\nGross · '+money(gross)+'\nTotal deductions · '+money(n('tax')+n('other'))+'\nAnnual gross · '+money(gross*12)+'\nAnnual net at this rate · '+money(net*12);
   }
   if(current==='zakat'){
-   const net=Math.max(0,Math.round((n('cash')+n('assets')-n('debts'))*100)/100);
-   return (net<n('nisab')?'Below entered nisab · PKR 0':'Estimated Zakat · '+money(net*n('rate')/100))+'\nNet eligible wealth · '+money(net);
+   const net=Math.max(0,Math.round((n('cash')+n('assets')+n('metal')-n('debts'))*100)/100);
+   return (net<n('nisab')?'Below entered nisab · PKR 0':'Estimated Zakat · '+money(net*n('rate')/100))+'\nNet eligible wealth · '+money(net)+'\n'+(net<n('nisab')?'Short of nisab':net===n('nisab')?'At nisab':'Above nisab')+' · '+money(Math.abs(net-n('nisab')));
   }
   if(current==='land'){
-   const scale={Marla:n('marla'),Kanal:n('marla')*20,'Square feet':1,'Square yards':9,'Square metres':1/0.09290304};
+   const scale={Marla:n('marla'),Kanal:n('marla')*20,'Square feet':1,'Square yards':9,'Square metres':1/0.09290304,Acres:43560,Hectares:10000/0.09290304};
    const feet=n('size')*scale[value('unit')];
    return Object.entries(scale).map(([k,v])=>k+' · '+(feet/v).toLocaleString('en-PK',{maximumFractionDigits:5})).join('\n');
   }
   if(current==='words'){
    const total=Math.round(n('amount')*100),rs=Math.floor(total/100),p=total%100;
    const phrase=words(rs)+(rs===1?' rupee':' rupees')+(p?' and '+words(p)+(p===1?' paisa':' paisas'):'')+' only';
+   if(value('format')==='UPPERCASE')return phrase.toUpperCase();
+   if(value('format')==='Title Case')return phrase.replace(/\b[a-z]/g,c=>c.toUpperCase());
    return phrase[0].toUpperCase()+phrase.slice(1);
   }
   if(current==='age'){
    const a=value('born'),b=value('asof');
-   if(a>b)return 'Choose an end date on or after the birth date.';
-   return Number(b.slice(0,4))-Number(a.slice(0,4))-(b.slice(5)<a.slice(5)?1:0)+' years · '+(Date.parse(b)-Date.parse(a))/86400000+' days in total';
+   const [year,month,day]=a.split('-').map(Number);
+   const [endYear,endMonth,endDay]=b.split('-').map(Number);
+   const days=($('asof').valueAsNumber-$('born').valueAsNumber)/86400000;
+   const years=endYear-year-Number(endMonth<month||(endMonth===month&&endDay<day));
+   return count(years,'completed year')+' · '+count(days,'day')+' in total\n'+count(Math.floor(days/7),'week')+' and '+count(days%7,'day')+'\nBorn on '+$('born').valueAsDate.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'});
   }
   return '';
  }
@@ -99,38 +111,64 @@
    for(const v of [desc.value,q.value,r.value,(cost/100).toFixed(2)])tr.insertCell().textContent=v;
    row.querySelector('button').disabled=$('items').children.length===1;
   }
-  sheet.append(table,make('h3','Total · '+money(sum/100)),make('p',value('notes')));
+  const discount=Math.round(num('discount')*100);
+  const paid=current==='invoice'?Math.round(num('paid')*100):0;
+  $('discount').setCustomValidity(discount>sum?'Discount exceeds subtotal.':'');
+  $('deadline').min=value('date');
+  sheet.append(table,make('p','Subtotal · '+money(sum/100)));
+  if(discount>sum){sheet.append(make('p','Discount exceeds subtotal.'));return}
+  if(discount)sheet.append(make('p','Discount · '+money(discount/100)));
+  sheet.append(make('h3','Total · '+money((sum-discount)/100)));
+  if(paid){
+   const balance=sum-discount-paid;
+   sheet.append(make('p','Paid · '+money(paid/100)),make('strong',(balance<0?'Credit':'Balance due')+' · '+money(Math.abs(balance)/100)));
+  }
+  if(value('deadline'))sheet.append(make('p',(current==='invoice'?'Due by ':'Valid until ')+value('deadline')));
+  sheet.append(make('p',value('notes')));
  }
  function card(){
   const canvas=make('canvas');canvas.width=1050;canvas.height=600;canvas.setAttribute('aria-label','Business card preview');
   const ctx=canvas.getContext('2d');
   ctx.fillStyle=['#103a38','#132943','#3e213e'][$('theme').selectedIndex];ctx.fillRect(0,0,1050,600);
+  const align=$('layout').selectedIndex;
+  ctx.textAlign=['left','center','right'][align];
   ctx.fillStyle='#f2cc91';ctx.fillRect(65,350,920,4);
   for(const [key,y,size,color] of [['business',98,36,'#f2cc91'],['person',230,72,'white'],['role',300,36,'#c7e8df'],['phone',445,40,'white'],['email',515,38,'white']]){
-   ctx.fillStyle=color;ctx.font='600 '+size+'px Arial';ctx.fillText(value(key),65,y,920);
+   ctx.fillStyle=color;ctx.font='600 '+size+'px Arial';ctx.fillText(value(key),[65,525,985][align],y,920);
   }
   sheet.append(canvas);
  }
  function render(){
+  if(current==='age'){
+   $('asof').min=value('born');
+   if($('asof').validity.rangeUnderflow){out.textContent='';$('notice').textContent='Choose an end date on or after the birth date.';return}
+  }
   sheet.hidden=true;sheet.replaceChildren();out.textContent='';$('notice').textContent='';
   if(current==='invoice'||current==='quote'){
    invoice();sheet.hidden=false;
-   if(!form.checkValidity())$('notice').textContent='Complete all item details before printing.';
+   if(!form.checkValidity())$('notice').textContent=$('deadline').validity.rangeUnderflow?'Choose a date on or after the document date.':'Complete required fields and check item amounts before printing.';
   }else if(current==='cv'){
    sheet.hidden=false;sheet.append(make('h2',value('person')),make('strong',value('role')),make('p',value('contact')));
-   for(const [k,t] of [['summary','Profile'],['jobs','Experience'],['study','Education'],['skills','Skills and languages']])if(value(k))sheet.append(make('h3',t),make('p',value(k)));
+   if(value('portfolio'))sheet.append(make('p',value('portfolio')));
+   const sections=[['jobs','Experience'],['study','Education']];
+   if(value('order')==='Education')sections.reverse();
+   for(const [k,t] of [['summary','Profile'],...sections,['projects','Projects and achievements'],['skills','Skills and languages']])if(value(k))sheet.append(make('h3',t),make('p',value(k)));
   }else if(current==='card'){sheet.hidden=false;card()}
+  else if(current==='urdu'){
+   const text=value('urdu');
+   out.textContent=count(text?text.split(/\s+/).length:0,'word')+' · '+count(Array.from($('urdu').value).length,'character');
+  }
   else if(form.checkValidity())out.textContent=calculate();
   else if([...form.elements].some(e=>e.validity.badInput||e.validity.rangeUnderflow||e.validity.rangeOverflow||e.validity.stepMismatch))$('notice').textContent='Check the allowed range and decimal places.';
  }
  function download(href,name){const a=make('a');a.href=href;a.download=name;a.click()}
  function keyboard(){
-  const box=make('div');box.id='keys';const area=$('urdu');
-  for(const ch of 'ا آ ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ؤ ہ ھ ء ی ئ ے ۓ ۔ ، ؟ ۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹'.split(' ').concat(['Space','⌫'])){
+  const box=make('div');box.id='keys';const area=$('urdu');area.dir='rtl';area.lang='ur';
+  for(const ch of 'ا آ ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ؤ ہ ھ ء ی ئ ے ۓ ۔ ، ؟ ۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹'.split(' ').concat(['Space','↵','⌫'])){
    box.append(button(ch,()=>{
     const start=area.selectionStart,end=area.selectionEnd;
     const from=ch==='⌫'&&start===end?start-([...area.value.slice(0,start)].pop()?.length||0):start;
-    area.setRangeText(ch==='Space'?' ':ch==='⌫'?'':ch,from,end,'end');area.focus({preventScroll:true});
+    area.setRangeText(ch==='Space'?' ':ch==='↵'?'\n':ch==='⌫'?'':ch,from,end,'end');render();area.focus({preventScroll:true});
    }));
   }
   form.append(box);
@@ -160,10 +198,18 @@
   else{
    fields.forEach(f=>field(f));
    if(id==='urdu')keyboard();
+   if(id==='land'){
+    const presets=make('div');presets.className='wide pk-presets';
+    for(const feet of [225,250,272.25])presets.append(button(feet+' sq ft',()=>{$('marla').value=feet;render()}));
+    form.append(presets);
+   }
    if(id==='cv'||id==='card')$('person').required=true;
    if(bill){
     $('business').required=$('client').required=true;
     const items=make('div');items.id='items';form.append(items,button('+ Add item',line));
+    field(['discount','Discount (PKR)','number',0]);
+    if(id==='invoice')field(['paid','Already paid (PKR)','number',0]);
+    field(['deadline',id==='invoice'?'Payment due (optional)':'Valid until (optional)','date']);
     field(['notes','Terms and notes','area']);line();
    }
   }

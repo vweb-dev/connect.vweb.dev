@@ -28,3 +28,11 @@ h1 span{color:#a0ead6}
 .foot,#hint,#notice{font-size:14px}
 @media(max-width:660px){header{margin-bottom:10px;padding:4px 0}#picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#picker button{font-size:13px;padding:6px 2px}#fields{grid-template-columns:minmax(0,1fr)}#keys{grid-template-columns:repeat(7,minmax(0,1fr))}.line{grid-template-columns:1fr 1fr 44px}.line label:first-child{grid-column:1/-1}}
 @media print{body{padding:0;background:white}header,main>:not(#sheet){display:none!important}#sheet{padding:0}#sheet tr,#sheet h3{break-inside:avoid}#sheet h3{break-after:avoid}}
+#answer{line-height:1.7;font-size:16px;font-variant-numeric:tabular-nums;margin:18px 0}
+#answer::first-line{font-size:clamp(18px,3vw,24px);font-weight:750;color:#ffdb99}
+#fields .pk-presets{display:flex;gap:8px;flex-wrap:wrap}
+#fields .pk-presets button{width:auto;flex:1;min-height:44px}
+#fields #urdu{font-size:22px;line-height:1.9}
+#keys button{min-height:44px}
+#work :is(input,select,textarea){min-width:0;max-width:100%}
+#sheet p{white-space:pre-wrap;overflow-wrap:anywhere}
