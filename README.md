@@ -5,11 +5,11 @@
 
 | Attribute | Detected value |
 |---|---|
-| Latest source revision | `71b0e25f10bc` |
-| Tracked files reviewed | 276 |
+| Latest source revision | `4660d2dbb0fd` |
+| Tracked files reviewed | 277 |
 | Framework and platform indicators | PHP / Composer  /  PWA |
 | Source file types | JavaScript (66), CSS (62), PHP (25), HTML (8), Python (5), JSON (4) |
-| Main directories | assets, docs, api, tests, scripts, ops, db |
+| Main directories | assets, docs, api, scripts, tests, ops, db |
 
 > This section is regenerated from tracked filenames and manifests on code updates. It is not a QA or production-readiness certification. Handwritten project documentation is preserved.
 <!-- VWEB:AUTO-README:END -->
