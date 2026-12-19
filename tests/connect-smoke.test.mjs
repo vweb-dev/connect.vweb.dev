@@ -59,7 +59,7 @@ test('search and individual routes use the same registry',()=>{
 });
 test('shell uses the current cache and versioned scripts',()=>{
  const sw=read('sw.js');
- assert.ok(sw.includes("vweb-connect-static-v182"));
+ assert.ok(sw.includes("vweb-connect-static-v183"));
  for(const asset of ['app.js','hub.js','tools-explorer-v53.js','tool-pages-v59.js','unified-navigation-v56.js']){
   assert.ok(html.includes('/assets/'+asset+'?v=') && sw.includes('/assets/'+asset),'Unbusted script '+asset);
  }
@@ -74,7 +74,7 @@ test('search ranks real matching workspaces and returns canonical tool URLs',()=
  const search=new Function('window','data','document',hub.slice(start,end)+';return searchIndex;')(
   {ConnectToolRoutes:JSON.parse(read('data/tool-routes.json'))},data,{querySelectorAll:()=>shortcuts}
  );
- const checks=[['project planner','/project.html'],['writing desk','/writing.html'],['pakistan tools','/pakistan.html'],['pc setup','/setup.html'],['qr wifi','/qr/wifi'],['json formatter','/tools/json-formatter'],['windows activation','/windows/activation'],['pdf','/convert/pdf'],['ArtCraft Studio','/apps?q=ArtCraft%20Studio']];
+ const checks=[['project planner','/project.html'],['writing desk','/writing.html'],['pakistan tools','/pakistan.html'],['urdu keyboard','/pakistan/urdu'],['zakat calculator','/pakistan/zakat'],['pc setup','/setup.html'],['qr wifi','/qr/wifi'],['json formatter','/tools/json-formatter'],['windows activation','/windows/activation'],['pdf','/convert/pdf'],['ArtCraft Studio','/apps?q=ArtCraft%20Studio']];
  for(const [query,destination] of checks){
   const found=search(query);assert.ok(found.length,'No matches for '+query);
   assert.equal(found[0].destination,destination,'Wrong first result for '+query);

@@ -21,7 +21,7 @@ function init(){
    }
    seen.add(path);entries.push({title,path,section,desc:desc||'',external});
  }
- for(const a of document.querySelectorAll("#cx135-quick .desk-tools a"))add(a.textContent,a.pathname,a.pathname==="/setup.html"?"pc":"tools",a.dataset.hint);
+ for(const a of document.querySelectorAll("#cx135-quick .desk-tools a, #page-home .pk-directory a[data-hint]"))add(a.textContent,a.pathname,a.pathname==="/setup.html"?"pc":"tools",a.dataset.hint);
  for(const t of catalog.tools||[])add(t.title,t.path,t.section,t.description);
  for(const c of academy.courses||[])add(c.title,'/academy/course/'+encodeURIComponent(c.id),'academy',c.description);
  for(const app of academy.apps||[]){

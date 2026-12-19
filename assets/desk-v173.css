@@ -60,3 +60,14 @@
 #desk-launch h2{margin:0 auto 0 0}
 #desk-launch .desk-tools{width:100%;margin:0}
 @media(max-width:560px){.desk-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-tools a{padding:7px;overflow-wrap:anywhere;font-size:13px}.desk-tools>div:first-child{grid-column:1/-1}}
+
+.side .pk-side b{color:#72d6b9;font-size:13px}
+.pk-directory{margin:16px 0;padding:clamp(12px,2vw,24px);background:linear-gradient(120deg,#103a36,#142332);color:#fff;border:1px solid #357267;border-radius:18px}
+.pk-directory header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pk-directory h2{margin:0;font-size:clamp(18px,2vw,25px);color:white}
+.pk-directory header a{color:#a4eed6;font-weight:700;font-size:14px}
+.pk-directory>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px}
+.pk-directory>div a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:9px;background:#ffffff0d;border:1px solid #ffffff29;color:white;font-size:14px;line-height:1.35}
+.pk-directory>div a:hover,.pk-directory>div a:focus-visible{background:#24534b}
+@media(max-width:600px){.pk-directory>div{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-directory>div a{font-size:13px;padding:8px;overflow-wrap:anywhere}.pk-directory>div a:last-child{grid-column:1/-1}}
+#page-home>.pk-directory{order:-1;margin:14px 0 0}

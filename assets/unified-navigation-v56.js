@@ -79,6 +79,15 @@ for(const link of document.querySelectorAll('#cx135-quick .desk-tools a')){
   if(menus[key])menus[key].push(group(entry.id+'-'+key,entry.title,'↗',entry.description,[entry]));
  }
 }
+const pakistan=Array.from(document.querySelectorAll('#page-home .pk-directory a[data-hint]'),link=>{
+ specialistPages.add(link.pathname);
+ return item('pk-'+link.pathname.split('/').pop(),link.textContent,link.dataset.hint,link.pathname);
+});
+if(pakistan.length){
+ const directory=group('pk-directory','Pakistan Tools','PK','Bills, salary, Urdu keyboard and business tools',pakistan);
+ menus.more.splice(1,0,directory);
+ menus.community.push(directory);
+}
 if(shortcuts.length){
  menus.more[0].entries.push(...shortcuts);
  menus.dashboard[0].entries.push(...shortcuts);
