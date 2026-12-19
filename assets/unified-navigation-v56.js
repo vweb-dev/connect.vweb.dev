@@ -60,6 +60,29 @@ const menus={
  account:[group('account-all','Account options','◉','Manage your preferences',[item('account-all','Open My Account','Account and help','/account')])]
 };
 menus.more=[group('more-workspaces','Workspaces','⇄','AI, file conversion, QR and tools',[item('more-tools','Tools','Browse all tools','/tools'),item('more-ai','AI Studio','AI chat, images and more','/ai'),item('more-convert','Convert Studio','Files and media','/convert'),item('more-qr','QR Studio','Build QR codes','/qr')]),group('more-utilities','Utilities & services','⌘','Daily tools, apps and Windows',[item('more-daily','Daily Desk','Notes, focus and calculators','/daily'),item('more-pc','Windows & Office','Activation and software','/pc'),item('more-apps','App Directory','Official software links','/apps'),item('more-network','Speed Test','Network diagnostics','/network')]),group('more-personal','Learn & personal','◇','Continue learning and explore more',[item('more-learn','Learn / LMS','All courses','/academy'),item('more-play','Games','Quizzes and games','/play'),item('more-account','My Account','Your account options','/account')])];
+// Standalone pages need a document load instead of shell routing.
+const specialistPages=new Set();
+const relatedMenus={
+ '/project.html':['studios'],
+ '/studio.html':['studios','convert'],
+ '/writing.html':['studios','daily','ai'],
+ '/setup.html':['pc'],
+ '/pakistan.html':['community']
+};
+const shortcuts=[];
+for(const link of document.querySelectorAll('#cx135-quick .desk-tools a')){
+ if(link.origin!==location.origin||!relatedMenus[link.pathname])continue;
+ specialistPages.add(link.pathname);
+ const entry=item('specialist-'+link.pathname.slice(1,-5),link.textContent,link.dataset.hint,link.pathname);
+ shortcuts.push(entry);
+ for(const key of relatedMenus[link.pathname]){
+  if(menus[key])menus[key].push(group(entry.id+'-'+key,entry.title,'↗',entry.description,[entry]));
+ }
+}
+if(shortcuts.length){
+ menus.more[0].entries.push(...shortcuts);
+ menus.dashboard[0].entries.push(...shortcuts);
+}
 let section='more',stage='groups',selectedGroup=null,selectedItem=null,lastFocused=null,searchReturnStage='groups';
 const sections=Object.keys(sectionTitles);
 const title=$('connect-nav-heading'),subtitle=$('connect-nav-subheading'),topBack=$('connect-nav-top-back'),bottomBack=$('connect-nav-bottom-back'),center=$('connect-nav-view-full');
@@ -70,6 +93,7 @@ function go(url,{courseId,appCategory}={}){
  if(legacyId){const canonical=window.ConnectToolRoutes?.getPath(legacyId);if(canonical)destination=new URL(canonical,location.origin);}
  
  if(destination.origin!==location.origin){window.open(destination.href,'_blank','noopener,noreferrer');return;}
+ if(specialistPages.has(destination.pathname)){location.assign(destination.href);return;}
  if(location.pathname!==destination.pathname||location.search!==destination.search||location.hash!==destination.hash){history.pushState(null,'',destination.pathname+destination.search+destination.hash);window.dispatchEvent(new Event('popstate'));}
  if(courseId)window.dispatchEvent(new CustomEvent('connect:select-course',{detail:{id:courseId}}));
  if(courseId)window.dispatchEvent(new Event('connect:lms-classroom'));
