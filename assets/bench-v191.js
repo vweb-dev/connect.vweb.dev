@@ -228,7 +228,14 @@
   };
   bar.append(focusButton(),copy);
   const list=$('picker')||$('modes');
-  if(list){
+  if(list&&$('answer')){
+   const gallery=make('section','pk-gallery');
+   gallery.setAttribute('aria-label','Pakistan tools');
+   const filter=main.querySelector('.pk-filter');
+   list.before(bar,gallery);
+   if(filter)gallery.append(filter);
+   gallery.append(list);
+  }else if(list){
    const panel=make('details','bench-picker');
    const toggle=make('summary','','Choose tool');
    const filter=main.querySelector('.pk-filter');

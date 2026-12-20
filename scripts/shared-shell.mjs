@@ -6,6 +6,7 @@ function part(start,end){
  return html.slice(i,j+end.length).replace(/ onerror="[^"]*"/g,'');
 }
 const layout={
+ services:part('<section class="connect-brand-promos"','</section>'),
  mobile:part('<header id="mobile-app-topbar"','</header>'),
  side:part('<aside class="side"','</aside>'),
  top:part('<header class="top"','</header>'),

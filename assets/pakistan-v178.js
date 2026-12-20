@@ -296,24 +296,5 @@
   }
   open(Object.hasOwn(tools,id)?id:'bill')}
  window.addEventListener('hashchange',route);route();
- // The main directory keeps its picker. Direct tools use the sidebar or a mobile dialog.
- window.addEventListener('DOMContentLoaded',()=>{
-  document.querySelector('.tool-links')?.remove();
-  const picker=document.querySelector('.bench-picker');
-  if(!picker||!location.pathname.startsWith('/pakistan/'))return;
-  const dialog=make('dialog');dialog.id='pk-dialog';
-  dialog.setAttribute('aria-label','Pakistan tools');
-  const trigger=button('Tools',()=>{picker.open=true;dialog.showModal()});
-  trigger.id='pk-switch';trigger.setAttribute('aria-haspopup','dialog');
-  const close=button('Close',()=>dialog.close());
-  picker.before(dialog);
-  dialog.append(close,picker);
-  picker.querySelector('summary').hidden=true;
-  document.querySelector('.bench-special').append(trigger);
-  $('picker').addEventListener('click',event=>{
-   if(event.target.closest('button')&&dialog.open)dialog.close();
-  });
-  dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
- },{once:true});
-
+ document.querySelector('.tool-links')?.remove();
 })();

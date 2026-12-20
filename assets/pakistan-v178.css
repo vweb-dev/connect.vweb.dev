@@ -37,10 +37,7 @@ h1 span{color:#a0ead6}
 #work :is(input,select,textarea){min-width:0;max-width:100%}
 #sheet p{white-space:pre-wrap;overflow-wrap:anywhere}
 
-#tool-main #fields label[hidden],#pk-dialog:not([open]),#pk-dialog summary[hidden]{display:none!important}
-#pk-dialog{width:min(94vw,640px);max-height:80dvh;overflow:auto;border:1px solid #44607c;border-radius:16px;padding:16px;background:#0d192b;color:white}
-#pk-dialog::backdrop{background:#020811bd}
-#pk-dialog>button{display:block;margin-left:auto;min-height:44px}
+#tool-main #fields label[hidden]{display:none!important}
 #tool-main #fields:has(#plan) :is(input,select){width:100%;min-width:0;min-height:46px}
 #tool-main #fields:has(#plan) label{min-width:0}
 #tool-main #work:has(#plan) .bench-line{font-size:15px;gap:8px}
@@ -49,4 +46,8 @@ h1 span{color:#a0ead6}
 #tool-main #work:has(#plan) .bench-line:first-child strong{font-size:clamp(24px,2vw,34px)}
 #tool-main #work:has(#plan) #actions{margin-top:14px}
 #tool-main #work:has(#plan) #notice{line-height:1.5;color:#f7da95}
-@media(min-width:1100px){#tool-main #pk-switch{display:none}}
+
+#tool-main .pk-gallery{min-width:0;margin:10px 0 22px}
+#tool-main .pk-gallery #picker{margin:10px 0 0}
+#tool-main .pk-gallery #picker button[hidden]{display:none!important}
+@media print{#tool-main .pk-gallery{display:none}}

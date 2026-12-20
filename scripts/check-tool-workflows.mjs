@@ -36,8 +36,8 @@ try{
  await go('pakistan.html');
  await p.click('[data-tool=salary]');
  await p.fill('#base','1000');
- await p.click('.bench-picker summary');await p.click('[data-tool=bill]');
- await p.click('.bench-picker summary');await p.click('[data-tool=salary]');
+ await p.locator('.pk-gallery').waitFor();await p.click('[data-tool=bill]');
+ await p.locator('.pk-gallery').waitFor();await p.click('[data-tool=salary]');
  assert.equal(await p.inputValue('#base'),'1000');
  await p.setViewportSize({width:1440,height:900});
  const menu=p.locator('.tool-menu-row summary');

@@ -51,3 +51,7 @@ dialog::backdrop{background:#03070bba}input{flex:1;min-width:0;color:white;font-
 
 :host-context(.bench-focus) :is(.top,.side,.mobile-app-topbar,.mobile-app-tabs,.crumb,footer){display:none!important}
 :host-context(.bench-focus) .shell{display:block}
+
+.workspace>.connect-brand-promos{width:min(calc(100% - 32px),1190px);flex:none}
+:host-context(.bench-focus) .connect-brand-promos{display:none}
+@media print{.workspace>.connect-brand-promos{display:none}}

@@ -10,7 +10,7 @@ try{
  for(const width of [360,1366]){
   await page.setViewportSize({width,height:840});
   async function run(id,fields,expected,selector='#answer'){
-   if(await page.locator('.bench-picker:not([open])').count())await page.click('.bench-picker summary');
+   assert(await page.locator('.pk-gallery').isVisible());
    await page.click('[data-tool="'+id+'"]');
    await page.waitForSelector('[data-tool="'+id+'"][aria-pressed=true]',{state:'attached'});
    await page.locator('#work #title').waitFor();
