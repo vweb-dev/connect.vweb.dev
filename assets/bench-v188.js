@@ -90,6 +90,25 @@
    view.onclick=()=>active.querySelector('.qr-preview-card')?.scrollIntoView({block:'start'});
    rail.append(view);
   }
+  let catalog=[];
+  try{
+   const data=JSON.parse($('connect-tool-route-catalog')?.textContent||'{}');
+   if(Array.isArray(data.tools))catalog=data.tools;
+  }catch{/* Keep the active tool usable without navigation data. */}
+  const current=catalog.find(t=>t.path===location.pathname);
+  if(current){
+   const peers=catalog.filter(t=>t.section===current.section&&t.path!==current.path);
+   if(peers.length){
+    const nav=make('nav','bench-related');
+    nav.setAttribute('aria-label','Related tools');
+    for(const tool of peers){
+     const link=make('a','',tool.title);
+     link.href=tool.path;
+     nav.append(link);
+    }
+    hero.append(nav);
+   }
+  }
   const more=make('details','bench-more');
   more.append(make('summary','','Save & share'));
   rail.append(more);
@@ -157,12 +176,37 @@
    const answer=$('answer');
    const side=make('div','bench-output');
    answer.before(side);side.append(answer,$('actions'),$('notice'));
+   const breakdown=make('div','bench-breakdown');
+   breakdown.setAttribute('aria-hidden','true');
+   answer.after(breakdown);
+   const render=()=>{
+    const lines=answer.textContent.split('\n');
+    const show=lines.length>1&&lines.every(line=>line.includes(' · '));
+    answer.classList.toggle('bench-readable',show);
+    breakdown.replaceChildren();
+    if(!show)return;
+    for(const line of lines){
+     const [key,...values]=line.split(' · ');
+     const row=make('div','bench-line');
+     row.append(make('span','',key),make('strong','',values.join(' · ')));
+     breakdown.append(row);
+    }
+   };
+   new MutationObserver(render).observe(answer,{childList:true,subtree:true,characterData:true});
+   render();
    const sheet=$('sheet');
    if(sheet){
     const preview=make('button','bench-preview','View preview ↓');
     preview.onclick=()=>sheet.scrollIntoView({block:'start'});
-    const sync=()=>{preview.hidden=sheet.hidden};
+    const sync=()=>{
+     preview.hidden=sheet.hidden;
+     if(!sheet.hidden&&sheet.parentNode!==side)side.prepend(sheet);
+     if(sheet.hidden&&sheet.parentNode===side)$('work').after(sheet);
+    };
     new MutationObserver(sync).observe(sheet,{attributes:true,attributeFilter:['hidden']});
+    // The print stylesheet expects a direct child of main.
+    window.addEventListener('beforeprint',()=>{if(!sheet.hidden)$('work').after(sheet)});
+    window.addEventListener('afterprint',sync);
     sync();bar.prepend(preview);
    }
   }

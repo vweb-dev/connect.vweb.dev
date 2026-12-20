@@ -166,3 +166,64 @@ html.bench-focus #main .tool59-selected{scroll-margin-top:65px}
 #main .bench-pair .tool61-live-insight{justify-self:start}
 @media(max-width:480px){.bench-editor .bench-count{flex-basis:100%;text-align:left}}
 }
+@media screen {
+ :root,:host {
+  --cx-base:#080f1b;--cx-rail:#060e1b;--cx-layer:#101d30;--cx-edge:#32465f;
+  --cx-honey:#ffda69;--cx-mint:#56f6ae;--cx-radius:12px;
+  --cx-surface:linear-gradient(140deg,#102135,#0b1727);
+  --cx-feature:linear-gradient(125deg,#102239,#091322);
+ }
+ body:not(.desk-light) .shell .side .nav a:is(.active,[aria-current=page]){
+  background:#322d1b!important;color:#ffda69!important;box-shadow:inset 3px 0 #ffda69!important;border-color:#655633!important
+ }
+ html[data-connect-tool-route] #main,body[data-workspace] #tool-main{background:#080f1b;color:#f6f9ff}
+ #main .page #connect-tool59-hero:has(.bench-actions),body[data-workspace] #tool-main .intro{
+  background:transparent;border:0;border-bottom:1px solid var(--cx-edge);border-radius:0;box-shadow:none;padding:10px 0 18px
+ }
+ body[data-workspace] #tool-main h1{font-size:clamp(26px,3vw,40px)}
+ #main #connect-tool59-hero .bench-related{
+  display:flex;grid-column:1/-1;gap:8px;overflow:auto;min-width:0;max-width:100%;padding:6px 3px;scrollbar-width:thin;scrollbar-color:#465873 transparent
+ }
+ #main .bench-related a{flex:none;background:#101f32;border:1px solid #344962;border-radius:9px;padding:11px 15px;color:#e2edff;text-decoration:none;font-size:14px}
+ #main .bench-related a:is(:hover,:focus-visible){border-color:#ffd969;color:#ffd969}
+ #main #connect-tool59-directory,#main .tool59-directory .directory-card,
+ #main .page .tool59-selected:not(.qr-workbench),#main .tool59-selected :is(.qr-editor-card,.qr-preview-card),
+ body[data-workspace] #tool-main :is(#work,.desk,.bench-output,#totals,#review){
+  background:var(--cx-surface);border:1px solid var(--cx-edge);border-radius:13px;box-shadow:none;min-width:0
+ }
+ #main .tool59-directory .directory-card:hover{border-color:var(--cx-mint)}
+ #main .tool59-directory .bench-open,.shell .side .nav a .icon{color:var(--cx-honey)}
+ :is(#main .tool59-selected,body[data-workspace] #tool-main) :is(input:not([type=range],[type=radio],[type=checkbox],[type=color]),select,textarea){
+  background:#101f33;color:#f2f6ff;border:1px solid #48617c;border-radius:9px;min-height:44px;max-width:100%;min-width:0;color-scheme:dark
+ }
+ :is(#main .tool59-selected,body[data-workspace] #tool-main) :is(input,textarea,select):focus{outline:2px solid #57efb4;outline-offset:2px}
+ :is(#main .tool59-selected,body[data-workspace] #tool-main) :is(input,progress){accent-color:var(--cx-mint)}
+ #main .page .button.primary,#main .tool59-selected :is(button.primary,button[type=submit],#qr-download),
+ body[data-workspace] #tool-main :is(#actions>button:first-child,button.primary,button[type=submit]){
+  background:linear-gradient(105deg,#42eea3,#79ffb8)!important;color:#031e17!important;border:1px solid #6ffbb9!important;font-weight:750;border-radius:9px;min-height:44px;box-shadow:none
+ }
+ #main .tool59-selected button[disabled]{opacity:.55}
+ body[data-workspace] #tool-main #picker button[aria-pressed=true]{background:#302c1c;border-color:#f8cc53;color:#ffdd70}
+ #tool-main #answer.bench-readable{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0}
+ .bench-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #30445a;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .bench-line strong{text-align:right}
+ .bench-line:first-child{display:grid;justify-content:stretch;border:1px solid #43dcab;border-radius:11px;background:#073329;padding:16px;gap:4px}
+ .bench-line:first-child strong{text-align:left;color:#75ffc6;font:700 clamp(23px,2vw,34px)/1.2 Outfit,system-ui}
+ #tool-main .bench-output #sheet{margin:0 0 16px;max-width:100%;overflow:auto}
+ #tool-main .bench-output:has(#sheet:not([hidden])){position:static}
+ @media(min-width:1100px){
+  body[data-workspace] #tool-main #work:has(.bench-output){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  body[data-workspace] #tool-main #work:has(#sheet:not([hidden])){grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+  #main .tool59-selected.qr-workbench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+  #main .tool59-selected .qr-preview-card{position:sticky;top:90px;align-self:start}
+ }
+ @media(max-width:680px){
+  #main #connect-tool59-hero .bench-actions{flex-wrap:wrap;gap:6px}
+  #main .bench-related a{padding:12px}
+  :is(#main .tool59-selected,body[data-workspace] #tool-main) :is(input,select,textarea){font-size:16px}
+  #tool-main #work:has(.bench-output){display:block}
+  #tool-main .bench-output #actions button{flex:1 1 125px}
+  .bench-line{font-size:14px}
+ }
+}
+@media print{.bench-breakdown,.bench-related{display:none}}
