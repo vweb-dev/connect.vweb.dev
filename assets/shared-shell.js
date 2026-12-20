@@ -8,14 +8,23 @@
  const host=document.createElement('connect-workspace');
  const root=host.attachShadow({mode:'open'});
  const get=selector=>root.querySelector(selector);
- root.innerHTML='<link rel="stylesheet" href="/assets/shared-shell.css"><link rel="stylesheet" href="/assets/connect-v187.css"><div class="shell">'+layout.side+
- '<div class="workspace">'+layout.top+'<div class="crumb"><a href="/">Connect</a><span>›</span><strong></strong></div><slot></slot>'+
+ root.innerHTML='<link rel="stylesheet" href="/assets/shared-shell.css?v=187b"><link rel="stylesheet" href="/assets/connect-v187.css"><div class="shell">'+layout.side+
+ '<div class="workspace">'+layout.top+layout.mobile+'<div class="crumb"><a href="/">Connect</a><span>›</span><strong></strong></div><slot></slot>'+
  layout.footer+'</div></div>'+layout.tabs+
  '<dialog aria-label="Explore Connect"><form method="dialog"><input type="search" placeholder="Search Connect" aria-label="Search Connect"><button aria-label="Close">×</button></form><nav class="results"></nav></dialog>';
  get('.crumb strong').textContent=name;
  for(const link of old.querySelectorAll('a'))if(link.pathname!=='/')get('.crumb').append(link);
- const logo=get('.brand').cloneNode(true);
- logo.className='mobile-logo';get('.top').prepend(logo);
+ get('#mobile-app-brand').hidden=true;
+ get('#mobile-app-screen-name').hidden=false;
+ get('#mobile-app-title').textContent=name;
+ get('#mobile-app-category').textContent='CONNECT / '+(document.body.classList.contains('cx-policy')?'ABOUT':'TOOLS');
+ const back=get('#mobile-app-back');
+ back.hidden=false;
+ back.onclick=()=>{
+  if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1)history.back();
+  else location.assign('/');
+ };
+ get('[data-mobile-tab="'+(document.body.classList.contains('cx-policy')?'more':'studios')+'"]').setAttribute('aria-current','page');
  const side=get('.side .nav');
  const extra=document.createElement('div');
  extra.innerHTML=layout.tools+layout.pk;
@@ -47,7 +56,7 @@
  }
  input.oninput=render;
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.firstElementChild?.click()}};
- for(const id of ['mobile-more','mobile-menu-toggle','connect-desktop-explore','hub-command-open']){
+ for(const id of ['mobile-app-search','mobile-app-open-menu','mobile-more','mobile-menu-toggle','connect-desktop-explore','hub-command-open']){
   const b=get('#'+id);b.onclick=openMenu;b.removeAttribute('aria-controls');b.removeAttribute('aria-expanded');
  }
  get('#connect-desktop-tools').onclick=()=>location.assign('/tools');
