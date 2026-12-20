@@ -10,8 +10,10 @@ try{
  for(const width of [360,1366]){
   await page.setViewportSize({width,height:840});
   async function run(id,fields,expected,selector='#answer'){
+   if(await page.locator('.bench-picker:not([open])').count())await page.click('.bench-picker summary');
    await page.click('[data-tool="'+id+'"]');
-   await page.waitForSelector('[data-tool="'+id+'"][aria-pressed=true]');
+   await page.waitForSelector('[data-tool="'+id+'"][aria-pressed=true]',{state:'attached'});
+   await page.locator('#work #title').waitFor();
    for(const [key,val] of Object.entries(fields)){
     const field=page.locator('#'+key);
     if(await field.evaluate(e=>e.tagName==='SELECT'))await field.selectOption(val);

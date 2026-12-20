@@ -48,3 +48,6 @@ dialog::backdrop{background:#03070bba}input{flex:1;min-width:0;color:white;font-
 .mobile-app-tabs>*{color:#d5e0ea;border-radius:12px}
 .mobile-app-tabs>[aria-current]{color:#f4d398;background:#332e24;box-shadow:inset 0 2px #99ead5}
 }
+
+:host-context(.bench-focus) :is(.top,.side,.mobile-app-topbar,.mobile-app-tabs,.crumb,footer){display:none!important}
+:host-context(.bench-focus) .shell{display:block}

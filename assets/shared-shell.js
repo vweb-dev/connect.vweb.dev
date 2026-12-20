@@ -8,7 +8,7 @@
  const host=document.createElement('connect-workspace');
  const root=host.attachShadow({mode:'open'});
  const get=selector=>root.querySelector(selector);
- root.innerHTML='<link rel="stylesheet" href="/assets/shared-shell.css?v=187b"><link rel="stylesheet" href="/assets/connect-v187.css"><div class="shell">'+layout.side+
+ root.innerHTML='<link rel="stylesheet" href="/assets/shared-shell.css?v=188"><link rel="stylesheet" href="/assets/connect-v187.css"><div class="shell">'+layout.side+
  '<div class="workspace">'+layout.top+layout.mobile+'<div class="crumb"><a href="/">Connect</a><span>›</span><strong></strong></div><slot></slot>'+
  layout.footer+'</div></div>'+layout.tabs+
  '<dialog aria-label="Explore Connect"><form method="dialog"><input type="search" placeholder="Search Connect" aria-label="Search Connect"><button aria-label="Close">×</button></form><nav class="results"></nav></dialog>';

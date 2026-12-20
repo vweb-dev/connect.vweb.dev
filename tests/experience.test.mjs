@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v187b/);
+ assert.match(worker,/vweb-connect-static-v188/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -328,4 +328,13 @@ test('Connect design system reaches all public, policy and admin templates',()=>
   assert.ok(read('sw.js').includes('/assets/'+asset));
  }
  assert.ok(read('assets/connect-v187.css').includes('prefers-reduced-motion:reduce'));
+});
+
+test('the tool workbench is available on all tool entry templates and in the offline cache',()=>{
+ for(const asset of ['bench-v188.css','bench-v188.js']){
+  for(const name of ['index','studio','setup','writing','pakistan','project']){
+   assert.ok(read(name+'.html').includes('/assets/'+asset),name);
+  }
+  assert.ok(read('sw.js').includes('/assets/'+asset));
+ }
 });

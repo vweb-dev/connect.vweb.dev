@@ -129,15 +129,37 @@
   if(tool.section==='qr'){
    page.querySelector('.qr-type-tabs')?.classList.add('tool59-hidden');
    const form=$('qr-design'),steps=form?[...form.children].filter(x=>x.classList?.contains('qr-step')):[];
+   const heading=$('qr-content')?.querySelector('h3');if(heading)heading.textContent='Enter the details';
    if(steps.length>2&&!form.querySelector('.tool59-qr-advanced')){
-    const advanced=el('details','tool59-qr-advanced'),summary=el('summary','','Customize colors, patterns & logo');advanced.open=true;
+    const advanced=el('details','tool59-qr-advanced'),summary=el('summary','','Customize colors, patterns & logo');advanced.open=false;
     const body=el('div','tool59-qr-advanced-body');advanced.append(summary,body);
     steps[2].before(advanced);steps.slice(2).forEach(step=>body.append(step));
    }
-   form?.querySelector('.tool59-qr-advanced')?.setAttribute('open','');
+
   }
   suppressOtherTopLevel(page);
-  const related=relatedList(tool);const hero=$('connect-tool59-hero');page.insertBefore(related,hero?.nextSibling||page.firstChild);
+  const related=relatedList(tool);page.append(related);
+  const hero=$('connect-tool59-hero');
+  hero.dataset.group=tool.group;
+  const badge=el('img','bench-icon');
+  badge.alt='';badge.width=64;badge.height=64;badge.src='/assets/connect-visuals/'+tool.group+'.webp';
+  hero.prepend(badge);
+  const rail=el('div','bench-actions');
+  const jump=el('button','','Start ↓');
+  jump.type='button';jump.onclick=()=>{
+   const candidates=[...selected.querySelectorAll('input,textarea,select,button')].filter(n=>!n.disabled&&n.getClientRects().length&&!n.closest('.tool62-workspace'));
+   const field=candidates.find(n=>n.closest('#qr-content'))||candidates.find(n=>n.matches('textarea:not([readonly]),input:not([type=hidden]),select'))||candidates[0];
+   (field||selected).scrollIntoView({block:'center'});
+   field?.focus({preventScroll:true});
+  };
+  const help=el('button','','How to use');help.type='button';
+  help.onclick=()=>{
+   const guide=page.querySelector('.tool61-guide');
+   if(guide){guide.open=true;guide.scrollIntoView({block:'center'});guide.querySelector('summary').focus({preventScroll:true})}
+  };
+  rail.append(jump,help);hero.append(rail);
+  window.ConnectBench?.mount(hero);
+
   /* For PHP-served pages, intro/related already appeared server-side. We normalize
      them in the client so the same result appears after History API transitions. */
  }
@@ -221,6 +243,28 @@
   const grid=el('div','tool59-directory-grid');
   const more=el('button','tool60-load-more');more.type='button';
   block.append(form);
+  const controls=el('div','directory-layout');
+  const view=el('button');view.type='button';
+  const mode=compact=>{
+   block.classList.toggle('bench-list',compact);
+   view.textContent=compact?'▦ Grid view':'☰ List view';
+   view.setAttribute('aria-label',compact?'Show grid view':'Show list view');
+  };
+  try{mode(localStorage.getItem('connect.layout')==='list')}catch{mode(false)}
+  view.onclick=()=>{
+   mode(!block.classList.contains('bench-list'));
+   try{localStorage.setItem('connect.layout',block.classList.contains('bench-list')?'list':'grid')}catch{}
+  };
+  controls.append(view);block.append(controls);
+  const shortcuts=el('div','bench-suggestions');
+  const prompts={tools:['Merge PDF','Compress image','WiFi','JSON'],daily:['Tasks','Timer','Currency'],convert:['Image','PDF','Audio','Video'],qr:['WiFi','Website','Contact'],ai:['Chat','Image','Video'],pc:['Windows','Office']};
+  for(const text of prompts[area]||[]){
+   const choice=el('button','',text);choice.type='button';
+   choice.onclick=()=>{input.value=text;selected='all';savedOnly=false;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()};
+   shortcuts.append(choice);
+  }
+  controls.prepend(shortcuts);
+
   if(area==='tools'){
    for(const key of ['all',...groups]){
     const label=key==='all'?'All categories':names[key];
@@ -270,7 +314,8 @@
    const aliases={qr:'qrcode scan barcode',files:'file converter',activation:'microsoft license',developer:'code developer'};
    const items=catalog.filter(t=>{
     if(savedOnly&&!marks.includes(t.id)||selected!=='all'&&t.group!==selected)return false;
-    const text=normalize([t.title,t.description,t.id,t.slug,t.section,t.path,t.group,names[t.group],aliases[t.group]].join(' '));
+    const terms={'pdf':'merge pdf split combine pages','image':'compress image resize photo jpg webp','image-compressor':'compress image photo size','wifi':'wifi wireless','focus-timer':'timer pomodoro','tasks':'tasks checklist','json-formatter':'pretty print json validate','currency-converter':'currency exchange rate'};
+    const text=normalize([terms[t.slug],t.title,t.description,t.id,t.slug,t.section,t.path,t.group,names[t.group],aliases[t.group]].join(' '));
     return words.every(word=>text.includes(word));
    });
    if(sort.value!=='default')items.sort((a,b)=>a.title.localeCompare(b.title,'en')*(sort.value==='za'?-1:1));
@@ -282,7 +327,7 @@
     const a=el('a','tool59-directory-item');a.href=item.path;
     const category=el('span','directory-label',names[item.group]);
     category.prepend(artwork(illustrations[item.slug]||item.group));
-    a.append(category,el('strong','',item.title),el('small','',item.description));
+    a.append(category,el('strong','',item.title),el('small','',item.description),el('span','bench-open','Open tool ↗'));
     const star=el('button','directory-star');star.type='button';
     const marked=marks.includes(item.id);
     star.setAttribute('aria-pressed',String(marked));

@@ -100,10 +100,10 @@ function activateTool(t){
  const save=createButton(saved(t)?'★ Saved':'☆ Save tool',()=>{const yes=window.ConnectToolRoutes.toggleBookmark(t);if(yes===null){save.textContent='Storage unavailable';return;}save.textContent=yes?'★ Saved':'☆ Save tool';save.setAttribute('aria-pressed',String(yes));});
  save.setAttribute('aria-pressed',String(saved(t)));buttons.append(save);
  buttons.append(createButton('↗ Copy link',async()=>{const btn=buttons.children[1];try{await navigator.clipboard.writeText(location.href);btn.textContent='✓ Link copied';setTimeout(()=>btn.textContent='↗ Copy link',1800)}catch{btn.textContent='Copy unavailable'}}));
- const example=samples[t.id];if(example)buttons.append(createButton('✦ Try example',()=>{const el=$(example.id);if(!el){return}el.value=example.value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.focus();}));
+ const example=samples[t.id];if(example)buttons.append(createButton('✦ Try example',()=>{const el=$(example.id);if(!el||el.value&&!confirm('Replace the current input with an example?'))return;el.value=example.value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.focus();}));
  if(t.section==='tools'||t.section==='daily')buttons.append(createButton('⌁ Copy output',async()=>{const block=$('page-'+t.section);const selected=block?.querySelector('.tool59-selected');const result=selected?readOutput(selected):'';const b=buttons.lastElementChild;if(!result){b.textContent='No result yet';setTimeout(()=>b.textContent='⌁ Copy output',1800);return}try{await navigator.clipboard.writeText(result);b.textContent='✓ Copied';setTimeout(()=>b.textContent='⌁ Copy output',1800)}catch{b.textContent='Clipboard unavailable'}}));
  toolbar.append(buttons);hero.append(toolbar);
- const details=create('details','tool61-guide'),summary=create('summary','','How to use '+t.title);if(t.section==='qr')details.open=true;details.append(summary);
+ const details=create('details','tool61-guide'),summary=create('summary','','How to use '+t.title);details.append(summary);
  const inner=create('div','tool61-guide-content'),list=create('ol','tool61-howto');
  tipsFor(t).forEach(s=>list.append(create('li','',s)));inner.append(list,create('p','tool61-hint',hints[t.id]||t.description));details.append(inner);
  const related=$('connect-tool59-related');if(related)related.after(details);else hero.after(details);
@@ -132,9 +132,9 @@ function init(){
  if(key===activeKey&&document.querySelector('.tool62-workspace'))return;
  cleanup();activeKey=key;
  document.querySelectorAll('.tool62-workspace').forEach(n=>n.remove());
- const controls=document.createElement('div');controls.className='tool62-workspace';
- const heading=document.createElement('div');heading.className='tool62-workspace-intro';
- heading.innerHTML='<strong>Workspace controls</strong><small>Work directly in this tool · no account required for local utilities</small>';
+ const controls=document.createElement('details');controls.className='tool62-workspace';
+ const heading=document.createElement('summary');heading.className='tool62-workspace-intro';
+ heading.textContent='More actions';
  const buttons=document.createElement('div');buttons.className='tool62-workspace-buttons';
  controls.append(heading,buttons);
  const actions=[];
@@ -155,6 +155,7 @@ function init(){
  const fileInputs=fields.filter(x=>x.type==='file');
  if(fileInputs.length){
   for(const input of fileInputs){
+   if(input.closest('.convert-dropzone,label'))continue;
    const zone=document.createElement('div');zone.className='tool62-dropzone';zone.tabIndex=0;zone.setAttribute('role','button');zone.setAttribute('aria-label','Choose or drop files');
    const display=document.createElement('span');display.textContent='Drop files here, or choose files';zone.append(display);
    const status=()=>{const files=[...(input.files||[])];display.textContent=files.length?files.map(f=>f.name).slice(0,3).join(', ')+(files.length>3?' +'+(files.length-3)+' more':''):'Drop files here, or choose files'};
@@ -164,8 +165,8 @@ function init(){
    input.addEventListener('change',status);input.insertAdjacentElement('afterend',zone);actions.push(()=>{input.removeEventListener('change',status);zone.remove()});status();
   }
  }
- if(!buttons.children.length&&!fileInputs.length)return;
- const target=panel.querySelector('.tool-card')||panel;target.prepend(controls);
+ if(!buttons.children.length){cleanup=()=>actions.forEach(fn=>fn());return;}
+ const target=panel.querySelector('.tool-card')||panel;target.append(controls);
  cleanup=()=>{actions.forEach(fn=>fn());controls.remove()};
 }
 window.addEventListener('popstate',()=>setTimeout(init,80));
