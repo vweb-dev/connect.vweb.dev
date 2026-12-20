@@ -39,6 +39,19 @@ try{
  await p.click('.bench-picker summary');await p.click('[data-tool=bill]');
  await p.click('.bench-picker summary');await p.click('[data-tool=salary]');
  assert.equal(await p.inputValue('#base'),'1000');
+ await p.setViewportSize({width:1440,height:900});
+ const menu=p.locator('.tool-menu-row summary');
+ const shortcuts=p.locator('.tool-rail');
+ await menu.waitFor();
+ assert(!await shortcuts.isVisible());
+ await menu.click();
+ await shortcuts.waitFor();
+ await p.keyboard.press('Escape');
+ assert(!await shortcuts.isVisible());
+ await menu.click();
+ await shortcuts.getByText('Electricity',{exact:true}).click();
+ await p.locator('#units').waitFor();
+ assert(!await shortcuts.isVisible());
  assert.deepEqual(errors,[]);
  console.log('Interactions passed');
 }finally{await b.close()}

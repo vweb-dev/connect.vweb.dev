@@ -52,11 +52,33 @@
  function toolRail(scope,items){
   const side=scope.querySelector('.side .nav');
   if(!side)return;
-  scope.querySelector('.tool-rail')?.remove();
+  const pakistan=side.querySelector('a[href="/pakistan.html"]');
+  const local=scope!==document&&pakistan;
+  let menu=scope.querySelector('.tool-menu');
+  if(!menu){
+   menu=make('details','tool-menu');
+   const summary=make('summary','',local?'':'Tool shortcuts');
+   summary.setAttribute('aria-label',local?'Pakistan tool shortcuts':'Tool shortcuts');
+   menu.append(summary);
+   if(local){
+    const row=make('div','tool-menu-row');
+    pakistan.before(row);
+    row.append(pakistan,menu);
+   }else side.before(menu);
+   menu.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menu.open){
+     menu.open=false;summary.focus();
+    }
+   });
+  }
+  menu.open=false;
+  menu.querySelector('.tool-rail')?.remove();
   const rail=make('nav','tool-rail');
   rail.setAttribute('aria-label','Tool shortcuts');
-  const all=make('a','','All tools');
-  all.href='/tools';rail.append(all);
+  if(!local){
+   const all=make('a','','All tools');
+   all.href='/tools';rail.append(all);
+  }
   for(const item of items){
    const link=make(item.path?'a':'button','',item.title);
    if(item.path)link.href=item.path;
@@ -87,7 +109,11 @@
    path.setAttribute('d',icons.find(([re])=>re.test(link.textContent))?.[1]||'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z');
    svg.append(path);link.prepend(svg);
   }
-  side.before(rail);
+  menu.append(rail);
+  rail.addEventListener('click',()=>{
+   menu.open=false;
+   menu.querySelector('summary').focus({preventScroll:true});
+  });
   const top=scope.querySelector('.top-copy');
   if(top&&!scope.querySelector('.tool-search')){
    const search=make('button','tool-search','Search tools and workspaces');
@@ -227,7 +253,7 @@
    const scope=main.closest('connect-workspace').shadowRoot;
    if(scope&&list){
     const style=make('link','');
-    style.rel='stylesheet';style.href='/assets/bench-v190.css';scope.append(style);
+    style.rel='stylesheet';style.href='/assets/bench-v191.css';scope.append(style);
     const refresh=()=>{
      const controls=Array.from(list.querySelectorAll('[data-tool]'));
      toolRail(scope,controls.map(control=>({control,title:control.textContent})));
