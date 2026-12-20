@@ -5,7 +5,7 @@
 
 | Attribute | Detected value |
 |---|---|
-| Latest source revision | `30d211b94af9` |
+| Latest source revision | `594e6c113d72` |
 | Tracked files reviewed | 282 |
 | Framework and platform indicators | PHP / Composer  /  PWA |
 | Source file types | JavaScript (68), CSS (64), PHP (25), HTML (8), Python (5), JSON (4) |
