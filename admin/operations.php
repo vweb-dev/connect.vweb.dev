@@ -65,8 +65,8 @@ if($exists){
 }
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Community Operations | VWEB.DEV Connect</title><link rel="stylesheet" href="/admin/style.css"></head>
-<body><header><strong>VWEB.DEV CONNECT <small>COMMUNITY</small></strong><div><a class="btn secondary" href="/admin/">← CMS</a> <a class="btn secondary" href="/">Public site</a></div></header>
+<meta name="robots" content="noindex,nofollow"><title>Community Operations | VWEB.DEV Connect</title><link rel="stylesheet" href="/admin/style.css"><link rel="stylesheet" href="/assets/connect-v187.css"></head>
+<body class="cx-admin"><header><strong>VWEB.DEV CONNECT <small>COMMUNITY</small></strong><div><a class="btn secondary" href="/admin/">← CMS</a> <a class="btn secondary" href="/">Public site</a></div></header>
 <main><div class="intro"><h1>Community & member operations</h1><p>Moderate community offers, respond to support requests and manage opt-in notifications. Legacy ISP and rewards operations are retired.</p></div>
 <?php if($error):?><p class="error" role="alert"><?= $esc($error) ?></p><?php endif;?>
 <?php if(!$exists):?><section class="panel narrow"><h2>Install community tables</h2><p>Installs member account, merchant submissions, support and opt-in notification tables only. No ISP or rewards system is initialized.</p>

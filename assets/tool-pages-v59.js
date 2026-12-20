@@ -169,7 +169,16 @@
   if(!block){block=el('section','tool59-directory');block.id='connect-tool59-directory';page.prepend(block);}
   const title=area==='tools'?'Tool library':(categories[area]||'Tools');
   const pkDirectory=page.querySelector('.pk-directory');
-  block.replaceChildren(el('div','overline','VWEB.DEV CONNECT'),el('h1','',title),el('p','','Select a star to save a tool on this device.'));
+  const leads={
+   daily:'Organize tasks, take notes and focus on one thing at a time.',
+   pc:'Find setup guides, licensing help and tools for your Windows PC.',
+   network:'Check your connection and troubleshoot common network issues.',
+   tools:'Search all tools or choose a category. Star a tool to keep it on this device.',
+   convert:'Choose a format to start working with images, documents or media.',
+   qr:'Create a code for a link, contact, Wi-Fi network or message.',
+   ai:'Choose a creative tool or open Writing Desk for local editing.'
+  };
+  block.replaceChildren(el('div','overline','VWEB.DEV CONNECT'),el('h1','',title),el('p','',leads[area]));
   if(area!=='tools'){
    const art=el('img','directory-art');
    art.src='/assets/connect-visuals/'+area+'.webp';
@@ -195,7 +204,7 @@
   form.append(input,saved,sort);
   if(area==='tools'||area==='daily'){
    const pk=el('a','button primary','Pakistan tools · PKR, Urdu & documents ↗');
-   pk.href='/pakistan.html';block.append(pk);if(pkDirectory)block.before(pkDirectory);
+   pk.href='/pakistan.html';block.append(pk);if(pkDirectory)block.after(pkDirectory);
   }
   if(area==='ai'){
    const desk=el('a','button primary','Open Writing Desk ↗');
@@ -226,6 +235,15 @@
    block.append(chips,picker);
   }
   block.append(summary,grid,more);
+  const illustrations={
+   'text-studio':'practice','unit-converter':'convert','image-compressor':'files','csv-to-json':'excel',
+   'color-contrast-checker':'design',image:'design',pdf:'files',audio:'convert',video:'play','qr-generator':'qr',
+   website:'service-build',wifi:'network',contact:'account',event:'daily',designer:'design',chat:'ai',captions:'practice',
+   tasks:'daily',notes:'files','focus-timer':'quick','currency-converter':'service-commerce','text-toolkit':'practice',
+   'password-generator':'activation','notes-backup':'dashboard',dictionary:'academy','book-search':'academy',
+   calculator:'excel','seo-snippet-checker':'developer','office-activation':'excel','license-diagnostics':'system',
+   'winget-installer':'apps','windows-help':'pc','speed-test':'network'
+  };
   function artwork(key){
    const art=el('img','category-art');
    art.src='/assets/connect-visuals/'+key+'.webp';
@@ -263,7 +281,7 @@
     const card=el('article','directory-card');
     const a=el('a','tool59-directory-item');a.href=item.path;
     const category=el('span','directory-label',names[item.group]);
-    category.prepend(artwork(item.group));
+    category.prepend(artwork(illustrations[item.slug]||item.group));
     a.append(category,el('strong','',item.title),el('small','',item.description));
     const star=el('button','directory-star');star.type='button';
     const marked=marks.includes(item.id);

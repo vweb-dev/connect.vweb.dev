@@ -102,7 +102,7 @@ test('ArtCraft Studio and Craft Apps directory are distinct, synchronized entrie
  assert.match(crafts.desc,/alpha or in development/);
  const embedded=JSON.parse(html.split('id="hub-offline-catalog">')[1].split('</script>')[0]);
  for(const entry of [studio,crafts])assert.deepEqual(embedded.apps.find(app=>app.id===entry.id),entry);
- assert.match(worker,/vweb-connect-static-v186/);
+ assert.match(worker,/vweb-connect-static-v187/);
 });
 
 test('v156 task-first homepage remains responsive and navigable',()=>{
@@ -318,4 +318,14 @@ test('specialist pages use the current Connect navigation',async()=>{
  for(const name of ['pakistan','writing','studio','setup','project']){
   assert.ok(read(name+'.html').includes('/assets/shared-shell.js'));
  }
+});
+
+test('Connect design system reaches all public, policy and admin templates',()=>{
+ for(const page of ['index.html','privacy.html','terms.html','studio.html','setup.html','pakistan.html','writing.html','project.html','admin/index.php','admin/operations.php','admin/media.php']){
+  assert.equal(read(page).split('/assets/connect-v187.css').length,2,page);
+ }
+ for(const asset of ['connect-v187.css','experience-v187.js']){
+  assert.ok(read('sw.js').includes('/assets/'+asset));
+ }
+ assert.ok(read('assets/connect-v187.css').includes('prefers-reduced-motion:reduce'));
 });
