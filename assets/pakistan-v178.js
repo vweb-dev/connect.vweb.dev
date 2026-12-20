@@ -8,7 +8,7 @@
  const value=id=>$(id).value.trim(),num=id=>Number(value(id));
  const docFields=[['business','Business name','text'],['client','Client','text'],['ref','Reference','text'],['date','Date','date',local(today)],['contact','Business address and contact','area']];
  const tools={
-  bill:['Electricity','Electricity bill estimate','Use the blended unit rate from your bill. This simplified estimate does not determine tariff slabs or taxes.',[['units','Units consumed (kWh)'],['rate','Average PKR per unit'],['fixed','Fixed charges (PKR)','number',0],['tax','Taxes and adjustments (PKR)','number',0],['credit','Credits (PKR)','number',0]]],
+  bill:['Electricity','Electricity bill estimate','Use your bill rate or the IESCO A-1 residential schedule for February 2026. Enter taxes and adjustments from your bill.',[['plan','Tariff basis',['Your bill rate','IESCO protected','IESCO unprotected','IESCO lifeline']],['usage','Consumption',['Units used','Meter readings']],['previous','Previous reading'],['present','Current reading'],['units','Units consumed (kWh)'],['loadKW','Sanctioned load (kW)','number',1],['rate','Average PKR per unit'],['fixed','Fixed charges (PKR)','number',0],['tax','Taxes & other fees (PKR)','number',0],['fpa','FPA / QTA (± PKR)','number',0],['arrears','Arrears (PKR)','number',0],['credit','Credits (PKR)','number',0]]],
   salary:['Salary','Take-home salary','Enter monthly amounts in PKR, including your actual payroll tax deduction. No tax brackets are assumed.',[['base','Basic salary'],['extra','Allowances','number',0],['tax','Tax withheld','number',0],['other','Other deductions','number',0]]],
   zakat:['Zakat','Zakat estimate','For eligible monetary wealth after a lunar year. Enter the current nisab and eligible deductions using guidance you follow. The default rate is 2.5%.', [['cash','Cash and savings (PKR)'],['assets','Other eligible assets (PKR)','number',0],['debts','Eligible deductions (PKR)','number',0],['nisab','Nisab threshold (PKR)'],['rate','Rate (%)','number',2.5]]],
   land:['Property','Property area converter','One kanal equals 20 marla. Confirm the square feet per marla with your housing society or land record.',[['size','Area'],['unit','From',['Marla','Kanal','Square feet','Square yards','Square metres','Acres','Hectares']],['marla','Square feet per marla','number',272.25]]],
@@ -56,8 +56,29 @@
  function calculate(){
   const n=num;
   if(current==='bill'){
-   const energy=Math.round(n('units')*n('rate')*100)/100,net=Math.round((energy+n('fixed')+n('tax')-n('credit'))*100)/100;
-   return (net<0?'Estimated credit':'Estimated bill')+' · '+money(Math.abs(net))+'\nEnergy · '+money(energy)+'\nCharges and adjustments · '+money(n('fixed')+n('tax'))+'\nCredits · '+money(n('credit'))+'\nDaily use · '+(n('units')/n('days')).toFixed(2)+' kWh';
+   const units=usedUnits(),plan=$('plan').selectedIndex;
+   let energy=units*n('rate'),fixed=n('fixed'),basis=value('plan');
+   // IESCO SRO 279(I)/2026, A-1 non-ToU. Only protected users get the preceding slab.
+   if(plan===1){
+    energy=Math.min(100,units)*10.54+Math.max(0,units-100)*13.01;
+    fixed=n('loadKW')*(units<=100?200:300);
+    basis+=units<=100?' • 10.54/kWh':' • first 100 at 10.54, rest at 13.01';
+   }else if(plan===2){
+    const rates=[[22.44,275],[28.91,300],[33.10,350],[36.46,400],[38.95,500],[40.22,675],[41.85,675],[47.20,675]];
+    const [unit,kw]=rates[Math.min(7,Math.max(0,Math.ceil(units/100)-1))];
+    energy=units*unit;fixed=n('loadKW')*kw;basis+=' • '+unit.toFixed(2)+'/kWh';
+   }else if(plan===3){
+    const unit=units<=50?3.95:7.74;
+    energy=units*unit;basis+=' • '+unit.toFixed(2)+'/kWh';
+   }
+   const round=x=>Math.round((x+Number.EPSILON)*100)/100;
+   energy=round(energy);fixed=round(fixed);
+   const net=round(energy+fixed+n('tax')+n('fpa')+n('arrears')-n('credit'));
+   return [(net<0?'Estimated credit':'Estimated bill')+' · '+money(Math.abs(net)),
+    'Tariff · '+basis,'Consumption · '+units+' kWh','Energy · '+money(energy),
+    'Fixed / minimum · '+money(fixed),'FPA / QTA · '+money(n('fpa')),
+    'Taxes & fees · '+money(n('tax')),'Arrears · '+money(n('arrears')),
+    'Credits · '+money(n('credit')),'Daily use · '+(units/n('days')).toFixed(2)+' kWh'].join('\n');
   }
   if(current==='salary'){
    const gross=n('base')+n('extra'),net=gross-n('tax')-n('other');
@@ -138,12 +159,34 @@
   }
   sheet.append(canvas);
  }
+ function usedUnits(){
+  return $('usage').selectedIndex?Math.round((num('present')-num('previous'))*100)/100:num('units');
+ }
+ function billInputs(){
+  const plan=$('plan').selectedIndex,readings=$('usage').selectedIndex;
+  const enabled={units:!readings,previous:readings,present:readings,rate:plan===0,fixed:plan===0||plan===3,loadKW:plan===1||plan===2};
+  for(const [id,on] of Object.entries(enabled)){
+   $(id).disabled=!on;$(id).parentElement.hidden=!on;
+   $(id).setCustomValidity('');
+  }
+  $('fpa').min='-99999999';
+  $('loadKW').min='0.01';$('loadKW').max='4.99';
+  const units=usedUnits(),target=$(readings?'present':'units');
+  let msg='';
+  if(readings&&value('present')&&value('previous')&&units<0)msg='Current reading must be at least the previous reading.';
+  if((plan===1&&units>200)||(plan===3&&units>100))msg='Usage exceeds this category. Check the tariff on your bill.';
+  if(!$('loadKW').disabled&&num('loadKW')>=5)msg='For 5 kW or more, use your bill rate with a blended rate.';
+  if(msg)target.setCustomValidity(msg);
+  $('notice').textContent=msg||(!form.checkValidity()?'Enter consumption and the required tariff details to see your estimate.':'');
+  return !msg;
+ }
  function render(){
   if(current==='age'){
    $('asof').min=value('born');
    if($('asof').validity.rangeUnderflow){out.textContent='';$('notice').textContent='Choose an end date on or after the birth date.';return}
   }
   sheet.hidden=true;sheet.replaceChildren();out.textContent='';$('notice').textContent='';
+  if(current==='bill'&&!billInputs())return;
   if(current==='invoice'||current==='quote'){
    invoice();sheet.hidden=false;
    if(!form.checkValidity())$('notice').textContent=$('deadline').validity.rangeUnderflow?'Choose a date on or after the document date.':'Complete required fields and check item amounts before printing.';
@@ -186,6 +229,13 @@
   const [,title,hint,fields]=tools[id];
   $('title').textContent=title;$('hint').textContent=hint;
   for(const b of $('picker').children)b.setAttribute('aria-pressed',String(b.dataset.tool===id));
+  if(id==='bill'){
+   const source=make('a','IESCO tariff guide ↗');
+   source.href='https://www.iesco.com.pk/index.php/tariff-guide';
+   source.target='_blank';source.rel='noopener noreferrer';
+   $('hint').append(' ',source);
+   $('notice').setAttribute('aria-live','polite');
+  }
   if(id==='land'||id==='zakat'){
    const source=make('a',id==='land'?'Punjab PHATA reference ↗':'Zakat guidance ↗');
    source.href=id==='land'?'https://phata.punjab.gov.pk/system/files?file=PHATA+Building+And+Zoning+Regulations%2C+2008.pdf#page=11':'https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-rules/';
@@ -246,4 +296,24 @@
   }
   open(Object.hasOwn(tools,id)?id:'bill')}
  window.addEventListener('hashchange',route);route();
+ // The main directory keeps its picker. Direct tools use the sidebar or a mobile dialog.
+ window.addEventListener('DOMContentLoaded',()=>{
+  document.querySelector('.tool-links')?.remove();
+  const picker=document.querySelector('.bench-picker');
+  if(!picker||!location.pathname.startsWith('/pakistan/'))return;
+  const dialog=make('dialog');dialog.id='pk-dialog';
+  dialog.setAttribute('aria-label','Pakistan tools');
+  const trigger=button('Tools',()=>{picker.open=true;dialog.showModal()});
+  trigger.id='pk-switch';trigger.setAttribute('aria-haspopup','dialog');
+  const close=button('Close',()=>dialog.close());
+  picker.before(dialog);
+  dialog.append(close,picker);
+  picker.querySelector('summary').hidden=true;
+  document.querySelector('.bench-special').append(trigger);
+  $('picker').addEventListener('click',event=>{
+   if(event.target.closest('button')&&dialog.open)dialog.close();
+  });
+  dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
+ },{once:true});
+
 })();

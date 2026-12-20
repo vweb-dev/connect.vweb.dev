@@ -23,7 +23,22 @@ try{
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow');
    console.log(width,id);
   }
-  await run('bill',{units:150,rate:30,days:30},/Daily use · 5.00/);
+  await run('bill',{plan:'Your bill rate',usage:'Units used',fpa:0,units:150,rate:30,days:30},/Daily use · 5.00/);
+  await page.selectOption('#plan',{label:'IESCO protected'});
+  await page.fill('#loadKW','2');
+  assert.match(await page.innerText('#answer'),/Estimated bill · PKR 2,304.50/);
+  await page.fill('#units','201');
+  assert.equal(await page.innerText('#answer'),'');
+  await page.selectOption('#plan',{label:'IESCO unprotected'});
+  assert.match(await page.innerText('#answer'),/Estimated bill · PKR 7,353.10/);
+  await page.selectOption('#usage',{label:'Meter readings'});
+  await page.fill('#previous','1000');
+  await page.fill('#present','990');
+  assert.equal(await page.innerText('#answer'),'');
+  await page.fill('#present','1050');
+  await page.selectOption('#plan',{label:'IESCO lifeline'});
+  await page.fill('#fpa','-10');
+  assert.match(await page.innerText('#answer'),/Estimated bill · PKR 187.50/);
   await run('salary',{base:50000,tax:500,other:500},/Monthly net · PKR 49,000/);
   await run('zakat',{cash:1000,metal:3000,nisab:4000},/Estimated Zakat · PKR 100/);
   await run('land',{size:1,unit:'Acres'},/Square feet · 43,560/);
